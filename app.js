@@ -2325,6 +2325,7 @@
     home: ["largeTitle", "homeView", "decoder", "dishPicker"],
     chat: ["chatView", "chatComposer"],
     search: ["largeTitle", "decoder", "dishPicker"],
+    dishes: ["largeTitle", "dishPicker"],
     orders: ["qrSection"],
     cities: ["citiesSection"],
     diet: ["dietSection"],
@@ -2334,7 +2335,7 @@
     meituan: ["meituanSection"],
     subscribe: ["subscribe"],
   };
-  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "search", qrSection: "orders", dietSection: "diet", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
+  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "diet", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
   var currentView = "chat";
   function showView(name) {
     // v6.6: any view switch closes the chat drawer first, instantly —
@@ -2367,6 +2368,12 @@
     }
     if (name === "drinks") {
       var dr = $("drinksSection"); if (dr) dr.open = true;
+    }
+    // 29 Nov 2026: Dishes is its own view (title + menu, no decoder) —
+    // the tab used to show the Search view, so Dishes and Decode looked
+    // identical. Keep the menu open on entry, same as Orders/Diet/Drinks.
+    if (name === "dishes") {
+      var dp = $("dishPicker"); if (dp) dp.open = true;
     }
     window.scrollTo(0, 0);
     document.querySelectorAll(".bottomnav a").forEach(function (x) {
@@ -2590,11 +2597,13 @@
     var inp = $("dishInput");
     if (inp) inp.focus({ preventScroll: true });
   });
-  // Bottom nav, Dishes: same picker as the decoder's Menu button.
+  // Bottom nav, Dishes: its own view — title + the full menu, no decoder.
+  // (29 Nov 2026: it used to showView("search"), so Dishes and Decode
+  // were the same screen; only the menu's open state differed.)
   var navDishes = $("navDishes");
   if (navDishes) navDishes.addEventListener("click", function (e) {
     e.preventDefault();
-    showView("search");
+    showView("dishes");
     openDishPicker();
     document.querySelectorAll(".bottomnav a").forEach(function (x) { x.classList.toggle("active", x === navDishes); });
   });
