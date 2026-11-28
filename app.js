@@ -31,7 +31,7 @@
   };
   var D = window.CHINABITE_DATA;
   // v5.9: drinks live in drinks.js — same shape as the dishes, separate
-  // file so the 124-dish data is never touched. DR.drinks, DR.aliases.
+  // file so the 132-dish data is never touched. DR.drinks, DR.aliases.
   var DR = window.CHINABITE_DRINKS || { drinks: [], aliases: {} };
   var TEMP_EN = { iced: "Iced", room: "Room temp", hot: "Hot", warm: "Warm" };
   var TEMP_ZH = { iced: "冰镇", room: "常温", hot: "热", warm: "温" };
@@ -197,7 +197,7 @@
   var LOC_IP_KEY = "chinabite_loc_ip_v1";
   var LOC_CITY_KEY = "chinabite_last_city_v1";
   var LOCATION_API = "https://api.jadebite.otto-lux.com/api/location";
-  var FAME_ORDER = ["shanghai", "beijing", "chengdu", "guangzhou", "shenzhen", "hangzhou", "xian", "chongqing", "kunming", "guilin"];
+  var FAME_ORDER = ["shanghai", "beijing", "chengdu", "guangzhou", "shenzhen", "hangzhou", "xian", "chongqing", "kunming", "guilin", "nanjing", "suzhou", "sanya", "urumqi", "lhasa"];
   // Fame = how internationally known the city's food is / how often
   // foreigners order it: Shanghai (xiaolongbao, shengjian), Beijing
   // (Peking duck — the single most famous dish), Chengdu (Sichuan —
@@ -211,9 +211,11 @@
     shanghai: [31.23, 121.47], beijing: [39.90, 116.40], chengdu: [30.57, 104.07],
     xian: [34.34, 108.94], guangzhou: [23.13, 113.26], shenzhen: [22.54, 114.06],
     hangzhou: [30.27, 120.15], chongqing: [29.56, 106.55], kunming: [25.04, 102.71],
-    guilin: [25.27, 110.29]
+    guilin: [25.27, 110.29],
+    suzhou: [31.30, 120.62], nanjing: [32.06, 118.80], urumqi: [43.82, 87.60],
+    lhasa: [29.66, 91.10], sanya: [18.25, 109.50]
   };
-  var CITY_IDS = ["shanghai", "beijing", "chengdu", "xian", "guangzhou", "shenzhen", "hangzhou", "chongqing", "kunming", "guilin"];
+  var CITY_IDS = ["shanghai", "beijing", "chengdu", "xian", "guangzhou", "shenzhen", "hangzhou", "chongqing", "kunming", "guilin", "suzhou", "nanjing", "urumqi", "lhasa", "sanya"];
   function cityById(id) { for (var i = 0; i < (D.cities || []).length; i++) if (D.cities[i].id === id) return D.cities[i]; return null; }
   function haversineKm(lat1, lng1, lat2, lng2) {
     var R = 6371, dLa = (lat2 - lat1) * Math.PI / 180, dLn = (lng2 - lng1) * Math.PI / 180;
@@ -493,7 +495,7 @@
       return { k: "ok", t: t(lang, "verdict.ok"), why: containsText(lang, dish) };
     }
     if (id === "treenut") {
-      // No dish carries treenut data yet (0/124) — never call it safe.
+      // No dish carries treenut data yet (0/132) — never call it safe.
       // Unknown, not a skip: ask before ordering.
       return { k: "ask", t: t(lang, "verdict.ask"), why: t(lang, "why.treenutUnknown") };
     }
@@ -669,7 +671,7 @@
   // So "麻婆豆付", "Mapo Tofu", "mapo doufu" and "  麻婆豆腐，" all reduce
   // to comparable keys. Alias keys live ONLY in aliases.js
   // (window.CHINABITE_ALIASES) — never scattered through the code.
-  // Pinyin keys are derived from data.js `py` at runtime, so the 124
+  // Pinyin keys are derived from data.js `py` at runtime, so the 132
   // dishes never need a hand-kept pinyin table.
   function normStr(s) {
     return String(s || "").toLowerCase()
@@ -935,7 +937,7 @@
     $("dymNoBtn").onclick = function () { renderNoMatch(q); };
   }
   // No match at all: never a dead end. Closest dishes to tap, Bun (LLM)
-  // as the fallback, the full 124 list, and one honest tip.
+  // as the fallback, the full 132 list, and one honest tip.
   function renderNoMatch(q) {
     var res = $("result"), lang = getInputLang();
     var cands = suggestDishes(q, 3);
@@ -1031,9 +1033,9 @@
   var typeBtn = $("typeBtn");
   if (typeBtn) { typeBtn.onclick = function () { markWay(typeBtn); $("dishInput").focus(); }; markWay(typeBtn); }
 
-  // Quick-pick dish list (124) — Uber Eats-style rows, English first.
+  // Quick-pick dish list (132) — Uber Eats-style rows, English first.
   // Re-rendered by the top search bar and the category chips (v3.2).
-  // ---- v5.1: Signature = every city's 3 must-eats (10 cities x 3 = 30
+  // ---- v5.1: Signature = every city's 3 must-eats (15 cities x 3 = 45
   // slots, 27 unique dishes; changfen, liangfen and douhua appear in two
   // cities each). Derived from D.cities so the list can never drift from
   // the city data. "signature" category = the 27 unique ids.
@@ -1043,7 +1045,7 @@
       if (SIGNATURE_IDS.indexOf(m.id) < 0) SIGNATURE_IDS.push(m.id);
     });
   });
-  // Dish photos that actually exist (124 files). chat.js keeps the same map
+  // Dish photos that actually exist (132 files). chat.js keeps the same map
   // for its dish cards — keep both in sync. Filenames are pinyin-based,
   // NOT id-based: mapo-tofu -> dish-mapodoufu.webp, huiguo-pork ->
   // dish-huiguorou.webp (the old id-derived filename built 404s for both).
@@ -1088,9 +1090,18 @@
   "general-tsos-chicken": "assets/dish-generaltsoschicken.webp", "hot-sour-soup-overseas": "assets/dish-hotsoursoupoverseas.webp", "guihua-tangou": "assets/dish-guihuatangou.webp",
   "kao-qiezi": "assets/dish-kaoqiezi.webp", "lemon-chicken": "assets/dish-lemonchicken.webp", "lo-mein": "assets/dish-lomein.webp",
   "mongolian-beef": "assets/dish-mongolianbeef.webp", "orange-chicken": "assets/dish-orangechicken.webp", "sesame-chicken": "assets/dish-sesamechicken.webp",
-  "suchao-sansi": "assets/dish-suchaosansi.webp", "sweet-sour-pork": "assets/dish-sweetsourpork.webp", "wonton-soup": "assets/dish-wontonsoup.webp"
+  "suchao-sansi": "assets/dish-suchaosansi.webp", "sweet-sour-pork": "assets/dish-sweetsourpork.webp", "wonton-soup": "assets/dish-wontonsoup.webp",
+  // 5 new cities (2026-11-29, 8 dishes) — filenames are pinyin-based, NOT id-based.
+  "nanjing-salted-duck": "assets/dish-yanshuiya.webp",
+  "meiling-zhou": "assets/dish-meilingzhou.webp",
+  "suyou-cha": "assets/dish-suyoucha.webp",
+  "zangba": "assets/dish-zangba.webp",
+  "yak-meat": "assets/dish-maoniurou.webp",
+  "wenchang-ji": "assets/dish-wenchangji.webp",
+  "baoluo-fen": "assets/dish-baoluofen.webp",
+  "qingbuliang": "assets/dish-qingbuliang.webp"
   };
-  var HALAL_IDS = ["lanzhou", "yangrou-chuan", "kao-baozi", "shouzhuafan", "halal-beef-noodles", "yangrou-tang", "ziran-yangrou", "nang", "dapanji", "yangrou-paomo"];
+  var HALAL_IDS = ["lanzhou", "yangrou-chuan", "kao-baozi", "shouzhuafan", "halal-beef-noodles", "yangrou-tang", "ziran-yangrou", "nang", "dapanji", "yangrou-paomo", "kao-yangrou-chuan"];
   var MEAT_FLAGS = ["pork", "beef", "chicken", "duck", "fish", "shrimp", "shellfish", "frog", "goose", "lamb"];
   function dishInCat(d, cat) {
     if (cat === "all") return true;
@@ -1156,8 +1167,8 @@
   renderDishList("all", "");
 
   // ---- v5.0: Home — Signature big-image cards + 10-city entry ----
-  // v5.1: all 10 cities x 3 must-eats = 30 cards, grouped by city, with
-  // city filter chips (All + 10 cities) on top. Photo if one exists in
+  // v5.1: all 15 cities x 3 must-eats = 45 cards, grouped by city, with
+  // city filter chips (All + 15 cities) on top. Photo if one exists in
   // DISH_IMG, otherwise a no-photo tile — never a wrong dish's photo.
   // ---- v6.4: Home — Signature big-image cards + Cities dropdown ----
   // Cities + categories are ONE dropdown each now (chips -> dropdown).
@@ -1168,7 +1179,7 @@
   // option returns to the hint state. The picked city's photo appears
   // with its 3 dishes (the picture is part of the reveal). City photos
   // come from the same map as the Cities view.
-  var CITY_IMG = { beijing: "assets/city-beijing.webp", chengdu: "assets/city-chengdu.webp", chongqing: "assets/city-chongqing.webp", guangzhou: "assets/city-guangzhou.webp", guilin: "assets/city-guilin.webp", hangzhou: "assets/city-hangzhou.webp", kunming: "assets/city-kunming.webp", shanghai: "assets/city-shanghai.webp", shenzhen: "assets/city-shenzhen.webp", xian: "assets/city-xian.webp" };
+  var CITY_IMG = { beijing: "assets/city-beijing.webp", chengdu: "assets/city-chengdu.webp", chongqing: "assets/city-chongqing.webp", guangzhou: "assets/city-guangzhou.webp", guilin: "assets/city-guilin.webp", hangzhou: "assets/city-hangzhou.webp", kunming: "assets/city-kunming.webp", shanghai: "assets/city-shanghai.webp", shenzhen: "assets/city-shenzhen.webp", xian: "assets/city-xian.webp", suzhou: "assets/city-suzhou.webp", nanjing: "assets/city-nanjing.webp", urumqi: "assets/city-urumqi.webp", lhasa: "assets/city-lhasa.webp", sanya: "assets/city-sanya.webp" };
   var CITY_ALT = { shanghai: "Xintiandi, Shanghai" };
   function cityAlt(c) { return CITY_ALT[c.id] || (esc(c.en) + " street scene"); }
   var selectedCity = (currentLocation.cityOrder && currentLocation.cityOrder[0]) || "shanghai"; // v6.7: location default (was hardcoded Shanghai in v6.5); null = nothing picked yet (only via the placeholder option)
@@ -1782,10 +1793,10 @@
   // v6.8b: HD originals (480px) in the tiles, not the -240 thumbs.
   var DIET_IMG = { vegetarian: "assets/dish-qingchaoshishu-240.webp", vegan: "assets/dish-luohanzhai-240.webp", halal: "assets/dish-halalbeefnoodles-240.webp", peanut: "assets/dish-kungpao-240.webp", shellfish: "assets/dish-blanchedshrimp-240.webp", egg: "assets/dish-tomatoegg-240.webp", dairy: "assets/dish-shuangpinai-240.webp", gluten: "assets/dish-jiaozi-240.webp", treenut: "assets/human/nuts-bowl-sq.jpg", sesame: "assets/dish-sesamechicken-240.webp", soy: "assets/dish-mapodoufu-240.webp", nospicy: "assets/dish-baiqiechicken-240.webp" };
   // v6.10: diet cards are one inset grouped list (Apple grouped list
-  // rows) — 52px thumb + title + "N of 124 dishes" + chevron. The whole
+  // rows) — 52px thumb + title + "N of N dishes" + chevron. The whole
   // row opens the Enlarge overlay; Share stays a small button on the
   // row. Counts are computed live from singleVerdict (treenut is 0 of
-  // 124 — no dish carries treenut data — so its row says so and shows
+  // 132 — no dish carries treenut data — so its row says so and shows
   // an Unknown tag instead of a count).
   function renderDietCards() {
     if (!cardsEl) return;
@@ -1806,10 +1817,10 @@
         : '<img class="thumb" src="assets/china-bite-mascot-dumpling-288.webp" alt="Bun" width="52" height="52" loading="lazy">';
       var sub, tag = "";
       if (c.id === "treenut") {
-        sub = '0 of 124 confirmed — <span class="hl">ask them first</span>';
+        sub = '0 of ' + D.dishes.length + ' confirmed — <span class="hl">ask them first</span>';
         tag = ' <span class="tag soft">Unknown</span>';
       } else {
-        sub = esc(n + " of 124 dishes");
+        sub = esc(n + " of " + D.dishes.length + " dishes");
       }
       row.innerHTML = photo +
         '<div class="row-body"><div class="row-title"><b>' + esc(c.en) + "</b>" + tag + '</div><div class="row-sub">' + sub + "</div></div>" +
@@ -1979,7 +1990,7 @@
     bindDrinkCard(res, dr, "res");
   }
 
-  // ---- Cities (10 cities; sample only, address not verified) ----
+  // ---- Cities (15 cities; sample only, address not verified) ----
   // renderCities() is a function (not a one-off loop) so the location
   // chain can re-order the cards: the location city first, the rest
   // in priority order (§12). Sort, not filter — all 10 stay on the page.
@@ -2186,7 +2197,7 @@
   // Photo stays on this device, never uploaded. OCR runs in the browser
   // via Tesseract.js (CDN, lazy-loaded on first photo). If the library
   // can't load here (offline / CDN blocked), we say so honestly and fall
-  // back to the 124-dish quick pick — we never pretend OCR worked.
+  // back to the 132-dish quick pick — we never pretend OCR worked.
   // Low confidence (< 60) or no dish matched: "didn't recognise, tap one
   // below" — never guess. Native OCR is still the App-stage feature.
   var OCR_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
@@ -2383,7 +2394,7 @@
   // ---- App mode nav: views (v5.0 — homepage IS the Uber Eats browse;
   // chat is a feature behind the Bun button / Ask Bun, not the homepage) ----
   // v5.0: Home = search + chips + hero + Ask Bun + Signature + cities +
-  // decode teaser. Search = the decoder (type / voice / camera / 124
+  // decode teaser. Search = the decoder (type / voice / camera / 132
   // quick-pick). Orders = QR order slip. Account = one clean page:
   // Register (email, blinking) + Share + Invite + FAQ. No Kit zone, no
   // separate paid zone (v6.1). Unlock lives only in Account — everywhere

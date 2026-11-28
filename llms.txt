@@ -17,7 +17,7 @@
 
 - Beer: Tsingtao 青岛啤酒 · Snow 雪花啤酒 · Yanjing 燕京啤酒 · Harbin 哈尔滨啤酒 · Budweiser 百威啤酒. Soft drinks: Coca-Cola 可口可乐 · Sprite 雪碧 · Fanta 芬达 · Mineral Water 矿泉水 · Coconut Water 椰汁. Tea: Green Tea 绿茶 · Jasmine Tea 茉莉花茶 · Black Tea 红茶 · Iced Black Tea 冰红茶. Juice & traditional: Orange Juice 橙汁 · Fresh Orange Juice 现榨橙汁 · Sour Plum Drink 酸梅汤 · Soy Milk 豆浆. Spirits: Baijiu 白酒 · Red Wine 红酒 · Yellow Wine 黄酒.
 
-## Dishes (124)
+## Dishes (132)
 
 - 麻婆豆腐 (Má pó dòufu) — Mapo Tofu: Tofu, minced pork, chili bean paste. Spice 3/3.
 - 宫保鸡丁 (Gōng bǎo jī dīng) — Kung Pao Chicken: Chicken, peanuts, dried chili. Spice 2/3.
@@ -143,8 +143,16 @@
 - 酸辣汤（海外版） (Suān là tāng (hǎi wài bǎn)) — Hot & Sour Soup (Overseas): Tofu, mushrooms, bamboo shoots, egg, vinegar, white pepper. Spice 2/3.
 - 炒面 (Chǎo miàn) — Chow Mein: Wheat egg noodles, cabbage, onion, celery, soy sauce. Spice 0/3.
 - 捞面 (Lāo miàn) — Lo Mein: Soft egg noodles, chicken/pork/shrimp, vegetables, soy-sesame sauce. Spice 0/3.
+- 盐水鸭 (Yán shuǐ yā) — Nanjing Salted Duck: Salt-cured duck, poached, served cool. Spice 0/3.
+- 美龄粥 (Měi líng zhōu) — Meiling Porridge: Soy milk, glutinous rice, yam, lily bulbs. Spice 0/3.
+- 酥油茶 (Sū yóu chá) — Butter Tea: Brick tea, yak butter, salt. Spice 0/3.
+- 糌粑 (Zān bā) — Tsampa (Roasted Barley Flour): Roasted barley flour, mixed with butter tea. Spice 0/3.
+- 牦牛肉 (Máo niú ròu) — Yak Meat: Yak meat, stir-fried, stewed, or air-dried as jerky. Spice 1/3.
+- 文昌鸡 (Wén chāng jī) — Wenchang Chicken: Poached free-range chicken, ginger-scallion dip. Spice 0/3.
+- 抱罗粉 (Bào luó fěn) — Baoluo Noodles: Thick rice noodles, beef-pork bone broth, beef jerky, peanuts. Spice 1/3.
+- 清补凉 (Qīng bǔ liáng) — Qingbuliang (Coconut Dessert): Coconut milk, red beans, mung beans, taro, grass jelly, peanuts. Spice 0/3.
 
-## Cities (10)
+## Cities (15)
 
 - Shanghai 上海 — 生煎包, 小笼包, 红烧肉. Watch: food runs sweet, ask sweet/salty first; breakfast queues. Metro to People's Square / Jing'an Temple.
 - Beijing 北京 — 北京烤鸭, 炸酱面, 煎饼果子. Watch: portions are big, 2 dishes feed 2 people; duck sold whole, ask price first. Metro to Wangfujing / Qianmen.
@@ -156,6 +164,11 @@
 - Chongqing 重庆 — 清汤火锅, 番茄火锅, 凉粉. Watch: hot pot defaults to beef-tallow red broth, order clear or tomato broth if you can't take spice; noodles default very spicy, say 微辣. Metro to Jiaochangkou Station, walk to Jiefangbei.
 - Kunming 昆明 — 过桥米线, 凉粉, 豆花. Watch: food runs sour-spicy; night-market menus are Chinese-only, bring your diet card; ask if mushrooms are farmed. Metro to Nanping Street Station.
 - Guilin 桂林 — 桂林米粉, 凉拌木耳, 酸梅汤. Watch: Yangshuo West Street, ask price first; beer fish is not in this list, ask how it's made and the price. High-speed rail to Guilin Station, taxi in town; Yangshuo has no metro, take a car to West Street.
+- Suzhou 苏州 — 松鼠桂鱼, 蟹粉小笼, 桂花糖藕. Watch: food runs light and a little sweet; squirrel fish is the one to try first. Metro Line 1 to Leqiao / Lindun Lu.
+- Nanjing 南京 — 南京鸭血粉丝汤, 盐水鸭, 美龄粥. Watch: Fuzimiao is the food heart; duck blood vermicelli is sold by the bowl, salted duck by weight. Metro Line 3 to Fuzimiao.
+- Urumqi 乌鲁木齐 — 大盘鸡, 手抓饭, 烤羊肉串. Watch: most food around the Bazaar is halal, look for the green sign; spice is real, say 微辣. Metro Line 1 to Erdaoqiao.
+- Lhasa 拉萨 — 酥油茶, 糌粑, 牦牛肉. Watch: 3,650 m high — eat light on day one, drink plenty of water. No metro; bus or taxi to Barkhor Street.
+- Sanya 三亚 — 文昌鸡, 抱罗粉, 清补凉. Watch: at the First Market ask the cooking fee first; chicken is sold by half or whole. No metro; bus or taxi to the First Market / Dadonghai.
 
 ## Diet cards (12)
 

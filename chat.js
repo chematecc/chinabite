@@ -182,7 +182,16 @@
   "general-tsos-chicken": "assets/dish-generaltsoschicken.webp", "hot-sour-soup-overseas": "assets/dish-hotsoursoupoverseas.webp", "guihua-tangou": "assets/dish-guihuatangou.webp",
   "kao-qiezi": "assets/dish-kaoqiezi.webp", "lemon-chicken": "assets/dish-lemonchicken.webp", "lo-mein": "assets/dish-lomein.webp",
   "mongolian-beef": "assets/dish-mongolianbeef.webp", "orange-chicken": "assets/dish-orangechicken.webp", "sesame-chicken": "assets/dish-sesamechicken.webp",
-  "suchao-sansi": "assets/dish-suchaosansi.webp", "sweet-sour-pork": "assets/dish-sweetsourpork.webp", "wonton-soup": "assets/dish-wontonsoup.webp"
+  "suchao-sansi": "assets/dish-suchaosansi.webp", "sweet-sour-pork": "assets/dish-sweetsourpork.webp", "wonton-soup": "assets/dish-wontonsoup.webp",
+  // 5 new cities (2026-11-29, 8 dishes) — filenames are pinyin-based, NOT id-based.
+  "nanjing-salted-duck": "assets/dish-yanshuiya.webp",
+  "meiling-zhou": "assets/dish-meilingzhou.webp",
+  "suyou-cha": "assets/dish-suyoucha.webp",
+  "zangba": "assets/dish-zangba.webp",
+  "yak-meat": "assets/dish-maoniurou.webp",
+  "wenchang-ji": "assets/dish-wenchangji.webp",
+  "baoluo-fen": "assets/dish-baoluofen.webp",
+  "qingbuliang": "assets/dish-qingbuliang.webp"
   };
   function dishCardEl(dish) {
     var v = CB.verdictFor(dish);
@@ -494,7 +503,7 @@
       suggestChips();
     } else {
       var sug = recommendDishes(3);
-      addBun("Hmm, not on my list yet — I know 124 dishes, and that one isn't one of them. Yet.<br>I saved it on your phone, and we'll add it.<br>Meanwhile, here are 3 safe bets:", { cards: sug });
+      addBun("Hmm, not on my list yet — I know 132 dishes, and that one isn't one of them. Yet.<br>I saved it on your phone, and we'll add it.<br>Meanwhile, here are 3 safe bets:", { cards: sug });
       suggestChips();
     }
   }
@@ -653,7 +662,7 @@
   }
   function askCity() {
     onboardingStep = "city";
-    sayLater("Hey, I'm Bun — your food friend in China. I know 124 dishes, 12 diet cards and 10 cities, and I'll tell you in 3 seconds if you can eat something.<br><br>First — where are you eating?", null, 600);
+    sayLater("Hey, I'm Bun — your food friend in China. I know 132 dishes, 12 diet cards and 15 cities, and I'll tell you in 3 seconds if you can eat something.<br><br>First — where are you eating?", null, 600);
     setTimeout(function () {
       var list = CITY_CHIPS.concat([{ label: "Not in China yet", value: null }]).map(function (c) {
         return { label: c.label, onClick: function () { pickCity(c.value, c.label); } };
