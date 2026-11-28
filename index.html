@@ -1611,7 +1611,7 @@
 <label for="dishInput">Dish name</label>
 <input type="text" id="dishInput" placeholder="Mapo Tofu / 麻婆豆腐 — any language" autocomplete="off" lang="zh-CN">
 <div id="decodeSuggest" class="decode-suggest hidden" aria-live="polite"></div>
-<p><button type="button" class="big" id="decodeBtn">Check this dish</button> <button type="button" class="ghost" id="menuBtn">Menu</button></p>
+<p><button type="button" class="big" id="decodeBtn">Check this dish</button></p>
 <p id="decodeStatus" class="small hidden" role="status"></p>
 <div id="result" class="hidden"></div>
 <p><b>Step 2 — Your diet</b></p>
@@ -1633,6 +1633,19 @@
 <p class="sec-kicker" id="homeResultsTitle">Matches</p>
 <div class="grid" id="homeDishList"></div>
 </div>
+<!-- 29 Nov 2026, Oliver: home is city-first — the cities strip sits at
+     the top of Home and the 3 signature dishes below it follow the city.
+     Swiping the strip (or tapping a city) changes the 3 dishes. -->
+<details class="home-sec browse-block" id="homeCities" open>
+<summary><span class="card-head"><h2>10 Cities</h2><span class="card-sub">3 must-eats per city.</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<p class="swipe-hint">Swipe →</p>
+<div class="city-strip" id="cityStrip" role="listbox" aria-label="Choose a city"></div>
+<select id="citySelect" class="filter-select hidden" aria-label="Choose a city"></select>
+</details>
+<details class="home-sec browse-block" id="homeSignature" open>
+<summary><span class="card-head"><h2>Signature Dishes</h2><span class="card-sub">Swipe a city above — its 3 must-eats appear here.</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<div class="story-grid" id="homeSignatureList"></div>
+</details>
 <!-- v6.2: hero is a 3-photo carousel (banquet / Peking duck / flat-lay feast), auto-rotates every 4.5s, dots + swipe, pauses 12s after any interaction. All 3 slides are plain <img> in the DOM so they preload — no white flash on switch. No video, no sound. 28 Nov 2026: wrapped in a <details> so this block folds like the other home sections; default open. -->
 <details class="home-sec browse-block" id="homePhotos" open>
 <summary><span class="card-head"><h2>Photos</h2><span class="card-sub">A taste of China — swipe through.</span></span><span class="chev" aria-hidden="true">›</span></summary>
@@ -1653,16 +1666,6 @@
 </details>
 <p class="slogan browse-block">Discover China, One Bite at a Time.</p>
 <button type="button" class="ask-bun browse-block" id="askBunBtn" data-view="chat"><img src="assets/china-bite-mascot-dumpling-288.webp" alt="Bun" width="32" height="32"><span class="ask-bun-text"><b>Ask Bun</b><span class="ask-bun-sub">Your Diet Buddy</span></span><span class="chev" aria-hidden="true">›</span></button>
-<details class="home-sec browse-block" id="homeSignature" open>
-<summary><span class="card-head"><h2>Signature Dishes</h2><span class="card-sub">Swipe a city below — its 3 must-eats appear here.</span></span><span class="chev" aria-hidden="true">›</span></summary>
-<div class="story-grid" id="homeSignatureList"></div>
-</details>
-<details class="home-sec browse-block" id="homeCities" open>
-<summary><span class="card-head"><h2>10 Cities</h2><span class="card-sub">3 must-eats per city.</span></span><span class="chev" aria-hidden="true">›</span></summary>
-<p class="swipe-hint">Swipe →</p>
-<div class="city-strip" id="cityStrip" role="listbox" aria-label="Choose a city"></div>
-<select id="citySelect" class="filter-select hidden" aria-label="Choose a city"></select>
-</details>
 </section>
 <section id="chatView" aria-label="Chat with Bun">
 <button type="button" class="ghost back-home" id="backHomeBtn" data-view="home">← Home</button>
@@ -1691,7 +1694,7 @@
 </div>
 <p class="small" id="orderWayNote">Two ways to eat — at the table, or delivered to your hotel. Your list stays saved when you switch.</p>
 <div id="dineInPanel" role="tabpanel" aria-labelledby="tabDineIn">
-<figure class="hero-photo hero-photo-sm"><img class="qr-hero" src="assets/human/qr-scan.webp" alt="A diner scanning the table QR code to order" width="800" height="400" loading="lazy"><span class="hero-tag">Scan &amp; order</span></figure>
+<figure class="hero-photo hero-photo-sm"><img class="qr-hero" src="assets/human/qr-scan.webp" alt="A diner scanning the table QR code to order" width="800" height="400"><span class="hero-tag">Scan &amp; order</span></figure>
 <h3>How it works — 3 steps</h3>
 <ol class="steps" id="dineSteps">
 <li data-step="1" class="current"><b>Scan.</b> Scan the QR code on the table — the menu opens in a mini-program.</li>
@@ -1760,8 +1763,8 @@
 </div>
 </details>
 
-<details class="card" id="dietSection">
-<summary><span class="card-head"><h2>Diet Cards</h2><span class="card-sub">12 diet cards — show the waiter, no talking needed</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<details class="card" id="dietSection" open>
+<summary><span class="card-head"><h2>Health &amp; Allergies</h2><span class="card-sub">12 cards — show the waiter, no talking needed</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="card-body">
 <figure class="hero-photo hero-photo-sm"><img src="assets/human/show-waiter.jpg" alt="A smiling server pouring tea in a Chinese tea room" width="1600" height="800" loading="lazy"><span class="hero-tag">Show the waiter</span></figure>
 <h3>One card, <span class="hl">no Chinese needed</span></h3>
@@ -1954,11 +1957,14 @@
 </div>
 </details>
 
-<!-- Menu (28 Nov 2026, Oliver): the dish list lives at the very bottom of the page, folded by default. Dishes in the bottom nav and Menu in the decoder both open it — see openDishPicker in app.js. -->
+<!-- Menu (28 Nov 2026, Oliver): the dish list lives at the very bottom of the page, folded by default. 29 Nov 2026: it lives ONLY in the Dishes view — see openDishPicker in app.js. -->
 <details class="card" id="dishPicker" open>
 <summary><span class="card-head"><h2>Menu</h2><span class="card-sub">All 124 dishes — tap one to check it</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="card-body">
 <p class="small">Tap one — I'll tell you in 3 seconds.</p>
+<input type="text" id="menuSearch" placeholder="Search dishes — try Mapo Tofu" autocomplete="off" enterkeyhint="search" aria-label="Search the menu">
+<div class="cat-chips" id="menuCatChips" aria-label="Menu categories"></div>
+<p class="small" id="menuCount">124 dishes</p>
 <div class="grid" id="dishList"></div>
 </div>
 </details>
