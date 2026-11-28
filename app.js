@@ -630,8 +630,13 @@
     updateDishMeta(dish, v);
     try { history.replaceState(null, "", "?ref=" + state.myRef + "#/dish/" + dish.id); } catch (e) {}
     $("result").className = "subcard";
+    // 29 Nov 2026: the verdict card shows the dish's own photo first —
+    // tapping a dish used to show only the verdict + Bun mascot.
+    var dImg = DISH_IMG[dish.id];
+    var photoHtml = dImg ? '<figure class="verdict-photo"><img src="' + dImg + '" alt="' + esc(dish.en) + '" width="1200" height="900" loading="lazy"></figure>' : '';
     $("result").innerHTML =
       '<img class="mascot-mini" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="32" height="32" loading="lazy">' +
+      photoHtml +
       '<div class="verdict ' + cls + '">' + esc(v.t) + " — " + esc(dish.en) + " (" + esc(dish.zh) + ")</div>" +
       ((dish.overseas === "海外才有" || dish.overseas === "海外版") ? "<p>Overseas version — preparation may differ. Ask to confirm.</p>" : "") +
       "<p><b>" + esc(t(lang, "label.why")) + "</b> " + esc(v.why) + "</p>" +
@@ -957,10 +962,7 @@
       };
     });
     $("askBunBtn2").onclick = function () { askBunAbout(q); };
-    $("browseAllBtn").onclick = function () {
-      var p = $("dishPicker");
-      if (p) { p.open = true; p.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    };
+    $("browseAllBtn").onclick = function () { openDishPicker(); };
   }
   // "Ask Bun" from the decoder: open the chat drawer, pre-fill the
   // question and send it — the chat tries the LLM first
@@ -976,15 +978,17 @@
   }
   $("decodeBtn").onclick = function () { decode(); };
   // Dish picker (27 Nov 2026, Oliver; moved to the bottom of the page
-  // 28 Nov 2026): the "Menu" button in the decoder and the Dishes entry
-  // in the bottom nav open the same list — no new page. Just expands it
-  // and scrolls it into view.
+  // 28 Nov 2026): the Dishes entry in the bottom nav and the "browse
+  // all" button on no-match results go to the Dishes view. The menu
+  // lives ONLY there — 29 Nov 2026, Oliver: every piece of content
+  // appears once, so the list was removed from the Home and Decode
+  // views. (The decoder's own Menu button was removed the same day —
+  // Decode shows no menu at all.)
   function openDishPicker() {
+    showView("dishes");
     var p = $("dishPicker");
     if (p) { p.open = true; p.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
-  var menuBtn = $("menuBtn");
-  if (menuBtn) menuBtn.onclick = openDishPicker;
   $("dishInput").addEventListener("keydown", function (e) { if (e.key === "Enter") decode(); });
   // Live suggestions while typing: up to 3 dishes, tap one to check it.
   // Debounced so typing stays smooth; hidden on empty input and on decode.
@@ -1279,9 +1283,9 @@
         card.setAttribute("data-city", c.id);
         card.setAttribute("aria-selected", id === selectedCity ? "true" : "false");
         var cImg = CITY_IMG[c.id];
-        // Circle chip: square center-crop file, so cover never cuts the landmark.
-        var cImgSq = cImg ? cImg.replace(/\.webp$/, "-sq.webp") : null;
-        card.innerHTML = (cImgSq ? '<img src="' + cImgSq + '" alt="" width="72" height="72" loading="lazy">' : "") +
+        // Thumbnail card: the full city photo (118x88 cover crop), not
+        // the square crop — 29 Nov 2026, Oliver: cities show as thumbnails.
+        card.innerHTML = (cImg ? '<img src="' + cImg + '" alt="" width="118" height="88" loading="lazy">' : "") +
           "<p>" + esc(c.en) + "<small>" + (c.mustEat || []).length + " must-eats</small></p>";
         card.onclick = function () {
           cityUserPicked = true; // a real user pick beats later location upgrades
@@ -1301,6 +1305,39 @@
     };
   }
   renderHomeCities();
+
+  // ---- City strip swipe (29 Nov 2026, Oliver): home is city-first —
+  // swiping the strip left changes the city, and the 3 signature
+  // dishes below follow it. On scroll settle, the card nearest the
+  // strip's centre becomes the city (no page jump, no saved pick —
+  // a tap is still the deliberate pick that saves to localStorage).
+  // The strip element survives location rebuilds (only its children
+  // are rebuilt), so one binding here is enough — the dataset flag
+  // guards against a second one.
+  (function bindCityStripSwipe() {
+    var strip = $("cityStrip");
+    if (!strip || strip.dataset.swipeBound) return;
+    strip.dataset.swipeBound = "1";
+    var timer = null;
+    function syncFromScroll() {
+      var mid = strip.scrollLeft + strip.clientWidth / 2;
+      var best = null, bestD = Infinity;
+      Array.prototype.forEach.call(strip.querySelectorAll(".city-card"), function (el) {
+        var c = el.offsetLeft + el.offsetWidth / 2;
+        var d = Math.abs(c - mid);
+        if (d < bestD) { bestD = d; best = el; }
+      });
+      if (best) {
+        var id = best.getAttribute("data-city");
+        if (id && id !== selectedCity) selectCity(id, true);
+      }
+    }
+    strip.addEventListener("scroll", function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(syncFromScroll, 140);
+    }, { passive: true });
+    strip.addEventListener("scrollend", syncFromScroll);
+  })();
 
   // ---- Top search bar + category dropdown (v3.2, Uber Eats-style; v5.0: they
   // filter the Home results list in place — the browse blocks hide while
@@ -1361,6 +1398,41 @@
       if (d) window.checkDish(d.zh);
     });
   }
+
+  // ---- Menu search + categories (29 Nov 2026, Oliver): the Dishes
+  // view is the menu's only home, so it gets its own search box and
+  // category chips — same CATS / dishInCat / dishMatchesQuery as the
+  // home filter, rendered into #dishList in place. renderDishList
+  // overwrites the shared currentCat, so save + restore it: the menu
+  // filter must never leak into the home filter.
+  var menuSearch = $("menuSearch"), menuCats = $("menuCatChips"), menuCount = $("menuCount");
+  var menuCat = "all";
+  function updateMenuFilter() {
+    var q = menuSearch ? menuSearch.value : "";
+    var savedCat = currentCat;
+    var n = renderDishList(menuCat, q);
+    currentCat = savedCat;
+    if (menuCount) menuCount.textContent = n + (n === 1 ? " dish" : " dishes") + (menuCat !== "all" || q.trim() !== "" ? " — tap one to check it" : "");
+    return n;
+  }
+  if (menuCats) {
+    CATS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = c[1];
+      b.setAttribute("aria-pressed", c[0] === "all" ? "true" : "false");
+      b.onclick = function () {
+        menuCat = c[0];
+        Array.prototype.forEach.call(menuCats.querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        updateMenuFilter();
+      };
+      menuCats.appendChild(b);
+    });
+  }
+  if (menuSearch) {
+    menuSearch.addEventListener("input", updateMenuFilter);
+    menuSearch.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); updateMenuFilter(); } });
+  }
+  updateMenuFilter();
 
 
   // ---- Toast (v6.0 — Orders: every tap answers) ----
@@ -2163,14 +2235,12 @@
           prev.classList.remove("hidden");
           prev.innerHTML = '<img src="' + reader.result + '" alt="Menu photo" style="width:100%;border-radius:20px;display:block">';
         }
-        var picker = $("dishPicker");
-        if (picker) picker.open = true;
         if (!st) return;
         st.classList.remove("hidden");
         st.textContent = "Photo saved on this device — not uploaded. Reading the menu…";
         loadOCR().then(function (ok) {
           if (!ok || !window.Tesseract) {
-            st.textContent = "Photo's saved on your phone — I didn't upload it. I couldn't load the menu reader here (it needs network). Tap any dish below and I'll tell you in 3 seconds — or type the name.";
+            st.textContent = "Photo's saved on your phone — I didn't upload it. I couldn't load the menu reader here (it needs network). Tap Dishes below and pick one — I'll tell you in 3 seconds. Or type the name.";
             return;
           }
           return window.Tesseract.recognize(reader.result, "eng+chi_sim", {
@@ -2183,10 +2253,10 @@
               $("dishInput").value = dish.zh;
               decode();
             } else {
-              st.textContent = "Hmm, I couldn't quite read that photo (confidence " + Math.round(conf) + "). Tap a dish below and I'll tell you in 3 seconds — no guessing.";
+              st.textContent = "Hmm, I couldn't quite read that photo (confidence " + Math.round(conf) + "). Tap Dishes below and pick one — I'll tell you in 3 seconds. No guessing.";
             }
           }).catch(function () {
-            st.textContent = "That photo didn't read well. Tap any dish below and I'll tell you in 3 seconds.";
+            st.textContent = "That photo didn't read well. Tap Dishes below and pick one — I'll tell you in 3 seconds.";
           });
         });
       };
@@ -2322,20 +2392,19 @@
   // slip keep working.
   var VIEW_SECTIONS = ["largeTitle", "homeView", "chatView", "chatComposer", "decoder", "dishPicker", "qrSection", "dietSection", "drinksSection", "adSection", "citiesSection", "meituanSection", "shareSection", "referral", "faqSection", "subscribe"];
   var VIEWS = {
-    home: ["largeTitle", "homeView", "decoder", "dishPicker"],
+    home: ["largeTitle", "homeView", "decoder"],
     chat: ["chatView", "chatComposer"],
-    search: ["largeTitle", "decoder", "dishPicker"],
+    search: ["largeTitle", "decoder", "dietSection"],
     dishes: ["largeTitle", "dishPicker"],
     orders: ["qrSection"],
     cities: ["citiesSection"],
-    diet: ["dietSection"],
     drinks: ["drinksSection"],
     account: ["subscribe", "shareSection", "referral", "faqSection"],
     qr: ["qrSection"],
     meituan: ["meituanSection"],
     subscribe: ["subscribe"],
   };
-  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "diet", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
+  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "search", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
   var currentView = "chat";
   function showView(name) {
     // v6.6: any view switch closes the chat drawer first, instantly —
@@ -2361,9 +2430,11 @@
     if (name === "orders") {
       var q = $("qrSection"); if (q) q.open = true;
     }
-    // 28 Nov 2026: Diet / Drinks views hold a single card each — open it
-    // on entry, otherwise the view is one collapsed card over blank space.
-    if (name === "diet") {
+    // 29 Nov 2026, Oliver: Decode is themed health + allergies — the
+    // Health & Allergies cards live in the Decode view now (they used
+    // to be their own "diet" view). Open the card on entry, otherwise
+    // the view is one collapsed card under the decoder.
+    if (name === "search") {
       var ds = $("dietSection"); if (ds) ds.open = true;
     }
     if (name === "drinks") {
@@ -2603,7 +2674,6 @@
   var navDishes = $("navDishes");
   if (navDishes) navDishes.addEventListener("click", function (e) {
     e.preventDefault();
-    showView("dishes");
     openDishPicker();
     document.querySelectorAll(".bottomnav a").forEach(function (x) { x.classList.toggle("active", x === navDishes); });
   });
@@ -2626,7 +2696,7 @@
   // First paint: home, unless a deep link asked for a dish or diet card.
   (function initView() {
     var h = location.hash || "";
-    if (/^#\/diet\//.test(h)) showView("diet");
+    if (/^#\/diet\//.test(h)) showView("search");
     else if (/^#\/dish\//.test(h)) { showView("search"); var _res = $("result"); if (_res && !_res.classList.contains("hidden")) _res.scrollIntoView(); }
     else if (/^#\/orders\/delivery/.test(h)) {
       // v6.0: #/orders/delivery[/<dish-id>] — the single delivery entry;

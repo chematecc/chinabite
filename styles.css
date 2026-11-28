@@ -376,6 +376,10 @@ body.bun-drawer-open{overflow:hidden}
 .chat-cards::-webkit-scrollbar{display:none}
 .chat-dish{flex:0 0 200px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0}
 .chat-dish img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+/* Verdict card dish photo (29 Nov 2026, browser check): tapping a dish
+   showed only the verdict + Bun mascot, no photo of the dish itself. */
+.verdict-photo{margin:0 0 12px}
+.verdict-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px}
 .chat-dish .cd-body{padding:12px 14px}
 .chat-dish .en{font-size:16px;font-weight:600;display:block;line-height:1.25}
 .chat-dish .zh{font-size:14px;color:var(--muted);display:block;margin-top:2px}
@@ -623,14 +627,9 @@ html[data-theme="dark"] .bottomnav{background:var(--tabbar-bg);border:0;border-t
 .order-tabs{display:flex;background:var(--card2);border-radius:9px;padding:2px;margin:0 0 12px;gap:0}
 .order-tabs button{flex:1;margin:0;min-height:36px;background:transparent;border:0;border-radius:7px;box-shadow:none;padding:7px 0;font-size:13px;font-weight:600;color:var(--ink)}
 .order-tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-/* City strip: circular avatar-style chips (was 118px photo cards). */
-.city-card{flex:0 0 auto;background:transparent;border:0;box-shadow:none;padding:0;margin:0;text-align:center}
-.city-card img{width:72px;height:72px;border-radius:50%;border:2px solid var(--card);box-shadow:var(--shadow);object-fit:cover}
-.city-card p{margin:5px 0 0;padding:0;font-size:12px;font-weight:600;text-align:center}
-.city-card small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
-.city-card.on{border:0;box-shadow:none}
-.city-card.on img{border-color:var(--accent-solid)}
-.city-card.on p{color:var(--accent)}
+/* City strip: 118px photo-thumbnail cards again (29 Nov 2026, Oliver:
+   home is city-first — cities show as thumbnails, not circles). The
+   base .city-card rules above (118x88 photo + name) apply. */
 /* Photo cards: 12px radius, titles below the photo, never on it. The
    Must-eat pill on every signature card is dropped — the section is
    "Signature Dishes", the tag said nothing new. */
