@@ -66,7 +66,12 @@
         { "@type": "ListItem", "position": 7, "url": "https://chinabite.chinavisacheck.com/city/hangzhou/", "name": "Hangzhou" },
         { "@type": "ListItem", "position": 8, "url": "https://chinabite.chinavisacheck.com/city/chongqing/", "name": "Chongqing" },
         { "@type": "ListItem", "position": 9, "url": "https://chinabite.chinavisacheck.com/city/kunming/", "name": "Kunming" },
-        { "@type": "ListItem", "position": 10, "url": "https://chinabite.chinavisacheck.com/city/guilin/", "name": "Guilin" }
+        { "@type": "ListItem", "position": 10, "url": "https://chinabite.chinavisacheck.com/city/guilin/", "name": "Guilin" },
+        { "@type": "ListItem", "position": 11, "url": "https://chinabite.chinavisacheck.com/city/suzhou/", "name": "Suzhou" },
+        { "@type": "ListItem", "position": 12, "url": "https://chinabite.chinavisacheck.com/city/nanjing/", "name": "Nanjing" },
+        { "@type": "ListItem", "position": 13, "url": "https://chinabite.chinavisacheck.com/city/urumqi/", "name": "Urumqi" },
+        { "@type": "ListItem", "position": 14, "url": "https://chinabite.chinavisacheck.com/city/lhasa/", "name": "Lhasa" },
+        { "@type": "ListItem", "position": 15, "url": "https://chinabite.chinavisacheck.com/city/sanya/", "name": "Sanya" }
       ]
     },
     {
@@ -1637,7 +1642,7 @@
      the top of Home and the 3 signature dishes below it follow the city.
      Swiping the strip (or tapping a city) changes the 3 dishes. -->
 <details class="home-sec browse-block" id="homeCities" open>
-<summary><span class="card-head"><h2>10 Cities</h2><span class="card-sub">3 must-eats per city.</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<summary><span class="card-head"><h2>15 Cities</h2><span class="card-sub">3 must-eats per city.</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <p class="swipe-hint">Swipe →</p>
 <div class="city-strip" id="cityStrip" role="listbox" aria-label="Choose a city"></div>
 <select id="citySelect" class="filter-select hidden" aria-label="Choose a city"></select>
@@ -1819,7 +1824,7 @@
 </details>
 
 <details class="card" id="citiesSection">
-<summary><span class="card-head"><h2>Cities</h2><span class="card-sub">10 cities, 3 must-eat dishes each</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<summary><span class="card-head"><h2>Cities</h2><span class="card-sub">15 cities, 3 must-eat dishes each</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="card-body">
 <div id="cityList"></div>
 </div>
@@ -1861,7 +1866,7 @@
 <p><button type="submit" class="big" id="subscribeBtn">Subscribe</button></p>
 </form>
 <p class="small" id="subPrivacy">Only Jade Bite updates. No marketing. Unsubscribe anytime.</p>
-<p><b>Unlock — $6.99, one time, 90 days:</b> 124 dishes with photos, 12 diet cards, 10 cities. Unlimited checks, no ads. Payments aren't open yet — leave your email above and we'll tell you the moment you can pay. No charge until then.</p>
+<p><b>Unlock — $6.99, one time, 90 days:</b> 132 dishes with photos, 12 diet cards, 15 cities. Unlimited checks, no ads. Payments aren't open yet — leave your email above and we'll tell you the moment you can pay. No charge until then.</p>
 <p class="small hidden" id="subscribeMsg" role="status"></p>
 <div id="subscribeDone" class="hidden">
 <img class="sub-mascot" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="56" height="56" loading="lazy">
@@ -1959,12 +1964,12 @@
 
 <!-- Menu (28 Nov 2026, Oliver): the dish list lives at the very bottom of the page, folded by default. 29 Nov 2026: it lives ONLY in the Dishes view — see openDishPicker in app.js. -->
 <details class="card" id="dishPicker" open>
-<summary><span class="card-head"><h2>Menu</h2><span class="card-sub">All 124 dishes — tap one to check it</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<summary><span class="card-head"><h2>Menu</h2><span class="card-sub">All 132 dishes — tap one to check it</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="card-body">
 <p class="small">Tap one — I'll tell you in 3 seconds.</p>
 <input type="text" id="menuSearch" placeholder="Search dishes — try Mapo Tofu" autocomplete="off" enterkeyhint="search" aria-label="Search the menu">
 <div class="cat-chips" id="menuCatChips" aria-label="Menu categories"></div>
-<p class="small" id="menuCount">124 dishes</p>
+<p class="small" id="menuCount">132 dishes</p>
 <div class="grid" id="dishList"></div>
 </div>
 </details>
