@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chinabite.chinavisacheck.com/sitemap.xml
+Sitemap: https://jadebite.otto-lux.com/sitemap.xml

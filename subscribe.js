@@ -18,7 +18,7 @@
 
 export const SUBSCRIBE_LANGS = ["en", "zh", "ja", "ko", "de", "fr"];
 export const SUBSCRIBE_API_PATH = "/api/subscribe";
-export const SITE_URL = "https://chinabite.chinavisacheck.com";
+export const SITE_URL = "https://jadebite.otto-lux.com";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

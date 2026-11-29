@@ -75,6 +75,9 @@ window.CHINABITE_DRINKS = {
     { id: "doujiang-drink", en: "Soy Milk", zh: "豆浆", py: "Dòu jiāng", cat: "juice",
       temps: ["hot", "iced"], defaultTemp: "hot", unit: "杯",
       note: "Warm and lightly sweet — the breakfast-table classic. (Also a dish — the decoder checks dishes first.)" },
+    { id: "suyou-cha-drink", en: "Butter Tea", zh: "酥油茶", py: "Sū yóu chá", cat: "tea",
+      temps: ["hot"], defaultTemp: "hot", unit: "壶",
+      note: "Tibetan salted yak-butter tea — rich and warming, always served hot. (Also a dish — the decoder checks dishes first.)" },
     // ---- Spirits 酒 — brief, no deep dive ----
     { id: "baijiu", en: "Baijiu", zh: "白酒", py: "Bái jiǔ", cat: "spirit",
       temps: ["room"], defaultTemp: "room", unit: "瓶",
@@ -133,6 +136,7 @@ window.CHINABITE_DRINKS = {
     "豆浆": "doujiang-drink",
     "chengzhi": "orange-juice", "suanmeitang": "suanmeitang",
     "doujiang": "doujiang-drink",
+    "butter tea": "suyou-cha-drink", "酥油茶": "suyou-cha-drink", "suyoucha": "suyou-cha-drink",
     // ---- Spirits ----
     "baijiu": "baijiu", "red wine": "red-wine", "yellow wine": "huangjiu",
     "rice wine": "huangjiu",
