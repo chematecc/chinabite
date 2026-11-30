@@ -29,6 +29,18 @@
     annualPriceUSD: 29.99,
     kitPreviewPerSection: 1 // Kit 预览每区恰好 1 个样本
   };
+  // ================================================================
+  // ADSENSE / H5 REWARDED ADS — 广告配置（填上真实 ca-pub ID 即自动生效）
+  // - Pro 订阅用户与 DEV_MODE 下绝不加载 adsbygoogle.js，彻底零广告隔离。
+  // - 填入 adsenseClient 后，Free 用户自动加载 AdSense 展示位与 H5 激励广告；
+  //   若广告尚未填充或被拦截，自动平滑回退到站内 5 秒提示层。
+  // ================================================================
+  var ADS_CONFIG = {
+    adsenseClient: "", // e.g. "ca-pub-XXXXXXXXXXXXXXXX"
+    displaySlot: "",   // e.g. "1234567890"
+    rewardedEnabled: true,
+    adTestMode: true   // 上线正式收量后改 false
+  };
   var D = window.CHINABITE_DATA;
   // v5.9: drinks live in drinks.js — same shape as the dishes, separate
   // file so the 132-dish data is never touched. DR.drinks, DR.aliases.
@@ -2615,20 +2627,56 @@
   }
   updateCounts();
 
-  // ---- Rewarded ad (DEMO ONLY — no real AdMob / AdSense) ----
-  // PAYWALL：DEV_MODE 下广告不挡路（广告区已隐藏）；此函数直接返回，不计时、不加次数。
+  // ---- Google AdSense Display + H5 Rewarded Ad (Free users only) ----
+  // PAYWALL：DEV_MODE 或 Pro 用户绝不加载广告脚本、不展示广告位。
+  var adsInitialized = false;
+  var adsReady = false;
+  function grantAdBonus() {
+    state.bonus += PAYWALL.adBonusPerWatch;
+    state.adsToday++;
+    save();
+    updateCounts();
+    alert("+" + PAYWALL.adBonusPerWatch + " decodes. Bonus today: +" + state.bonus + ".");
+  }
+  function initAdSense() {
+    if (adsInitialized || isPro() || !ADS_CONFIG.adsenseClient) return;
+    adsInitialized = true;
+    window.adsbygoogle = window.adsbygoogle || [];
+    if (ADS_CONFIG.rewardedEnabled) {
+      window.adBreak = window.adBreak || function (o) { window.adsbygoogle.push(o); };
+      window.adConfig = window.adConfig || function (o) { window.adsbygoogle.push(o); };
+    }
+    var s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS_CONFIG.adsenseClient);
+    if (ADS_CONFIG.adTestMode) s.setAttribute("data-adbreak-test", "on");
+    s.onload = function () {
+      adsReady = true;
+      if (ADS_CONFIG.rewardedEnabled && typeof window.adConfig === "function") {
+        try { window.adConfig({ preloadAdBreaks: "on", sound: "off" }); } catch (e) {}
+      }
+    };
+    document.head.appendChild(s);
+
+    var slotWrap = $("adSlotContainer");
+    if (slotWrap && ADS_CONFIG.displaySlot && !isPro()) {
+      slotWrap.classList.remove("hidden");
+      slotWrap.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(ADS_CONFIG.adsenseClient) +
+        '" data-ad-slot="' + esc(ADS_CONFIG.displaySlot) + '" data-ad-format="auto" data-full-width-responsive="true"' +
+        (ADS_CONFIG.adTestMode ? ' data-adtest="on"' : '') + '></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
+  initAdSense();
+
   var adTimer = null;
-  $("watchAdBtn").onclick = function () {
-    if (DEV_MODE) return;
-    // v6.1: paid = no ads. Paid users never reach this button (the ad
-    // section is hidden for them), but guard anyway — never show an ad
-    // to someone who paid to remove them.
-    if (isPro()) return;
-    if (state.adsToday >= PAYWALL.maxAdsPerDay) { alert("Ad limit: 5/day. Back tomorrow."); return; }
+  function runFallbackAdOverlay() {
     var n = 5;
     $("adOverlay").classList.remove("hidden");
     $("adCount").textContent = n;
     $("adSkip").classList.add("hidden");
+    clearInterval(adTimer);
     adTimer = setInterval(function () {
       n--;
       if (n <= 0) {
@@ -2638,12 +2686,48 @@
         $("adSkip").textContent = "Back (+3 decodes)";
       } else { $("adCount").textContent = n; }
     }, 1000);
+  }
+  $("watchAdBtn").onclick = function () {
+    if (DEV_MODE || isPro()) return;
+    if (state.adsToday >= PAYWALL.maxAdsPerDay) { alert("Ad limit: 5/day. Back tomorrow."); return; }
+    if (ADS_CONFIG.adsenseClient && ADS_CONFIG.rewardedEnabled && typeof window.adBreak === "function" && adsReady) {
+      var settled = false;
+      $("watchAdBtn").disabled = true;
+      try {
+        window.adBreak({
+          type: "reward",
+          name: "jadebite-extra-decodes",
+          beforeAd: function () { /* pause any UI audio if needed */ },
+          afterAd: function () { $("watchAdBtn").disabled = false; },
+          beforeReward: function (showAdFn) { showAdFn(); },
+          adDismissed: function () {
+            settled = true;
+            $("watchAdBtn").disabled = false;
+            alert("Ad closed early — watch until the end to get +3 decodes.");
+          },
+          adViewed: function () {
+            settled = true;
+            $("watchAdBtn").disabled = false;
+            grantAdBonus();
+          },
+          adBreakDone: function (info) {
+            $("watchAdBtn").disabled = false;
+            if (!settled && (!info || (info.breakStatus !== "viewed" && info.breakStatus !== "dismissed"))) {
+              runFallbackAdOverlay();
+            }
+          }
+        });
+        return;
+      } catch (e) {
+        $("watchAdBtn").disabled = false;
+      }
+    }
+    runFallbackAdOverlay();
   };
   $("adSkip").onclick = function () {
     clearInterval(adTimer);
     $("adOverlay").classList.add("hidden");
-    state.bonus += PAYWALL.adBonusPerWatch; state.adsToday++; save(); updateCounts();
-    alert("+" + PAYWALL.adBonusPerWatch + " decodes. Bonus today: +" + state.bonus + ".");
+    grantAdBonus();
   };
   $("closeAdBtn").onclick = function () { clearInterval(adTimer); $("adOverlay").classList.add("hidden"); };
 
