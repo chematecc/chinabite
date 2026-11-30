@@ -885,7 +885,7 @@
     牛肉: "beef", 羊肉: "lamb", 鸡: "chicken", 鸭: "duck", 鱼: "fish",
     虾: "shrimp", 花生: "peanut", 豆腐: "tofu", 面: "noodle", 饭: "rice",
     汤: "soup", 饺子: "dumpling", 包子: "bun", 馒头: "bun", 青菜: "green",
-    蘑菇: "mushroom", 木耳: "wood ear", 黄瓜: "cucumber",
+    蘑菇: "mushroom", 木耳: "black wood fungi (wood ear)", 黄瓜: "cucumber",
     西红柿: "tomato", 番茄: "tomato", 米粉: "rice noodle", 米线: "rice noodle"
   };
   // Ranked candidates, best first. Only dishes scoring >= 25 count as a
@@ -2542,16 +2542,27 @@
   // waiter-facing lines and dish names). The language dropdown below only
   // picks the confirmation EMAIL language; the card itself stays English.
   var SUBSCRIBE_COPY = {
-    en: { title: "Register & Plans", line: "Your email is your account. We email you when there's something new — nothing else.", btn: "Subscribe", privacy: "Only Jade Bite updates. No marketing. Unsubscribe anytime.", done: "You're in.", doneLine: "We'll email you when there's something new.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device." }
+    en: { title: "Register & Plans", line: "Pick your plan and leave your email — no charge until checkout opens.", btnMonthly: "Subscribe · Monthly ($3.99/mo)", btnAnnual: "Subscribe · Annual ($29.99/yr)", privacy: "Includes 132 dishes, 12 diet cards, 15 cities, unlimited checks & no ads. Auto-renews unless cancelled anytime.", done: "You're in.", doneLineMonthly: "Monthly ($3.99/mo) saved. We'll email you when checkout opens — no charge until then.", doneLineAnnual: "Annual ($29.99/yr) saved. We'll email you when checkout opens — no charge until then.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device." }
   };
   var subForm = $("subscribeForm"), subEmail = $("subscribeEmail");
+  var selectedPlan = "annual";
   function subCopy() { return SUBSCRIBE_COPY.en; }
+  function refreshPlanUI() {
+    var c = subCopy();
+    var picker = $("planPicker");
+    if (picker) {
+      Array.prototype.forEach.call(picker.querySelectorAll(".plan-box"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-plan") === selectedPlan ? "true" : "false");
+      });
+    }
+    if ($("subscribeBtn")) $("subscribeBtn").textContent = selectedPlan === "monthly" ? c.btnMonthly : c.btnAnnual;
+  }
   function applySubCopy() {
     var c = subCopy();
     $("subTitle").textContent = c.title;
     $("subLine").textContent = c.line;
-    $("subscribeBtn").textContent = c.btn;
     $("subPrivacy").textContent = c.privacy;
+    refreshPlanUI();
   }
   function showSubMsg(text) {
     var m = $("subscribeMsg");
@@ -2560,10 +2571,19 @@
   function showSubDone(c, already) {
     subForm.classList.add("hidden");
     $("subDoneTitle").textContent = already ? c.already : c.done;
-    $("subDoneLine").textContent = c.doneLine;
+    $("subDoneLine").textContent = selectedPlan === "monthly" ? c.doneLineMonthly : c.doneLineAnnual;
     $("subscribeDone").classList.remove("hidden");
   }
   if (subForm && subEmail) {
+    var planPicker = $("planPicker");
+    if (planPicker) {
+      Array.prototype.forEach.call(planPicker.querySelectorAll(".plan-box"), function (b) {
+        b.onclick = function () {
+          selectedPlan = b.getAttribute("data-plan") || "annual";
+          refreshPlanUI();
+        };
+      });
+    }
     applySubCopy();
     subForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -2574,7 +2594,7 @@
       fetch(SUBSCRIBE_API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email, lang: "en", source: "chinabite-site" })
+        body: JSON.stringify({ email: email, lang: "en", plan: selectedPlan, source: "chinabite-site" })
       }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (res) {
         $("subscribeBtn").disabled = false;
         if (res.status === 201) showSubDone(c, false);

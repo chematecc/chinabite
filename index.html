@@ -40,7 +40,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{document.documentElement.setAttribute('data-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="preconnect" href="https://api.jadebite.otto-lux.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=614">
+<link rel="stylesheet" href="styles.css?v=615">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,12 +209,12 @@
       "@type": "Recipe",
       "@id": "https://jadebite.jadebite.otto-lux.com/dish/yuxiang/",
       "name": "Fish-Fragrant Pork (no fish) (鱼香肉丝)",
-      "description": "Shredded pork, wood ear, bamboo shoots",
+      "description": "Shredded pork, black wood fungi (wood ear), bamboo shoots",
       "recipeCuisine": "Chinese",
       "inLanguage": "en",
       "recipeIngredient": [
         "Shredded pork",
-        "wood ear",
+        "black wood fungi (wood ear)",
         "bamboo shoots"
 ]
     },
@@ -950,24 +950,24 @@
       "@type": "Recipe",
       "@id": "https://jadebite.jadebite.otto-lux.com/dish/suchao-sansi/",
       "name": "Stir-Fried Three Vegetables (素炒三丝)",
-      "description": "Carrot, wood ear, green pepper",
+      "description": "Carrot, black wood fungi (wood ear), green pepper",
       "recipeCuisine": "Chinese",
       "inLanguage": "en",
       "recipeIngredient": [
         "Carrot",
-        "wood ear",
+        "black wood fungi (wood ear)",
         "green pepper"
 ]
     },
     {
       "@type": "Recipe",
       "@id": "https://jadebite.jadebite.otto-lux.com/dish/liangban-muer/",
-      "name": "Cold Wood Ear Salad (凉拌木耳)",
-      "description": "Wood ear, garlic, vinegar",
+      "name": "Chilled Black Fungus Salad (Wood Fungi) (凉拌木耳)",
+      "description": "Black wood fungi (black wood fungi (wood ear) mushrooms), garlic, black vinegar",
       "recipeCuisine": "Chinese",
       "inLanguage": "en",
       "recipeIngredient": [
-        "Wood ear",
+        "Black wood fungi (wood ear)",
         "garlic",
         "vinegar"
 ]
@@ -1881,24 +1881,24 @@
 <img class="sub-mascot" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="56" height="56" loading="lazy">
 <p id="subLine">Your email is your account. We email you when there's something new — nothing else.</p>
 <form id="subscribeForm" novalidate>
+<p><b>Choose your plan</b></p>
+<div class="plan-grid" id="planPicker" role="radiogroup" aria-label="Subscription plan">
+<button type="button" class="plan-box" data-plan="monthly" aria-pressed="false">
+<span class="plan-name">Monthly</span>
+<span class="plan-price">$3.99 <span>/ month</span></span>
+<span class="plan-note">Auto-renews monthly unless cancelled.</span>
+</button>
+<button type="button" class="plan-box plan-best" data-plan="annual" aria-pressed="true">
+<span class="plan-name">Annual <span class="tag">Save 37%</span></span>
+<span class="plan-price">$29.99 <span>/ year</span></span>
+<span class="plan-note">Auto-renews yearly unless cancelled.</span>
+</button>
+</div>
 <label for="subscribeEmail">Email</label>
 <input type="email" id="subscribeEmail" class="blink-input" placeholder="you@example.com" autocomplete="email" required>
-<p><button type="submit" class="big" id="subscribeBtn">Subscribe</button></p>
+<p><button type="submit" class="big" id="subscribeBtn">Subscribe · Annual ($29.99/yr)</button></p>
 </form>
-<p class="small" id="subPrivacy">Only Jade Bite updates. No marketing. Unsubscribe anytime.</p>
-<div class="plan-grid">
-<div class="plan-box">
-<div class="plan-name">Monthly</div>
-<div class="plan-price">$3.99 <span>/ month</span></div>
-<div class="plan-note">Renews monthly unless cancelled.</div>
-</div>
-<div class="plan-box plan-best">
-<div class="plan-name">Annual <span class="tag">Save 37%</span></div>
-<div class="plan-price">$29.99 <span>/ year</span></div>
-<div class="plan-note">Renews yearly unless cancelled.</div>
-</div>
-</div>
-<p class="small"><b>Includes:</b> 132 dishes with photos, 12 diet cards, 15 cities, unlimited checks, and no ads. Subscriptions auto-renew unless you actively cancel before the next billing date. Payments aren't open yet — leave your email above and we'll notify you when checkout opens.</p>
+<p class="small" id="subPrivacy">Includes 132 dishes, 12 diet cards, 15 cities, unlimited checks &amp; no ads. Payments aren't open yet — no charge until checkout launches. Cancel anytime.</p>
 <p class="small hidden" id="subscribeMsg" role="status"></p>
 <div id="subscribeDone" class="hidden">
 <img class="sub-mascot" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="56" height="56" loading="lazy">

@@ -21,7 +21,7 @@
 
 - 麻婆豆腐 (Má pó dòufu) — Mapo Tofu: Tofu, minced pork, chili bean paste. Spice 3/3.
 - 宫保鸡丁 (Gōng bǎo jī dīng) — Kung Pao Chicken: Chicken, peanuts, dried chili. Spice 2/3.
-- 鱼香肉丝 (Yú xiāng ròu sī) — Fish-Fragrant Pork (no fish): Shredded pork, wood ear, bamboo shoots. Spice 2/3.
+- 鱼香肉丝 (Yú xiāng ròu sī) — Fish-Fragrant Pork (no fish): Shredded pork, black wood fungi (wood ear), bamboo shoots. Spice 2/3.
 - 糖醋排骨 (Táng cù pái gǔ) — Sweet & Sour Pork Ribs: Pork ribs, sugar, black vinegar. Spice 0/3.
 - 小笼包 (Xiǎo lóng bāo) — Soup Dumplings (Xiaolongbao): Pork filling, wheat wrapper, hot soup. Spice 0/3.
 - 饺子 (Jiǎo zi) — Dumplings (Jiaozi): Wheat wrapper; pork, shrimp, or veg. Spice 0/3.
@@ -78,8 +78,8 @@
 - 干煸四季豆 (Gān biān sì jì dòu) — Dry-Fried Green Beans: Green beans, dried chili, garlic. Spice 2/3.
 - 蒜蓉西兰花 (Suàn róng xī lán huā) — Garlic Broccoli: Broccoli, garlic. Spice 0/3.
 - 清炒时蔬 (Qīng chǎo shí shū) — Stir-Fried Seasonal Greens: Seasonal greens, garlic. Spice 0/3.
-- 素炒三丝 (Sù chǎo sān sī) — Stir-Fried Three Vegetables: Carrot, wood ear, green pepper. Spice 0/3.
-- 凉拌木耳 (Liáng bàn mù ěr) — Cold Wood Ear Salad: Wood ear, garlic, vinegar. Spice 1/3.
+- 素炒三丝 (Sù chǎo sān sī) — Stir-Fried Three Vegetables: Carrot, black wood fungi (wood ear), green pepper. Spice 0/3.
+- 凉拌木耳 (Liáng bàn mù ěr) — Chilled Black Fungus Salad (Wood Fungi): Black wood fungi (black wood fungi (wood ear) mushrooms), garlic, black vinegar. Spice 1/3.
 - 番茄蛋花汤 (Fān qié dàn huā tāng) — Tomato Egg Drop Soup: Tomato, egg, water. Spice 0/3.
 - 紫菜蛋花汤 (Zǐ cài dàn huā tāng) — Seaweed Egg Drop Soup: Seaweed, egg. Spice 0/3.
 - 罗汉斋 (Luó hàn zhāi) — Buddha's Delight (Luohan Zhai): Mixed veg, tofu, mushrooms. Spice 0/3.
