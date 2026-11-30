@@ -1478,9 +1478,10 @@
       el.setAttribute("aria-selected", on ? "true" : "false");
     });
     if (renderSigGroups) renderSigGroups(selectedCity);
-    if (!selectedCity || noScroll) return;
     var hs = $("homeSignature");
-    if (hs) { if (hs.tagName === "DETAILS") hs.open = true; hs.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (hs && hs.tagName === "DETAILS") hs.open = true;
+    if (!selectedCity || noScroll) return;
+    if (hs) hs.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   renderHomeSignature();
   function renderHomeCities() {
@@ -1519,9 +1520,10 @@
         card.setAttribute("data-city", c.id);
         card.setAttribute("aria-selected", id === selectedCity ? "true" : "false");
         var cImg = CITY_IMG[c.id];
-        // Thumbnail card: the full city photo (118x88 cover crop), not
-        // the square crop — 29 Nov 2026, Oliver: cities show as thumbnails.
-        card.innerHTML = (cImg ? '<img src="' + cImg + '" alt="" width="118" height="88" loading="lazy">' : "") +
+        var cThumb = cImg ? cImg.replace(/\.webp$/, "-sq.webp") : null;
+        // Thumbnail card: 533x533 square crop (4.5x Retina for 118x88), eager-loaded
+        // so horizontal swiping on mobile never shows blank lazy-load tiles.
+        card.innerHTML = (cThumb ? '<img src="' + cThumb + '" alt="" width="118" height="88" onerror="this.onerror=null;this.src=\'' + cImg + '\'">' : "") +
           "<p>" + esc(c.en) + "<small>" + (c.mustEat || []).length + " must-eats</small></p>";
         card.onclick = function () {
           cityUserPicked = true; // a real user pick beats later location upgrades
