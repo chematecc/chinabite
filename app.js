@@ -1169,7 +1169,7 @@
   // character) — never another dish's photo.
   var DISH_IMG = {
   "baiqie-chicken": "assets/dish-baiqiechicken.webp", "bingfen": "assets/dish-bingfen.webp", "blanched-shrimp": "assets/dish-blanchedshrimp.webp",
-  "bobo-chicken": "assets/dish-bobochicken.webp", "changfen": "assets/dish-changfen.webp", "chaoshan-beef-balls": "assets/dish-chaoshanbeefballs.webp",
+  "bobo-chicken": "assets/dish-bobochicken.webp", "changfen": "assets/dish-changfen.webp?v=613", "chaoshan-beef-balls": "assets/dish-chaoshanbeefballs.webp",
   "chashao-bao": "assets/dish-chashaobao.webp", "chengdu-zhongshuijiao": "assets/dish-chengduzhongshuijiao.webp",
   "chongqing-noodles": "assets/dish-chongqingnoodles.webp", "congyou-banmian": "assets/dish-congyoubanmian.webp", "congyou-bing": "assets/dish-congyoubing.webp", "dahu-mian": "assets/dish-dahumian.webp",
   "dandan-mian": "assets/dish-dandanmian.webp", "daoxiao-mian": "assets/dish-daoxiaomian.webp", "dapanji": "assets/dish-dapanji.webp",
@@ -1243,7 +1243,7 @@
     var row = document.createElement("div");
     row.className = "dish";
     var dImg = DISH_IMG[d.id];
-    var dThumb = dImg ? dImg.replace(/\.webp$/, "-240.webp") : null;
+    var dThumb = dImg ? dImg.replace(/\.webp(\?[^#]*)?$/, "-240.webp$1") : null;
     var dThumbHtml = dThumb
       ? '<span class="dish-thumb"><img src="' + dThumb + '" alt="" width="64" height="64" loading="lazy" onerror="this.onerror=null;this.src=\'' + dImg + '\'"></span>'
       : '<span class="dish-thumb-ph" aria-hidden="true"><span class="ph-zh">' + esc((d.zh || "?").charAt(0)) + '</span></span>';
