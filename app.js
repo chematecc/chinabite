@@ -1134,7 +1134,7 @@
   }
   $("dishInput").addEventListener("input", function () {
     clearTimeout(suggestTimer);
-    suggestTimer = setTimeout(showSuggestions, 150);
+    suggestTimer = setTimeout(showSuggestions, 60);
   });
   $("dishInput").addEventListener("blur", function () {
     // Let the tap on a suggestion land before the list disappears.
@@ -2028,6 +2028,12 @@
   };
   cardsEl.parentNode.insertBefore(myCardBtn, cardsEl);
   $("closeCardBtn").onclick = function () { $("cardOverlay").classList.add("hidden"); };
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if ($("cardOverlay") && !$("cardOverlay").classList.contains("hidden")) $("cardOverlay").classList.add("hidden");
+      if ($("slipOverlay") && !$("slipOverlay").classList.contains("hidden")) $("slipOverlay").classList.add("hidden");
+    }
+  });
 
   // ---- Drinks & beer (v5.9) ----
   // Same folding-card shape as Diet Cards; the culture note lives in the
@@ -2407,6 +2413,26 @@
     });
     return best;
   }
+  function downscaleForOcr(dataUrl, maxDim) {
+    maxDim = maxDim || 1400;
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h || (w <= maxDim && h <= maxDim)) { resolve(dataUrl); return; }
+        var scale = maxDim / Math.max(w, h);
+        var cw = Math.round(w * scale), ch = Math.round(h * scale);
+        var c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d");
+        if (!ctx) { resolve(dataUrl); return; }
+        ctx.drawImage(img, 0, 0, cw, ch);
+        try { resolve(c.toDataURL("image/jpeg", 0.88)); } catch (e) { resolve(dataUrl); }
+      };
+      img.onerror = function () { resolve(dataUrl); };
+      img.src = dataUrl;
+    });
+  }
   var cameraBtn = $("cameraBtn"), photoInput = $("photoInput");
   if (cameraBtn && photoInput) {
     cameraBtn.onclick = function () { markWay(cameraBtn); photoInput.click(); };
@@ -2423,13 +2449,18 @@
         if (!st) return;
         st.classList.remove("hidden");
         st.textContent = "Photo saved on this device — not uploaded. Reading the menu…";
-        loadOCR().then(function (ok) {
+        Promise.all([loadOCR(), downscaleForOcr(reader.result, 1400)]).then(function (pair) {
+          var ok = pair[0], ocrSrc = pair[1];
           if (!ok || !window.Tesseract) {
             st.textContent = "Photo's saved on your phone — I didn't upload it. I couldn't load the menu reader here (it needs network). Tap Dishes below and pick one — I'll tell you in 3 seconds. Or type the name.";
             return;
           }
-          return window.Tesseract.recognize(reader.result, "eng+chi_sim", {
-            logger: function () {}
+          return window.Tesseract.recognize(ocrSrc, "eng+chi_sim", {
+            logger: function (m) {
+              if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+                st.textContent = "Reading the menu… " + Math.round(m.progress * 100) + "%";
+              }
+            }
           }).then(function (res) {
             var conf = res && res.data ? res.data.confidence : 0;
             var dish = matchOcrText(res && res.data ? res.data.text : "");
@@ -2511,9 +2542,9 @@
   // waiter-facing lines and dish names). The language dropdown below only
   // picks the confirmation EMAIL language; the card itself stays English.
   var SUBSCRIBE_COPY = {
-    en: { title: "Register.", line: "Your email is your account. We email you when there's something new — nothing else.", btn: "Subscribe", privacy: "Only Jade Bite updates. No marketing. Unsubscribe anytime.", done: "You're in.", doneLine: "We'll email you when there's something new.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device." }
+    en: { title: "Register & Plans", line: "Your email is your account. We email you when there's something new — nothing else.", btn: "Subscribe", privacy: "Only Jade Bite updates. No marketing. Unsubscribe anytime.", done: "You're in.", doneLine: "We'll email you when there's something new.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device." }
   };
-  var subForm = $("subscribeForm"), subEmail = $("subscribeEmail"), subLang = $("subscribeLang");
+  var subForm = $("subscribeForm"), subEmail = $("subscribeEmail");
   function subCopy() { return SUBSCRIBE_COPY.en; }
   function applySubCopy() {
     var c = subCopy();
@@ -2532,7 +2563,7 @@
     $("subDoneLine").textContent = c.doneLine;
     $("subscribeDone").classList.remove("hidden");
   }
-  if (subForm && subEmail && subLang) {
+  if (subForm && subEmail) {
     applySubCopy();
     subForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -2543,7 +2574,7 @@
       fetch(SUBSCRIBE_API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email, lang: subLang.value, source: "chinabite-site" })
+        body: JSON.stringify({ email: email, lang: "en", source: "chinabite-site" })
       }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (res) {
         $("subscribeBtn").disabled = false;
         if (res.status === 201) showSubDone(c, false);
@@ -2975,9 +3006,10 @@
     return new Promise(function (resolve) {
       var reader = new FileReader();
       reader.onload = function () {
-        loadOCR().then(function (ok) {
+        Promise.all([loadOCR(), downscaleForOcr(reader.result, 1400)]).then(function (pair) {
+          var ok = pair[0], ocrSrc = pair[1];
           if (!ok || !window.Tesseract) return resolve({ dish: null, confidence: 0, reason: "no-ocr" });
-          return window.Tesseract.recognize(reader.result, "eng+chi_sim", { logger: function () {} }).then(function (res) {
+          return window.Tesseract.recognize(ocrSrc, "eng+chi_sim", { logger: function () {} }).then(function (res) {
             var conf = res && res.data ? res.data.confidence : 0;
             var dish = matchOcrText(res && res.data ? res.data.text : "");
             resolve({ dish: dish || null, confidence: conf, reason: dish ? "ok" : "no-match" });

@@ -39,6 +39,7 @@
 <meta name="apple-mobile-web-app-title" content="Jade Bite">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{document.documentElement.setAttribute('data-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="preconnect" href="https://api.jadebite.otto-lux.com" crossorigin>
 <link rel="stylesheet" href="styles.css?v=612">
 <script type="application/ld+json">
 {
@@ -1882,15 +1883,6 @@
 <form id="subscribeForm" novalidate>
 <label for="subscribeEmail">Email</label>
 <input type="email" id="subscribeEmail" class="blink-input" placeholder="you@example.com" autocomplete="email" required>
-<label for="subscribeLang">Language</label>
-<select id="subscribeLang">
-<option value="en" selected>English</option>
-<option value="zh">Chinese</option>
-<option value="ja">Japanese</option>
-<option value="ko">Korean</option>
-<option value="de">German</option>
-<option value="fr">French</option>
-</select>
 <p><button type="submit" class="big" id="subscribeBtn">Subscribe</button></p>
 </form>
 <p class="small" id="subPrivacy">Only Jade Bite updates. No marketing. Unsubscribe anytime.</p>
