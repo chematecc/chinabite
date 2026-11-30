@@ -2802,7 +2802,7 @@
           window.location.href = res.data.url;
           return;
         }
-        if (res.status === 503 && res.data && res.data.code === "STRIPE_NOT_CONFIGURED") {
+        if (res.status === 503 && res.data && (res.data.code === "STRIPE_NOT_CONFIGURED" || res.data.error === "STRIPE_NOT_CONFIGURED")) {
           return fetch(SUBSCRIBE_API, {
             method: "POST",
             headers: { "content-type": "application/json" },
@@ -2844,7 +2844,7 @@
         cleanUrl.searchParams.delete("session_id");
         history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
       } catch (e) {}
-    } else if (ck === "cancel") {
+    } else if (ck === "cancel" || ck === "cancelled") {
       showSubMsg(subCopy().checkoutCancel);
       setTimeout(function () { if (window.JadeBite && window.JadeBite.showView) window.JadeBite.showView("account"); }, 0);
       try {
