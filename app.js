@@ -606,9 +606,9 @@
       return { k: "ok", t: t(lang, "verdict.ok"), why: containsText(lang, dish) };
     }
     if (id === "treenut") {
-      // No dish carries treenut data yet (0/132) — never call it safe.
-      // Unknown, not a skip: ask before ordering.
-      return { k: "ask", t: t(lang, "verdict.ask"), why: t(lang, "why.treenutUnknown") };
+      if (has("treenut")) return { k: "no", t: t(lang, "verdict.no"), why: t(lang, "why.treenut") };
+      if (has("peanut")) return { k: "ask", t: t(lang, "verdict.ask"), why: t(lang, "why.treenutCross") };
+      return { k: "ok", t: t(lang, "verdict.ok"), why: containsText(lang, dish) };
     }
     if (id === "gluten") {
       if (has("gluten")) return { k: "no", t: t(lang, "verdict.no"), why: t(lang, "why.gluten", { contains: containsText(lang, dish) }) };
@@ -1989,15 +1989,9 @@
       var photo = dImg
         ? '<img class="thumb" src="' + dImg + '" alt="' + esc(c.en) + '" width="52" height="52" loading="lazy">'
         : '<img class="thumb" src="assets/china-bite-mascot-dumpling-288.webp" alt="Bun" width="52" height="52" loading="lazy">';
-      var sub, tag = "";
-      if (c.id === "treenut") {
-        sub = '0 of ' + D.dishes.length + ' confirmed — <span class="hl">ask them first</span>';
-        tag = ' <span class="tag soft">Unknown</span>';
-      } else {
-        sub = esc(n + " of " + D.dishes.length + " dishes");
-      }
+      var sub = esc(n + " of " + D.dishes.length + " dishes");
       row.innerHTML = photo +
-        '<div class="row-body"><div class="row-title"><b>' + esc(c.en) + "</b>" + tag + '</div><div class="row-sub">' + sub + "</div></div>" +
+        '<div class="row-body"><div class="row-title"><b>' + esc(c.en) + '</b></div><div class="row-sub">' + sub + "</div></div>" +
         '<button type="button" class="row-share">Share</button><span class="chev">›</span>';
       row.onclick = function () {
         overlayCtx = { kind: "diet", card: c };
