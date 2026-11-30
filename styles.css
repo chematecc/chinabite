@@ -777,3 +777,13 @@ html[data-theme="dark"] .switch{background:#39393D}
 .pair-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
 .pair-chip{border:1px solid var(--line-strong);background:var(--card2);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;min-height:32px;margin:0;box-shadow:none}
 .pair-chip:hover{border-color:var(--accent-solid);color:var(--accent);box-shadow:none}
+@media (max-width: 639px){
+  main{padding:10px 14px 92px}
+  .card{margin:10px 0;border-radius:18px}
+  .card>summary{padding:14px 16px}
+  .card-body{padding:0 16px 16px}
+  .home-sec{margin:14px 0}
+  .hero-photo-top img{max-height:190px;object-fit:cover}
+  .hero-photo-sm img{max-height:150px;object-fit:cover}
+  .plan-grid{grid-template-columns:1fr}
+}

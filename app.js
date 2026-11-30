@@ -3022,7 +3022,7 @@
   // slip keep working.
   var VIEW_SECTIONS = ["largeTitle", "homeView", "chatView", "chatComposer", "decoder", "dishPicker", "qrSection", "dietSection", "drinksSection", "adSection", "citiesSection", "meituanSection", "accountDietCard", "accountFavsCard", "shareSection", "referral", "faqSection", "subscribe"];
   var VIEWS = {
-    home: ["largeTitle", "homeView", "decoder"],
+    home: ["largeTitle", "homeView"],
     chat: ["chatView", "chatComposer"],
     search: ["largeTitle", "decoder", "dietSection"],
     dishes: ["largeTitle", "dishPicker", "drinksSection"],
