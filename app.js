@@ -41,30 +41,40 @@
     rewardedEnabled: true,
     adTestMode: true   // 上线正式收量后改 false
   };
-  // 来华刚需联盟赞助卡（Airalo / Trip.com / Klook）：
-  // 申请到联盟追踪链接后填入对应 url 字段，即自动展示可点击跳转按钮（rel="sponsored"）。
+  // 来华刚需联盟赞助卡（直接复用 China Visa Check 已获批的联盟账号，用 sub-id 区分 Jade Bite 来源）：
+  // - Airalo (Travelpayouts project 579590)
+  // - Trip.com (Alliance ID 11092936, SID 334111702, trip_sub1=jadebite)
+  // - Klook (Travelpayouts project 579590)
+  // - SafetyWing (Ambassador 26608751, utm_content=jadebite)
   // Pro 会员与 DEV_MODE 下完全隐藏。
   var SPONSOR_ADS = [
     {
       partner: "Airalo · China eSIM",
-      headline: "Stay online in China without a VPN",
-      desc: "Use Google Maps, WhatsApp & Alipay the moment you land.",
+      headline: "Internet the moment you land in China",
+      desc: "Set up an eSIM before you fly so Alipay, maps & Jade Bite work right away.",
       cta: "Get China eSIM →",
-      url: ""
+      url: "https://airalo.tpx.gr/B8wzEyA7"
     },
     {
       partner: "Trip.com · China Trains & Hotels",
       headline: "Book China high-speed trains & hotels",
       desc: "Foreign Visa/Mastercard accepted. Instant e-tickets with your passport.",
       cta: "Check Trains & Hotels →",
-      url: ""
+      url: "https://www.trip.com/hotels/?Allianceid=11092936&SID=334111702&trip_sub1=jadebite&trip_sub3=D20417616"
     },
     {
       partner: "Klook · China Attractions",
       headline: "Skip the line at China's top sights",
       desc: "Forbidden City, Shanghai Disneyland & local street food tours.",
       cta: "Explore China Passes →",
-      url: ""
+      url: "https://klook.tpx.gr/4ScCUtcB"
+    },
+    {
+      partner: "SafetyWing · Travel Insurance",
+      headline: "Nomad & travel medical cover for China",
+      desc: "Flexible coverage you can buy even after your trip has started.",
+      cta: "Check Coverage →",
+      url: "https://safetywing.com/nomad-insurance?referenceID=26608751&utm_source=26608751&utm_medium=Ambassador&utm_content=jadebite"
     }
   ];
   var D = window.CHINABITE_DATA;
