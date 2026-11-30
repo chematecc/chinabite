@@ -777,6 +777,7 @@ html[data-theme="dark"] .switch{background:#39393D}
 .pair-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
 .pair-chip{border:1px solid var(--line-strong);background:var(--card2);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;min-height:32px;margin:0;box-shadow:none}
 .pair-chip:hover{border-color:var(--accent-solid);color:var(--accent);box-shadow:none}
+button, .chip, .btn-link, .bottomnav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width: 639px){
   main{padding:10px 14px 92px}
   .card{margin:10px 0;border-radius:18px}
@@ -786,4 +787,12 @@ html[data-theme="dark"] .switch{background:#39393D}
   .hero-photo-top img{max-height:190px;object-fit:cover}
   .hero-photo-sm img{max-height:150px;object-fit:cover}
   .plan-grid{grid-template-columns:1fr}
+  button{min-height:46px;padding:11px 16px}
+  .card-body p>button:not(.chip):not(.mic-btn):not(.fav-btn):not(.dish-main),
+  .ad p>button{width:100%;margin:4px 0}
+  .share-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .share-row .share-btn{width:100%;text-align:center;margin:0}
+  .bottomnav{width:calc(100% - 20px);bottom:10px}
+  .bottomnav a{min-height:52px;font-size:11px}
+  .bottomnav a.nav-decode{min-height:70px;margin:-14px 2px 0}
 }
