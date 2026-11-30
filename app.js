@@ -2064,7 +2064,7 @@
   // never a specific brand's photo on another brand's row.
   var DRINK_IMG = { suanmeitang: "assets/dish-suanmeitang-240.webp" };
   var DRINK_CAT_IMG = { beer: "assets/human/beer-toast-sq.jpg", tea: "assets/human/tea-set-sq.jpg" };
-  var DRINK_CAT_LABEL = { beer: "Beer", soft: "Soft", tea: "Tea", juice: "Juice", spirit: "Spirit" };
+  var DRINK_CAT_LABEL = { boba: "Boba", coffee: "Coffee", beer: "Beer", soft: "Soft", tea: "Tea", juice: "Juice", spirit: "Spirit" };
   function drinkCardHTML(dr, pfx) {
     var temp = drinkTemp[dr.id] || dr.defaultTemp;
     var drImg = DRINK_IMG[dr.id] || DRINK_CAT_IMG[dr.cat];
@@ -2099,10 +2099,32 @@
     var add = root.querySelector('[data-drink-add="' + dr.id + '"]');
     if (add) add.onclick = function () { addDrinkToOrder(dr); };
   }
-  var DRINK_CATS = [["all", "All"], ["beer", "Beer"], ["soft", "Soft drinks"], ["tea", "Tea"], ["juice", "Juice & traditional"], ["spirit", "Spirits"]];
+  var DRINK_CATS = [["all", "All"], ["boba", "Milk Tea & Boba"], ["coffee", "Coffee"], ["beer", "Beer"], ["soft", "Soft drinks"], ["tea", "Tea"], ["juice", "Juice & traditional"], ["spirit", "Spirits"]];
+  function renderDrinkBrands() {
+    var box = $("drinkBrands");
+    if (!box) return;
+    var list = (DR.brands || []).filter(function (b) {
+      return drinkCat === "all" || b.group === drinkCat;
+    });
+    if (!list.length) list = DR.brands || [];
+    box.innerHTML = list.map(function (b) {
+      var logoSvg = '<svg class="brand-logo" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">' +
+        '<rect width="44" height="44" rx="12" fill="' + esc(b.bg) + '"/>' +
+        '<text x="22" y="27" text-anchor="middle" fill="' + esc(b.fg) + '" font-family="Manrope,sans-serif" font-size="14" font-weight="700" letter-spacing="0.5">' + esc(b.mono) + '</text>' +
+        '</svg>';
+      return '<div class="brand-card">' +
+        logoSvg +
+        '<div class="brand-body">' +
+        '<div class="brand-head"><b>' + esc(b.name) + '</b> <span class="muted">' + esc(b.zh) + '</span> <span class="tag soft">' + esc(b.tag) + '</span></div>' +
+        '<div class="small"><b>Try:</b> ' + esc(b.order) + '</div>' +
+        '<div class="small muted">' + esc(b.note) + '</div>' +
+        '</div></div>';
+    }).join("");
+  }
   function renderDrinks() {
     var list = $("drinkList");
     if (!list) return;
+    renderDrinkBrands();
     var cc = $("drinkCatChips");
     if (cc) {
       cc.innerHTML = DRINK_CATS.map(function (c) {
