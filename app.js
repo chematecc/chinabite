@@ -41,6 +41,32 @@
     rewardedEnabled: true,
     adTestMode: true   // 上线正式收量后改 false
   };
+  // 来华刚需联盟赞助卡（Airalo / Trip.com / Klook）：
+  // 申请到联盟追踪链接后填入对应 url 字段，即自动展示可点击跳转按钮（rel="sponsored"）。
+  // Pro 会员与 DEV_MODE 下完全隐藏。
+  var SPONSOR_ADS = [
+    {
+      partner: "Airalo · China eSIM",
+      headline: "Stay online in China without a VPN",
+      desc: "Use Google Maps, WhatsApp & Alipay the moment you land.",
+      cta: "Get China eSIM →",
+      url: ""
+    },
+    {
+      partner: "Trip.com · China Trains & Hotels",
+      headline: "Book China high-speed trains & hotels",
+      desc: "Foreign Visa/Mastercard accepted. Instant e-tickets with your passport.",
+      cta: "Check Trains & Hotels →",
+      url: ""
+    },
+    {
+      partner: "Klook · China Attractions",
+      headline: "Skip the line at China's top sights",
+      desc: "Forbidden City, Shanghai Disneyland & local street food tours.",
+      cta: "Explore China Passes →",
+      url: ""
+    }
+  ];
   var D = window.CHINABITE_DATA;
   // v5.9: drinks live in drinks.js — same shape as the dishes, separate
   // file so the 132-dish data is never touched. DR.drinks, DR.aliases.
@@ -2631,6 +2657,28 @@
   // PAYWALL：DEV_MODE 或 Pro 用户绝不加载广告脚本、不展示广告位。
   var adsInitialized = false;
   var adsReady = false;
+  var sponsorIdx = Math.floor(Math.random() * SPONSOR_ADS.length);
+  function nextSponsorAd() {
+    var item = SPONSOR_ADS[sponsorIdx % SPONSOR_ADS.length];
+    sponsorIdx = (sponsorIdx + 1) % SPONSOR_ADS.length;
+    return item;
+  }
+  function renderSponsorStrip() {
+    var strip = $("sponsorSlotCard");
+    if (!strip) return;
+    if (isPro() || !SPONSOR_ADS.length) {
+      strip.classList.add("hidden");
+      strip.innerHTML = "";
+      return;
+    }
+    var item = SPONSOR_ADS[sponsorIdx % SPONSOR_ADS.length];
+    strip.classList.remove("hidden");
+    strip.innerHTML =
+      '<div class="sponsor-kicker">Sponsored · ' + esc(item.partner) + '</div>' +
+      '<h4>' + esc(item.headline) + '</h4>' +
+      '<p>' + esc(item.desc) + '</p>' +
+      (item.url ? '<a class="btn-link" href="' + esc(item.url) + '" target="_blank" rel="noopener sponsored">' + esc(item.cta) + '</a>' : '');
+  }
   function grantAdBonus() {
     state.bonus += PAYWALL.adBonusPerWatch;
     state.adsToday++;
@@ -2669,9 +2717,23 @@
     }
   }
   initAdSense();
+  renderSponsorStrip();
 
   var adTimer = null;
   function runFallbackAdOverlay() {
+    var item = nextSponsorAd();
+    if ($("adPartnerName")) $("adPartnerName").textContent = item.partner;
+    if ($("adHeadline")) $("adHeadline").textContent = item.headline;
+    if ($("adDesc")) $("adDesc").textContent = item.desc;
+    if ($("adCtaWrap") && $("adCtaLink")) {
+      if (item.url) {
+        $("adCtaLink").href = item.url;
+        $("adCtaLink").textContent = item.cta;
+        $("adCtaWrap").classList.remove("hidden");
+      } else {
+        $("adCtaWrap").classList.add("hidden");
+      }
+    }
     var n = 5;
     $("adOverlay").classList.remove("hidden");
     $("adCount").textContent = n;
@@ -2802,6 +2864,7 @@
     }
     if ($("adSection") && isPro()) $("adSection").classList.add("hidden");
     if ($("adOverlay") && isPro()) $("adOverlay").classList.add("hidden");
+    renderSponsorStrip();
     updateCounts();
   }
   function fetchSubStatus(opts) {

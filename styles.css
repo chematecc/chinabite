@@ -205,6 +205,10 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.ask{background:var(--warn-bg);color:var(--warn)}.badge.no{background:var(--bad-bg);color:var(--bad)}
 .ad{border:1.5px dashed var(--accent);padding:18px;text-align:center;background:var(--card2);border-radius:24px}
 .ad .count{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--accent)}
+.sponsor-strip{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 14px;margin:10px 0}
+.sponsor-strip .sponsor-kicker{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.sponsor-strip h4{margin:0 0 4px;font-size:15px}
+.sponsor-strip p{margin:0 0 8px;font-size:13px;color:var(--muted)}
 .overlay{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:50;padding:24px;overflow:auto}
 .overlay .bigzh{color:var(--ink)}
 #slipOverlay>button,#cardOverlay>button{position:sticky;bottom:12px;width:100%;margin:16px 0 0}
