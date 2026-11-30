@@ -2276,10 +2276,6 @@
     }
   }
   renderDrinks();
-  var jumpDrinksBtn = $("jumpDrinksBtn");
-  if (jumpDrinksBtn) {
-    jumpDrinksBtn.onclick = function () { gotoSection("drinksSection"); };
-  }
   // Open the drinks section on one drink (decoder hit, home search, dish pairing).
   function showDrink(dr) {
     drinkCat = dr.cat || "all";
