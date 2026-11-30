@@ -18,7 +18,7 @@
 
 export const SUBSCRIBE_LANGS = ["en", "zh", "ja", "ko", "de", "fr"];
 export const SUBSCRIBE_API_PATH = "/api/subscribe";
-export const SITE_URL = "https://jadebite.otto-lux.com";
+export const SITE_URL = "https://otto-lux.com";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -70,7 +70,7 @@ export function subscribeConfirmTemplate(lang, email) {
     requestedLang: lang,
     subject,
     body,
-    from: "Jade Bite <hello@chinavisacheck.com>",
+    from: "Jade Bite <JB@otto-lux.com>",
     resend: { connected: false, sent: false, status: "待接 Resend 后发送（Resend 未接，未发送）" },
   };
 }

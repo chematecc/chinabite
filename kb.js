@@ -114,7 +114,7 @@
       answer: "No. The city lists show the type of place and the area — not a verified street address. Dianping has the real one." },
     { id: "kb-find", type: "faq", title: "Where can I find you?",
       keys: ["instagram", "tiktok", "follow", "social", "find you", "where can i find", "facebook", "where are you", "social media"],
-      answer: "We're #JadeBite on Instagram, TikTok and X — search any dish name there. Every dish has its own page too: jadebite.otto-lux.com/dish/mapo-tofu/" },
+      answer: "We're #JadeBite on Instagram, TikTok and X — search any dish name there. Every dish has its own page too: otto-lux.com/dish/mapo-tofu/" },
     { id: "kb-drinks-warm", type: "faq", title: "Why is my beer warm?",
       keys: ["warm beer", "beer warm", "my beer is warm", "beer is warm", "warm drink", "why is my beer", "why is my beer warm", "啤酒温", "beer not cold", "beer is not cold"],
       answer: "Short answer: that's normal here — not a mistake. Drinks arrive at room temperature unless you ask. For iced beer say 冰镇啤酒. The full phrase list is in Drinks & Beer — open it from Orders.",
