@@ -713,6 +713,18 @@
   // "Enlarge". overlayCtx remembers what is open so the zh-variant
   // toggle can rebuild it in the new variant.
   var overlayCtx = null;
+  var DIET_GUIDES = {
+    halal: {
+      firstCheck: "Look for the green 清真 (Qingzhen) sign on the storefront or menu. In regular restaurants, always confirm no pork, no lard (猪油), and no cooking wine (料酒) — even vegetable dishes may use lard.",
+      where: "Lanzhou Beef Noodle shops (兰州拉面) are in almost every city and neighbourhood. Xinjiang restaurants (新疆菜) are widely halal. Top cities: Xi'an (Muslim Quarter), Urumqi (Grand Bazaar), plus halal districts in Beijing, Shanghai, Guangzhou, and Chengdu.",
+      safe: "Halal beef noodles, cumin lamb skewers, naan flatbread, Xinjiang lamb pilaf, tomato & egg stir-fry, and plain steamed rice (always confirm plant oil)."
+    },
+    vegan: {
+      firstCheck: "In China, 'vegetarian' dishes often use oyster sauce (蚝油), chicken stock (鸡汤), or lard (猪油). Always confirm plant oil only (纯植物油), no oyster sauce, and no meat stock.",
+      where: "Buddhist vegetarian restaurants (素食馆 / 素菜馆) near major temples in Shanghai, Beijing, Hangzhou, Nanjing, Chengdu, Suzhou, Kunming, and Guilin are 100% vegan-safe. Soy-milk & plain steamed-bun breakfast stalls are also easy wins.",
+      safe: "Buddha's Delight (罗汉斋), Cold Cucumber Salad, Chilled Black Fungus Salad (Wood Fungi), Scallion Oil Pancakes, Oil-Splashed Noodles (confirm no meat), Naan flatbread, and plain soy milk."
+    }
+  };
   function renderCardOverlay() {
     if (!overlayCtx) return false;
     if (overlayCtx.kind === "waiter") {
@@ -726,8 +738,17 @@
         lines.map(function (l) { return "<p class=\"bigzh\">" + esc(zhOut(l)) + "</p>"; }).join("") + "<p>" + zhToggleHTML() + "</p>";
     } else {
       var c = overlayCtx.card;
+      var g = DIET_GUIDES[c.id];
+      var guideHtml = g
+        ? '<div class="subcard">' +
+          '<p><b>First check:</b> ' + esc(g.firstCheck) + '</p>' +
+          '<p><b>Where to eat in cities:</b> ' + esc(g.where) + '</p>' +
+          '<p><b>Usually safe:</b> ' + esc(g.safe) + '</p>' +
+          '</div>'
+        : "";
       $("cardOverlayText").innerHTML = "<h2>" + esc(c.en) + " · " + esc(zhOut(c.zh)) + "</h2>" +
-        c.lines.map(function (l) { return "<p class=\"bigzh\">" + esc(zhOut(l)) + "</p>"; }).join("") + "<p>" + zhToggleHTML() + "</p>";
+        c.lines.map(function (l) { return "<p class=\"bigzh\">" + esc(zhOut(l)) + "</p>"; }).join("") +
+        "<p>" + zhToggleHTML() + "</p>" + guideHtml;
     }
     return true;
   }
