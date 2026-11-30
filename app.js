@@ -1377,7 +1377,7 @@
       // Tall photo (220px) + cover crop = a tight close-up, not a
       // distant plate shot. No photo -> character tile.
       var thumb = img
-        ? '<img src="' + img + '" alt="' + esc(d.en) + '" width="200" height="150" loading="lazy">'
+        ? '<img src="' + img + '" alt="' + esc(d.en) + '" width="200" height="150">'
         : '<span class="sig-ph" aria-hidden="true"><span class="ph-zh">' + esc((d.zh || "?").charAt(0)) + '</span></span>';
       b.innerHTML = thumb + '<span class="sig-body"><span class="en">' + esc(d.en) + '</span><span class="zh">' + esc(d.zh) + '</span><span class="spice">Spicy ' + d.spicy + '/3</span></span>';
       // Same verdict path as everywhere else: checkDish -> decode -> renderResult.
@@ -1395,7 +1395,7 @@
         var img = CITY_IMG[g.city.id];
         if (img) {
           var ph = document.createElement("p");
-          ph.innerHTML = '<img class="city-img" src="' + img + '" alt="' + cityAlt(g.city) + '" width="491" height="327" loading="lazy">';
+          ph.innerHTML = '<img class="city-img" src="' + img + '" alt="' + cityAlt(g.city) + '" width="491" height="327">';
           wrap.appendChild(ph);
         }
         var h = document.createElement("p");

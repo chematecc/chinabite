@@ -703,16 +703,21 @@ html[data-theme="dark"] .switch{background:#39393D}
   .hero-slides,.hero-slide{height:240px}
   .swipe-hint{display:none}
   .city-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;overflow:visible;padding:4px 0 8px}
-  .city-card{flex:none;width:auto}
+  .city-card{flex:none;width:auto;transition:transform .15s ease,box-shadow .15s ease}
+  .city-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
   .city-card img{width:100%;height:96px;object-fit:cover}
+  .city-img{max-height:300px;width:100%;object-fit:cover}
   .sig-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:visible;padding:4px 0 8px}
-  .sig-card{flex:none;width:auto}
+  .sig-card{flex:none;width:auto;transition:transform .15s ease,box-shadow .15s ease}
+  .sig-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
   .sig-card img,.sig-ph{width:100%;height:170px}
   #dishList{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:transparent;box-shadow:none;overflow:visible}
-  #dishList .dish{border-radius:12px;box-shadow:var(--shadow);border-top:0}
+  #dishList .dish{border-radius:12px;box-shadow:var(--shadow);border-top:0;transition:box-shadow .15s ease}
+  #dishList .dish:hover{box-shadow:var(--shadow-lift)}
   #dishList .dish + .dish{border-top:0}
   #dietCards .group{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:transparent;box-shadow:none;overflow:visible}
-  #dietCards .row{background:var(--card);border-radius:12px;box-shadow:var(--shadow);border-top:0}
+  #dietCards .row{background:var(--card);border-radius:12px;box-shadow:var(--shadow);border-top:0;transition:box-shadow .15s ease}
+  #dietCards .row:hover{box-shadow:var(--shadow-lift)}
   #dietCards .row + .row{border-top:0}
   .bun-tab{right:0;bottom:32px}
   .bun-drawer-scrim{inset:0}
