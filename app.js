@@ -2163,12 +2163,14 @@
     });
     if (!list.length) list = DR.brands || [];
     box.innerHTML = list.map(function (b) {
-      var logoSvg = '<svg class="brand-logo" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">' +
-        '<rect width="44" height="44" rx="12" fill="' + esc(b.bg) + '"/>' +
-        '<text x="22" y="27" text-anchor="middle" fill="' + esc(b.fg) + '" font-family="Manrope,sans-serif" font-size="14" font-weight="700" letter-spacing="0.5">' + esc(b.mono) + '</text>' +
-        '</svg>';
+      var logoHtml = b.logo
+        ? '<span class="brand-logo-box"><img class="brand-logo-img" src="' + esc(b.logo) + '" alt="' + esc(b.name) + ' logo" width="44" height="44" loading="lazy"></span>'
+        : '<svg class="brand-logo" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">' +
+          '<rect width="44" height="44" rx="12" fill="' + esc(b.bg) + '"/>' +
+          '<text x="22" y="27" text-anchor="middle" fill="' + esc(b.fg) + '" font-family="Manrope,sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">' + esc(b.mono) + '</text>' +
+          '</svg>';
       return '<div class="brand-card">' +
-        logoSvg +
+        logoHtml +
         '<div class="brand-body">' +
         '<div class="brand-head"><b>' + esc(b.name) + '</b> <span class="muted">' + esc(b.zh) + '</span> <span class="tag soft">' + esc(b.tag) + '</span></div>' +
         '<div class="small"><b>Try:</b> ' + esc(b.order) + '</div>' +
