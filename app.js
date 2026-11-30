@@ -61,6 +61,18 @@
   // PAYWALL：DEV_MODE 下默认等同已购 Kit 预览（无限解码、无广告），
   // 付费预览开关本身保留，DEV_MODE=false 时恢复手动切换。
   var paidPreview = DEV_MODE;
+  var SUB_KEY = "jadebite_sub_v1";
+  function loadSubState() {
+    try { return JSON.parse(localStorage.getItem(SUB_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  var subState = loadSubState();
+  function saveSubState(next) {
+    subState = next || {};
+    try { localStorage.setItem(SUB_KEY, JSON.stringify(subState)); } catch (e) {}
+  }
+  function isPro() {
+    return !!(DEV_MODE || paidPreview || (subState && subState.tier === "pro"));
+  }
   // v4.3: diet profile is MULTI-SELECT — an array of diet ids.
   // [] = no restriction. "none" is not stored; it is the empty array.
   var PROFILE_KEY = "chinabite_diet_profile_v1";
@@ -403,8 +415,8 @@
   function bootLocation() { tryGps(); tryIp(); }
   setTimeout(bootLocation, 800); // let the page paint first; GPS may prompt
 
-  // PAYWALL：DEV_MODE 下解码无限次，不扣次数。
-  function remaining() { if (DEV_MODE) return Infinity; return Math.max(0, baseFree + state.bonus - state.used); }
+  // PAYWALL：DEV_MODE 或 Pro 订阅用户解码无限次，不扣次数。
+  function remaining() { if (isPro()) return Infinity; return Math.max(0, baseFree + state.bonus - state.used); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   // ---- Profiles (v4.3: MULTI-SELECT) ----
@@ -1076,7 +1088,7 @@
   function deliverDish(dish) {
     // PAYWALL：DEV_MODE 下 remaining() 为 Infinity，此分支永不触发；
     // DEV_MODE=false 时恢复：免费次数用完 → 挡住，去看广告或解锁。
-    if (remaining() <= 0 && !paidPreview) {
+    if (remaining() <= 0 && !isPro()) {
       $("result").className = "subcard";
       $("result").innerHTML = "<div class=\"verdict ask\">That's your free checks for today</div>" +
         "<p>Watch a 5-second ad and I'll give you 3 more.</p>" +
@@ -1085,9 +1097,9 @@
         ' <button type="button" class="ghost" onclick="window.JadeBite.showView(\'account\')">Go to Account</button>';
       return;
     }
-    // PAYWALL：DEV_MODE 下 paidPreview=true，不扣次数；
+    // PAYWALL：DEV_MODE 或 Pro 用户不扣次数；
     // DEV_MODE=false 且免费时才扣 1 次。
-    if (!paidPreview) { state.used++; save(); }
+    if (!isPro()) { state.used++; save(); }
     renderResult(dish);
   }
   // Fuzzy hit (1-2 edits): never auto-decode — show the guess and let the
@@ -2591,8 +2603,12 @@
       $("countBar").style.width = "100%";
       return;
     }
+    if (isPro()) {
+      $("countText").textContent = "Pro Active · unlimited checks ∞ · no ads";
+      $("countBar").style.width = "100%";
+      return;
+    }
     $("countText").textContent = "Left today: " + remaining() + " of " + (baseFree + state.bonus) +
-      (paidPreview ? " — Paid: unlimited, no ads" : "") +
       " · Ads: " + state.adsToday + "/" + PAYWALL.maxAdsPerDay;
     var pct = Math.min(100, Math.round(remaining() / Math.max(1, baseFree + state.bonus) * 100));
     $("countBar").style.width = pct + "%";
@@ -2607,7 +2623,7 @@
     // v6.1: paid = no ads. Paid users never reach this button (the ad
     // section is hidden for them), but guard anyway — never show an ad
     // to someone who paid to remove them.
-    if (paidPreview) return;
+    if (isPro()) return;
     if (state.adsToday >= PAYWALL.maxAdsPerDay) { alert("Ad limit: 5/day. Back tomorrow."); return; }
     var n = 5;
     $("adOverlay").classList.remove("hidden");
@@ -2636,7 +2652,11 @@
   // API 域名用 api.jadebite.otto-lux.com（Worker 自定义域名路由）：
   // workers.dev 生产域名 2026-11-26 14:38 起全站报 404 error code 1042，
   // 脚本本身正常（版本预览 URL 200），是生产路由故障，改走自定义域名绕过。
-  var SUBSCRIBE_API = "https://api.jadebite.otto-lux.com/api/subscribe";
+  var API_BASE = "https://api.jadebite.otto-lux.com";
+  var SUBSCRIBE_API = API_BASE + "/api/subscribe";
+  var CHECKOUT_API = API_BASE + "/api/checkout";
+  var PORTAL_API = API_BASE + "/api/portal";
+  var STATUS_API = API_BASE + "/api/subscription/status";
   // v6.1: sign-up copy — "new dishes first" is gone (Oliver: no use).
   // Your email IS your account: no password. We email only when there's
   // something new worth sending.
@@ -2645,10 +2665,10 @@
   // waiter-facing lines and dish names). The language dropdown below only
   // picks the confirmation EMAIL language; the card itself stays English.
   var SUBSCRIBE_COPY = {
-    en: { title: "Register & Plans", line: "Pick your plan and leave your email — no charge until checkout opens.", btnMonthly: "Subscribe · Monthly ($3.99/mo)", btnAnnual: "Subscribe · Annual ($29.99/yr)", privacy: "Includes 132 dishes, 12 diet cards, 15 cities, unlimited checks & no ads. Auto-renews unless cancelled anytime.", done: "You're in.", doneLineMonthly: "Monthly ($3.99/mo) saved. We'll email you when checkout opens — no charge until then.", doneLineAnnual: "Annual ($29.99/yr) saved. We'll email you when checkout opens — no charge until then.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device." }
+    en: { title: "Register & Plans", line: "Pick your plan and leave your email — no charge until checkout opens.", btnMonthly: "Subscribe · Monthly ($3.99/mo)", btnAnnual: "Subscribe · Annual ($29.99/yr)", privacy: "Includes 132 dishes, 12 diet cards, 15 cities, unlimited checks & no ads. Auto-renews unless cancelled anytime.", done: "You're in.", doneLineMonthly: "Monthly ($3.99/mo) saved. We'll email you when checkout opens — no charge until then.", doneLineAnnual: "Annual ($29.99/yr) saved. We'll email you when checkout opens — no charge until then.", already: "Already subscribed.", bad: "That email doesn't look right.", pending: "Couldn't reach the server. Saved on this device.", checkoutCancel: "Checkout cancelled — no charge was made.", proActive: "Pro Active", proLine: "Unlimited checks, all 132 dishes, 12 diet cards & zero ads." }
   };
   var subForm = $("subscribeForm"), subEmail = $("subscribeEmail");
-  var selectedPlan = "annual";
+  var selectedPlan = (subState && subState.plan === "monthly") ? "monthly" : "annual";
   function subCopy() { return SUBSCRIBE_COPY.en; }
   function refreshPlanUI() {
     var c = subCopy();
@@ -2669,15 +2689,86 @@
   }
   function showSubMsg(text) {
     var m = $("subscribeMsg");
+    if (!m) return;
     m.textContent = text; m.classList.remove("hidden");
   }
+  function hideSubMsg() {
+    var m = $("subscribeMsg");
+    if (m) m.classList.add("hidden");
+  }
   function showSubDone(c, already) {
-    subForm.classList.add("hidden");
+    if (subForm) subForm.classList.add("hidden");
     $("subDoneTitle").textContent = already ? c.already : c.done;
     $("subDoneLine").textContent = selectedPlan === "monthly" ? c.doneLineMonthly : c.doneLineAnnual;
+    if ($("manageSubWrap")) $("manageSubWrap").classList.add("hidden");
     $("subscribeDone").classList.remove("hidden");
   }
+  function syncProUI() {
+    var c = subCopy();
+    var pro = !!(subState && subState.tier === "pro");
+    if (pro) {
+      if (subForm) subForm.classList.add("hidden");
+      if ($("subscribeDone")) $("subscribeDone").classList.remove("hidden");
+      if ($("subDoneTitle")) $("subDoneTitle").textContent = c.proActive + (subState.plan === "monthly" ? " · Monthly" : " · Annual");
+      var extra = [];
+      if (subState.email) extra.push(subState.email);
+      if (subState.current_period_end) extra.push((subState.cancel_at_period_end ? "Ends " : "Renews ") + String(subState.current_period_end).slice(0, 10));
+      if ($("subDoneLine")) $("subDoneLine").textContent = c.proLine + (extra.length ? " (" + extra.join(" · ") + ")" : "");
+      if ($("manageSubWrap")) $("manageSubWrap").classList.remove("hidden");
+    }
+    if ($("adSection") && isPro()) $("adSection").classList.add("hidden");
+    if ($("adOverlay") && isPro()) $("adOverlay").classList.add("hidden");
+    updateCounts();
+  }
+  function fetchSubStatus(opts) {
+    opts = opts || {};
+    var qs = [];
+    if (opts.sessionId) qs.push("session_id=" + encodeURIComponent(opts.sessionId));
+    var em = opts.email || (subState && subState.email) || "";
+    if (em) qs.push("email=" + encodeURIComponent(em));
+    if (!qs.length) return Promise.resolve(null);
+    return fetch(STATUS_API + "?" + qs.join("&"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.tier !== "string") return null;
+        saveSubState({
+          tier: d.tier,
+          email: d.email || em,
+          plan: d.plan || selectedPlan,
+          status: d.status || (d.tier === "pro" ? "active" : "free"),
+          current_period_end: d.current_period_end || null,
+          cancel_at_period_end: !!d.cancel_at_period_end
+        });
+        syncProUI();
+        return d;
+      })
+      .catch(function () { return null; });
+  }
+  if ($("manageSubBtn")) {
+    $("manageSubBtn").addEventListener("click", function () {
+      var em = (subState && subState.email) || (subEmail && subEmail.value.trim()) || "";
+      if (!em) { showSubMsg("Enter your subscription email to manage billing."); return; }
+      $("manageSubBtn").disabled = true;
+      hideSubMsg();
+      fetch(PORTAL_API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: em, origin: location.origin })
+      }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (res) {
+        $("manageSubBtn").disabled = false;
+        if (res.status === 200 && res.data && res.data.url) {
+          window.location.href = res.data.url;
+        } else {
+          showSubMsg((res.data && res.data.error) || "Could not open billing portal.");
+        }
+      }).catch(function () {
+        $("manageSubBtn").disabled = false;
+        showSubMsg("Could not reach the billing server.");
+      });
+    });
+  }
   if (subForm && subEmail) {
+    if (subState && subState.email && !subEmail.value) subEmail.value = subState.email;
     var planPicker = $("planPicker");
     if (planPicker) {
       Array.prototype.forEach.call(planPicker.querySelectorAll(".plan-box"), function (b) {
@@ -2688,21 +2779,43 @@
       });
     }
     applySubCopy();
+    syncProUI();
     subForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var c = subCopy();
       var email = subEmail.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showSubMsg(c.bad); return; }
+      hideSubMsg();
       $("subscribeBtn").disabled = true;
-      fetch(SUBSCRIBE_API, {
+      fetch(CHECKOUT_API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email, lang: "en", plan: selectedPlan, source: "chinabite-site" })
+        body: JSON.stringify({ email: email, plan: selectedPlan, origin: location.origin })
       }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (res) {
+        if (res.status === 200 && res.data && res.data.url) {
+          saveSubState({
+            tier: (subState && subState.tier) || "free",
+            email: email,
+            plan: selectedPlan,
+            status: (subState && subState.status) || "checkout_pending"
+          });
+          window.location.href = res.data.url;
+          return;
+        }
+        if (res.status === 503 && res.data && res.data.code === "STRIPE_NOT_CONFIGURED") {
+          return fetch(SUBSCRIBE_API, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ email: email, lang: "en", plan: selectedPlan, source: "chinabite-site" })
+          }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (subRes) {
+            $("subscribeBtn").disabled = false;
+            if (subRes.status === 201) showSubDone(c, false);
+            else if (subRes.status === 200 && subRes.data && subRes.data.already) showSubDone(c, true);
+            else showSubMsg((subRes.data && subRes.data.error) || c.bad);
+          });
+        }
         $("subscribeBtn").disabled = false;
-        if (res.status === 201) showSubDone(c, false);
-        else if (res.status === 200 && res.data && res.data.already) showSubDone(c, true);
-        else showSubMsg((res.data && res.data.error) || c.bad);
+        showSubMsg((res.data && res.data.error) || c.bad);
       }).catch(function () {
         // Worker 未上线：不假装成功。存本机待同步队列，如实提示。
         $("subscribeBtn").disabled = false;
@@ -2710,7 +2823,7 @@
           var q = JSON.parse(localStorage.getItem("chinabite_subscribe_pending_v1") || "[]");
           var norm = email.toLowerCase();
           if (!q.some(function (x) { return x.email_norm === norm; })) {
-            q.push({ email: email, email_norm: norm, lang: subLang.value, at: new Date().toISOString() });
+            q.push({ email: email, email_norm: norm, lang: "en", at: new Date().toISOString() });
             localStorage.setItem("chinabite_subscribe_pending_v1", JSON.stringify(q));
           }
         } catch (err) {}
@@ -2718,6 +2831,31 @@
       });
     });
   }
+  (function handleCheckoutReturn() {
+    var ck = params.get("checkout");
+    var sid = params.get("session_id");
+    if (ck === "success") {
+      fetchSubStatus({ sessionId: sid }).then(function () {
+        if (window.JadeBite && window.JadeBite.showView) window.JadeBite.showView("account");
+      });
+      try {
+        var cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete("checkout");
+        cleanUrl.searchParams.delete("session_id");
+        history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      } catch (e) {}
+    } else if (ck === "cancel") {
+      showSubMsg(subCopy().checkoutCancel);
+      setTimeout(function () { if (window.JadeBite && window.JadeBite.showView) window.JadeBite.showView("account"); }, 0);
+      try {
+        var cleanCancel = new URL(location.href);
+        cleanCancel.searchParams.delete("checkout");
+        history.replaceState(null, "", cleanCancel.pathname + cleanCancel.search + cleanCancel.hash);
+      } catch (e) {}
+    } else if (subState && subState.email) {
+      fetchSubStatus({ email: subState.email });
+    }
+  })();
 
   // ---- App mode nav: views (v5.0 — homepage IS the Uber Eats browse;
   // chat is a feature behind the Bun button / Ask Bun, not the homepage) ----
@@ -2755,8 +2893,8 @@
     VIEW_SECTIONS.forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      // PAYWALL: DEV_MODE hides the ad section; never un-hide it here.
-      if (id === "adSection" && DEV_MODE) { el.classList.add("hidden"); return; }
+      // PAYWALL: DEV_MODE or Pro hides the ad section; never un-hide it here.
+      if (id === "adSection" && isPro()) { el.classList.add("hidden"); return; }
       el.classList.toggle("hidden", ids.indexOf(id) < 0);
     });
     // Account view: Register open at the top — no extra tap. The sign-up
