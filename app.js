@@ -740,6 +740,22 @@
     $("cardOverlay").classList.remove("hidden");
   }
 
+  function findDrinkById(id) {
+    var list = DR.drinks || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function pairsForDish(dish) {
+    if (!dish) return [];
+    var id = dish.id || "";
+    var ids;
+    if (id === "suyou-cha" || id === "zangba" || id === "yak-meat") ids = ["suyou-cha-drink", "jasmine-tea"];
+    else if (dish.spicy >= 2 || /huoguo|hotpot|malatang|xiangguo|chuan|kao-/.test(id)) ids = ["suanmeitang", "lemon-tea-hand", "qingdao"];
+    else if (/xiaolong|xiajiao|changfen|bao|jiaozi|zhou|shao-e|baiqie|guiyu/.test(id)) ids = ["jasmine-milk-tea", "jasmine-tea"];
+    else if (/bingfen|qingbuliang|yangzhi|shuangpi|jiangzhuang|mala-gao/.test(id)) ids = ["coconut-latte", "americano"];
+    else ids = ["jasmine-milk-tea", "qingdao"];
+    return ids.map(findDrinkById).filter(Boolean).slice(0, 2);
+  }
   function renderResult(dish) {
     lastDish = dish;
     var lang = getInputLang();
@@ -752,6 +768,13 @@
     // tapping a dish used to show only the verdict + Bun mascot.
     var dImg = DISH_IMG[dish.id];
     var photoHtml = dImg ? '<figure class="verdict-photo"><img src="' + dImg + '" alt="' + esc(dish.en) + '" width="1200" height="900" loading="lazy"></figure>' : '';
+    var paired = pairsForDish(dish);
+    var pairHtml = paired.length
+      ? '<div class="pair-row"><span class="small"><b>Pairs well with:</b></span>' +
+        paired.map(function (dr) {
+          return '<button type="button" class="pair-chip" data-pair-drink="' + esc(dr.id) + '">' + esc(dr.en) + ' · ' + esc(dr.zh) + '</button>';
+        }).join("") + '</div>'
+      : "";
     $("result").innerHTML =
       '<img class="mascot-mini" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="32" height="32" loading="lazy">' +
       photoHtml +
@@ -762,6 +785,7 @@
       "<p><b>" + esc(t(lang, "label.headsUp")) + "</b> " + esc(containsText(lang, dish)) + "</p>" +
       "<p><b>" + esc(t(lang, "label.howHot")) + "</b> " + esc(spiceLabel(dish.spicy, lang)) + "</p>" +
       ((dish.flags && dish.flags.length) ? "<p><b>" + esc(t(lang, "label.watch")) + "</b> " + esc(dish.flags.map(function (f) { return flagName(lang, f); }).join(", ")) + "</p>" : "") +
+      pairHtml +
       "<p><b>" + esc(t(lang, "label.showThem")) + "</b></p>" + waiterCardHTML(dish) +
       "<p>" + zhToggleHTML() + "</p>" +
       "<p class=\"small\">" + esc(dish.py) + "</p>" +
@@ -772,6 +796,12 @@
       '<button type="button" id="nextDeliveryBtn">' + esc(t(lang, "btn.delivery")) + '</button>' +
       '<button type="button" class="ghost" id="nextQrBtn">' + esc(t(lang, "btn.qr")) + '</button>' +
       '<button type="button" class="ghost" id="nextCardBtn">' + esc(t(lang, "btn.dietCard")) + '</button></div></details>';
+    Array.prototype.forEach.call($("result").querySelectorAll("[data-pair-drink]"), function (b) {
+      b.onclick = function () {
+        var dr = findDrinkById(b.getAttribute("data-pair-drink"));
+        if (dr) showDrink(dr);
+      };
+    });
     $("addOrderBtn").onclick = function () { addToOrder(dish); };
     $("waiterCardBtn").onclick = function () { showWaiterCardOverlay(dish); };
     $("nextDeliveryBtn").onclick = function () { goDelivery(); };
@@ -2059,15 +2089,25 @@
   var DRINK_IMG = { suanmeitang: "assets/dish-suanmeitang-240.webp" };
   var DRINK_CAT_IMG = { beer: "assets/human/beer-toast-sq.jpg", tea: "assets/human/tea-set-sq.jpg" };
   var DRINK_CAT_LABEL = { boba: "Boba", coffee: "Coffee", beer: "Beer", soft: "Soft", tea: "Tea", juice: "Juice", spirit: "Spirit" };
+  var DRINK_PAIR_HINT = {
+    boba: "Dim sum, street snacks, spicy Sichuan dishes",
+    coffee: "Morning buns, desserts, afternoon break",
+    beer: "BBQ skewers, Chongqing hot pot, stir-fry",
+    soft: "Any meal, kids & spice relief",
+    tea: "Soup dumplings, Cantonese roast, family meals",
+    juice: "Hot pot, spicy noodles, breakfast",
+    spirit: "Banquets & sharing plates"
+  };
   function drinkCardHTML(dr, pfx) {
     var temp = drinkTemp[dr.id] || dr.defaultTemp;
     var drImg = DRINK_IMG[dr.id] || DRINK_CAT_IMG[dr.cat];
     var thumb = drImg
       ? '<span class="drink-thumb"><img src="' + drImg + '" alt="" width="56" height="56" loading="lazy"></span>'
       : '<span class="drink-thumb-tile">' + esc(DRINK_CAT_LABEL[dr.cat] || dr.cat) + "</span>";
+    var pairHint = DRINK_PAIR_HINT[dr.cat] || "";
     return '<div class="subcard drink-card" id="' + pfx + 'Card-' + dr.id + '">' +
       '<div class="drink-top">' + thumb + "<h3>" + esc(dr.en) + " · " + esc(dr.zh) + "</h3></div>" +
-      '<p class="small">' + esc(dr.py) + "</p>" +
+      '<p class="small">' + esc(dr.py) + (pairHint ? ' · <b>Pairs with:</b> ' + esc(pairHint) : '') + "</p>" +
       "<p>" + esc(dr.note) + "</p>" +
       '<div class="drink-temp" role="group" aria-label="Temperature">' +
       dr.temps.map(function (t) {
@@ -2128,14 +2168,36 @@
         b.onclick = function () { drinkCat = b.getAttribute("data-drink-cat"); renderDrinks(); };
       });
     }
-    var shown = DR.drinks.filter(function (dr) { return drinkCat === "all" || dr.cat === drinkCat; });
-    list.innerHTML = shown.map(function (dr) { return drinkCardHTML(dr, "dl"); }).join("");
-    shown.forEach(function (dr) { bindDrinkCard(list, dr, "dl"); });
+    if (drinkCat === "all") {
+      var groupsHtml = "";
+      var allShown = [];
+      DRINK_CATS.slice(1).forEach(function (c) {
+        var catId = c[0], catLabel = c[1];
+        var items = DR.drinks.filter(function (dr) { return dr.cat === catId; });
+        if (!items.length) return;
+        allShown = allShown.concat(items);
+        var openAttr = (catId === "boba" || catId === "coffee") ? " open" : "";
+        groupsHtml += '<details class="subcard drink-group" data-drink-group="' + catId + '"' + openAttr + '>' +
+          '<summary>' + esc(catLabel) + ' (' + items.length + ')</summary>' +
+          items.map(function (dr) { return drinkCardHTML(dr, "dl"); }).join("") +
+          '</details>';
+      });
+      list.innerHTML = groupsHtml;
+      allShown.forEach(function (dr) { bindDrinkCard(list, dr, "dl"); });
+    } else {
+      var shown = DR.drinks.filter(function (dr) { return dr.cat === drinkCat; });
+      list.innerHTML = shown.map(function (dr) { return drinkCardHTML(dr, "dl"); }).join("");
+      shown.forEach(function (dr) { bindDrinkCard(list, dr, "dl"); });
+    }
   }
   renderDrinks();
-  // Open the drinks section on one drink (decoder hit, home search).
+  var jumpDrinksBtn = $("jumpDrinksBtn");
+  if (jumpDrinksBtn) {
+    jumpDrinksBtn.onclick = function () { gotoSection("drinksSection"); };
+  }
+  // Open the drinks section on one drink (decoder hit, home search, dish pairing).
   function showDrink(dr) {
-    drinkCat = "all";
+    drinkCat = dr.cat || "all";
     renderDrinks();
     gotoSection("drinksSection");
     var card = $("dlCard-" + dr.id);
@@ -2647,16 +2709,16 @@
     home: ["largeTitle", "homeView", "decoder"],
     chat: ["chatView", "chatComposer"],
     search: ["largeTitle", "decoder", "dietSection"],
-    dishes: ["largeTitle", "dishPicker"],
+    dishes: ["largeTitle", "dishPicker", "drinksSection"],
     orders: ["qrSection"],
     cities: ["citiesSection"],
-    drinks: ["drinksSection"],
+    drinks: ["largeTitle", "drinksSection", "dishPicker"],
     account: ["accountDietCard", "accountFavsCard", "subscribe", "shareSection", "referral", "faqSection"],
     qr: ["qrSection"],
     meituan: ["meituanSection"],
     subscribe: ["subscribe"],
   };
-  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "search", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", accountDietCard: "account", accountFavsCard: "account", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
+  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "search", drinksSection: "dishes", adSection: "search", citiesSection: "cities", meituanSection: "meituan", accountDietCard: "account", accountFavsCard: "account", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
   var currentView = "chat";
   function showView(name) {
     // v6.6: any view switch closes the chat drawer first, instantly —

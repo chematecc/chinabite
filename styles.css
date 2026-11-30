@@ -761,3 +761,13 @@ html[data-theme="dark"] .switch{background:#39393D}
 .tpill.ok{background:var(--ok-bg);color:var(--ok)}
 .tpill.ask{background:var(--warn-bg);color:var(--warn)}
 .tpill.no{background:var(--bad-bg);color:var(--bad)}
+.menu-subnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.menu-subnav .small{margin:0}
+.drink-group{margin:10px 0}
+.drink-group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;padding:4px 0}
+.drink-group>summary::-webkit-details-marker{display:none}
+.drink-group>summary::after{content:"›";font-size:18px;color:var(--chev);transition:transform .2s}
+.drink-group[open]>summary::after{transform:rotate(90deg)}
+.pair-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.pair-chip{border:1px solid var(--line-strong);background:var(--card2);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;min-height:32px;margin:0;box-shadow:none}
+.pair-chip:hover{border-color:var(--accent-solid);color:var(--accent);box-shadow:none}
