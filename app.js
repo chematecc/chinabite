@@ -25,8 +25,8 @@
     referredDecodesPerDay: 6,
     adBonusPerWatch: 3,
     maxAdsPerDay: 5,
-    kitPriceUSD: 6.99,
-    kitDays: 90,
+    monthlyPriceUSD: 3.99,
+    annualPriceUSD: 29.99,
     kitPreviewPerSection: 1 // Kit 预览每区恰好 1 个样本
   };
   var D = window.CHINABITE_DATA;
@@ -63,7 +63,24 @@
   var paidPreview = DEV_MODE;
   // v4.3: diet profile is MULTI-SELECT — an array of diet ids.
   // [] = no restriction. "none" is not stored; it is the empty array.
+  var PROFILE_KEY = "chinabite_diet_profile_v1";
+  var SPICE_KEY = "chinabite_spice_pref_v1";
+  var FAV_KEY = "chinabite_fav_dishes_v1";
   var profile = [];
+  var spicePref = "any";
+  var favDishes = [];
+  try {
+    var savedProf = JSON.parse(localStorage.getItem(PROFILE_KEY) || "[]");
+    if (Array.isArray(savedProf)) profile = savedProf;
+  } catch (e) {}
+  try {
+    var savedSpice = localStorage.getItem(SPICE_KEY);
+    if (savedSpice) spicePref = savedSpice;
+  } catch (e) {}
+  try {
+    var savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    if (Array.isArray(savedFavs)) favDishes = savedFavs;
+  } catch (e) {}
   var lastDish = null;
   var lastDrink = null; // last decoded drink, for re-render
 
@@ -396,34 +413,128 @@
   // tapping it clears the rest, tapping anything else clears it (it is just
   // the empty selection, never stored alongside other ids).
   var profEl = $("profiles");
+  var accProfEl = $("accProfiles");
+  var accSpiceEl = $("accSpice");
+  var SPICE_WAITERS = {
+    none: { en: "No spicy", zh: "请不要放辣，一点辣都不要。" },
+    mild: { en: "Mild spicy ok", zh: "微辣可以，请不要太辣。" },
+    medium: { en: "Medium spicy ok", zh: "中辣可以。" },
+    any: { en: "Spicy is fine", zh: "辣度都可以。" }
+  };
   function profileById(id) {
     for (var i = 0; i < D.profiles.length; i++) if (D.profiles[i].id === id) return D.profiles[i];
     return null;
   }
-  function refreshProfileUI() {
-    Array.prototype.forEach.call(profEl.children, function (c) {
+  function cardById(id) {
+    for (var i = 0; i < D.cards.length; i++) if (D.cards[i].id === id) return D.cards[i];
+    return null;
+  }
+  function buildAccountWaiterLines() {
+    var lines = [];
+    profile.forEach(function (id) {
+      if (id === "nospicy") return; // spice handled cleanly below
+      var c = cardById(id);
+      if (c && c.lines && c.lines.length) {
+        lines.push(c.lines.join(" "));
+      } else {
+        var p = profileById(id);
+        if (p && p.zh) lines.push("我需要：" + p.zh + "。");
+      }
+    });
+    var effectiveSpice = profile.indexOf("nospicy") >= 0 ? "none" : spicePref;
+    var sp = SPICE_WAITERS[effectiveSpice] || SPICE_WAITERS.any;
+    if (effectiveSpice !== "any" || lines.length) lines.push(sp.zh);
+    return lines;
+  }
+  function saveProfileToStorage() {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {}
+    try { localStorage.setItem(SPICE_KEY, spicePref); } catch (e) {}
+  }
+  function refreshAccountPreview() {
+    var prev = $("accWaiterPreview");
+    if (!prev) return;
+    var lines = buildAccountWaiterLines();
+    if (!lines.length) {
+      prev.innerHTML = '<span class="small">No restrictions set yet. Select restrictions or a spice level above to build your Chinese waiter card.</span>';
+      return;
+    }
+    prev.innerHTML = '<span class="small">Chinese card preview for the waiter:</span><div class="wp-zh">' + lines.map(function (l) { return esc(zhOut(l)); }).join("<br>") + "</div>";
+  }
+  function syncChipContainer(container) {
+    if (!container) return;
+    Array.prototype.forEach.call(container.children, function (c) {
       var id = c.getAttribute("data-profile");
       var on = id === "none" ? profile.length === 0 : profile.indexOf(id) >= 0;
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
+  }
+  function refreshProfileUI() {
+    syncChipContainer(profEl);
+    syncChipContainer(accProfEl);
+    if (accSpiceEl) accSpiceEl.value = profile.indexOf("nospicy") >= 0 ? "none" : spicePref;
     var labels = profile.map(function (id) { var p = profileById(id); return p ? p.en : id; });
     $("profileDesc").textContent = labels.length ? labels.join(" · ") : "No restriction.";
+    refreshAccountPreview();
   }
-  D.profiles.forEach(function (p) {
-    var b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = p.en;
-    b.setAttribute("data-profile", p.id);
-    b.onclick = function () {
-      if (p.id === "none") profile = [];
-      else {
-        var i = profile.indexOf(p.id);
-        if (i >= 0) profile.splice(i, 1); else profile.push(p.id);
-      }
+  function makeProfileChips(container, autoSave) {
+    if (!container) return;
+    D.profiles.forEach(function (p) {
+      var b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.textContent = p.en;
+      b.setAttribute("data-profile", p.id);
+      b.onclick = function () {
+        if (p.id === "none") {
+          profile = [];
+        } else {
+          var i = profile.indexOf(p.id);
+          if (i >= 0) profile.splice(i, 1); else profile.push(p.id);
+          if (p.id === "nospicy" && profile.indexOf("nospicy") >= 0) spicePref = "none";
+        }
+        if (autoSave) saveProfileToStorage();
+        refreshProfileUI();
+        if (lastDish) renderResult(lastDish);
+      };
+      container.appendChild(b);
+    });
+  }
+  makeProfileChips(profEl, true);
+  makeProfileChips(accProfEl, false);
+  if (accSpiceEl) {
+    accSpiceEl.value = spicePref;
+    accSpiceEl.onchange = function () {
+      spicePref = accSpiceEl.value || "any";
+      var nsIdx = profile.indexOf("nospicy");
+      if (spicePref === "none" && nsIdx < 0) profile.push("nospicy");
+      if (spicePref !== "none" && nsIdx >= 0) profile.splice(nsIdx, 1);
       refreshProfileUI();
       if (lastDish) renderResult(lastDish);
     };
-    profEl.appendChild(b);
-  });
+  }
+  var saveProfBtn = $("saveProfileBtn");
+  if (saveProfBtn) {
+    saveProfBtn.onclick = function () {
+      saveProfileToStorage();
+      var st = $("accProfileStatus");
+      if (st) {
+        st.textContent = "Saved on this device — your decoder and waiter card are updated.";
+        st.classList.remove("hidden");
+      }
+      showToast("Diet profile saved");
+    };
+  }
+  var showProfCardBtn = $("showProfileCardBtn");
+  if (showProfCardBtn) {
+    showProfCardBtn.onclick = function () {
+      var lines = buildAccountWaiterLines();
+      if (!lines.length) {
+        showToast("Pick a restriction or spice level first");
+        return;
+      }
+      overlayCtx = { kind: "profile" };
+      renderCardOverlay();
+      $("cardOverlay").classList.remove("hidden");
+    };
+  }
   refreshProfileUI();
 
   // ---- Verdict logic ----
@@ -608,6 +719,11 @@
       var html = waiterCardHTML(overlayCtx.dish);
       if (!html) return false;
       $("cardOverlayText").innerHTML = "<h2>" + esc(zhOut("给服务员看")) + "</h2>" + html + "<p>" + zhToggleHTML() + "</p>";
+    } else if (overlayCtx.kind === "profile") {
+      var lines = buildAccountWaiterLines();
+      if (!lines.length) return false;
+      $("cardOverlayText").innerHTML = "<h2>" + esc(zhOut("请服务员帮忙确认")) + "</h2>" +
+        lines.map(function (l) { return "<p class=\"bigzh\">" + esc(zhOut(l)) + "</p>"; }).join("") + "<p>" + zhToggleHTML() + "</p>";
     } else {
       var c = overlayCtx.card;
       $("cardOverlayText").innerHTML = "<h2>" + esc(c.en) + " · " + esc(zhOut(c.zh)) + "</h2>" +
@@ -1115,6 +1231,77 @@
     if (cat === "rice") return /rice/i.test(d.en);
     return true;
   }
+  function isFavDish(id) { return favDishes.indexOf(id) >= 0; }
+  function saveFavs() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favDishes)); } catch (e) {}
+  }
+  function dishById(id) {
+    for (var i = 0; i < D.dishes.length; i++) if (D.dishes[i].id === id) return D.dishes[i];
+    return null;
+  }
+  function buildDishRowNode(d, onToggleFav) {
+    var row = document.createElement("div");
+    row.className = "dish";
+    var dImg = DISH_IMG[d.id];
+    var dThumb = dImg ? dImg.replace(/\.webp$/, "-240.webp") : null;
+    var dThumbHtml = dThumb
+      ? '<span class="dish-thumb"><img src="' + dThumb + '" alt="" width="64" height="64" loading="lazy" onerror="this.onerror=null;this.src=\'' + dImg + '\'"></span>'
+      : '<span class="dish-thumb-ph" aria-hidden="true"><span class="ph-zh">' + esc((d.zh || "?").charAt(0)) + '</span></span>';
+    var mainBtn = document.createElement("button");
+    mainBtn.type = "button";
+    mainBtn.className = "dish-main";
+    mainBtn.innerHTML = dThumbHtml + '<span class="dish-text"><span class="en">' + esc(d.en) + '</span><br><span class="zh">' + esc(d.zh) + " · Spice " + d.spicy + "/3</span></span>" + '<span class="dish-go">Check ›</span>';
+    mainBtn.onclick = function () { window.checkDish(d.zh); };
+    var favBtn = document.createElement("button");
+    favBtn.type = "button";
+    favBtn.className = "fav-btn";
+    var fav = isFavDish(d.id);
+    favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
+    favBtn.setAttribute("aria-label", fav ? "Remove from favourites" : "Save to favourites");
+    favBtn.textContent = fav ? "♥" : "♡";
+    favBtn.onclick = function (e) {
+      e.stopPropagation();
+      toggleFavDish(d.id);
+      if (onToggleFav) onToggleFav();
+    };
+    row.appendChild(mainBtn);
+    row.appendChild(favBtn);
+    return row;
+  }
+  function renderAccountFavs() {
+    var titleEl = $("accFavsTitle");
+    var listBox = $("accFavsList");
+    var cardEl = $("accountFavsCard");
+    if (titleEl) titleEl.textContent = "Favourite Dishes (" + favDishes.length + ")";
+    if (cardEl && favDishes.length > 5) cardEl.open = false;
+    if (!listBox) return;
+    listBox.innerHTML = "";
+    if (!favDishes.length) {
+      listBox.innerHTML = '<p class="small">No favourite dishes yet. Tap ♡ on any dish in Dishes to save it here.</p>';
+      return;
+    }
+    favDishes.forEach(function (id) {
+      var d = dishById(id);
+      if (!d) return;
+      listBox.appendChild(buildDishRowNode(d));
+    });
+  }
+  function toggleFavDish(id) {
+    var idx = favDishes.indexOf(id);
+    if (idx >= 0) {
+      favDishes.splice(idx, 1);
+      showToast("Removed from favourites");
+    } else {
+      favDishes.push(id);
+      showToast("Saved to Account favourites");
+    }
+    saveFavs();
+    renderDishList(lastListCat, lastListQ);
+    if (homeDishList && !$("homeResults").classList.contains("hidden")) {
+      renderDishList(currentCat, $("topSearch") ? $("topSearch").value : "", homeDishList);
+    }
+    renderAccountFavs();
+  }
   var currentCat = "all";
   var listEl = $("dishList");
   function renderDishList(cat, q, targetEl) {
@@ -1144,27 +1331,14 @@
     });
     rows.sort(function (a, b) { return (a.r - b.r) || (a.i - b.i); });
     rows.forEach(function (row) {
-      var d = row.d;
       shown++;
-      var b = document.createElement("button");
-      b.className = "dish"; b.type = "button";
-      // v6.8: menu rows get a 56px thumb (the -240 file, full-size as
-      // fallback) + a "Check ›" cue. No photo at all -> first Chinese
-      // character on an accent-soft tile, never a wrong dish's photo.
-      var dImg = DISH_IMG[d.id];
-      var dThumb = dImg ? dImg.replace(/\.webp$/, "-240.webp") : null;
-      var dThumbHtml = dThumb
-        ? '<span class="dish-thumb"><img src="' + dThumb + '" alt="" width="64" height="64" loading="lazy" onerror="this.onerror=null;this.src=\'' + dImg + '\'"></span>'
-        : '<span class="dish-thumb-ph" aria-hidden="true"><span class="ph-zh">' + esc((d.zh || "?").charAt(0)) + '</span></span>';
-      b.innerHTML = dThumbHtml + '<span class="dish-text"><span class="en">' + esc(d.en) + '</span><br><span class="zh">' + esc(d.zh) + " · Spice " + d.spicy + "/3</span></span>" + '<span class="dish-go">Check ›</span>';
-      // Same verdict path as the chat: checkDish -> decode -> renderResult.
-      b.onclick = function () { window.checkDish(d.zh); };
-      el.appendChild(b);
+      el.appendChild(buildDishRowNode(row.d));
     });
     if (!shown) el.innerHTML = "<p class=\"muted\">Nothing matches that — try All, or just say it out loud.</p>";
     return shown;
   }
   renderDishList("all", "");
+  renderAccountFavs();
 
   // ---- v5.0: Home — Signature big-image cards + 10-city entry ----
   // v5.1: all 15 cities x 3 must-eats = 45 cards, grouped by city, with
@@ -2401,7 +2575,7 @@
   // else just links there. Views are show/hide only — all sections stay
   // in the DOM, so decode, deep links (#/dish/, #/diet/) and the order
   // slip keep working.
-  var VIEW_SECTIONS = ["largeTitle", "homeView", "chatView", "chatComposer", "decoder", "dishPicker", "qrSection", "dietSection", "drinksSection", "adSection", "citiesSection", "meituanSection", "shareSection", "referral", "faqSection", "subscribe"];
+  var VIEW_SECTIONS = ["largeTitle", "homeView", "chatView", "chatComposer", "decoder", "dishPicker", "qrSection", "dietSection", "drinksSection", "adSection", "citiesSection", "meituanSection", "accountDietCard", "accountFavsCard", "shareSection", "referral", "faqSection", "subscribe"];
   var VIEWS = {
     home: ["largeTitle", "homeView", "decoder"],
     chat: ["chatView", "chatComposer"],
@@ -2410,12 +2584,12 @@
     orders: ["qrSection"],
     cities: ["citiesSection"],
     drinks: ["drinksSection"],
-    account: ["subscribe", "shareSection", "referral", "faqSection"],
+    account: ["accountDietCard", "accountFavsCard", "subscribe", "shareSection", "referral", "faqSection"],
     qr: ["qrSection"],
     meituan: ["meituanSection"],
     subscribe: ["subscribe"],
   };
-  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "search", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
+  var SECTION_VIEW = { largeTitle: "home", homeView: "home", chatView: "chat", chatComposer: "chat", decoder: "search", dishPicker: "dishes", qrSection: "orders", dietSection: "search", drinksSection: "drinks", adSection: "search", citiesSection: "cities", meituanSection: "meituan", accountDietCard: "account", accountFavsCard: "account", shareSection: "account", referral: "account", faqSection: "account", subscribe: "subscribe" };
   var currentView = "chat";
   function showView(name) {
     // v6.6: any view switch closes the chat drawer first, instantly —
@@ -2834,6 +3008,7 @@
     setProfile: function (ids) {
       var arr = Array.isArray(ids) ? ids : (!ids || ids === "none" ? [] : [ids]);
       profile = arr.filter(function (id) { return !!profileById(id); });
+      saveProfileToStorage();
       refreshProfileUI();
       if (lastDish) renderResult(lastDish);
     }

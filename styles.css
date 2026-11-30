@@ -723,3 +723,24 @@ html[data-theme="dark"] .switch{background:#39393D}
   .overlay > div,.overlay > button{max-width:640px;margin-left:auto;margin-right:auto}
   main > p > img[src*="dish-"]{max-height:440px;width:100%;object-fit:cover}
 }
+
+/* ---- Account Diet Profile, Favourite Dishes & Monthly/Annual Plans ---- */
+.dish-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;margin:0;text-align:left;color:var(--ink);font:inherit;box-shadow:none;min-height:0;border-radius:0}
+.dish-main:hover,.dish-main:active{box-shadow:none;transform:none}
+.fav-btn{flex:0 0 auto;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.fav-btn:hover{box-shadow:none;border-color:#E11D48;color:#E11D48}
+.fav-btn[aria-pressed="true"]{color:#E11D48;border-color:rgba(225,29,72,.3);background:rgba(225,29,72,.08)}
+.waiter-preview{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--card2);font-size:15px;line-height:1.55}
+.waiter-preview .wp-zh{font-size:18px;font-weight:600;color:var(--ink);margin-top:4px}
+.acc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.acc-actions button{flex:1;min-width:140px;margin:0}
+.favs-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.favs-list .dish{background:var(--card2);border-radius:10px;border:0;min-height:68px;padding:8px 12px}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+@media(max-width:460px){.plan-grid{grid-template-columns:1fr}}
+.plan-box{background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.plan-box.plan-best{border-color:var(--accent-solid);background:var(--accent-soft)}
+.plan-name{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.plan-price{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--ink);margin:4px 0 2px;line-height:1.2}
+.plan-price span{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted)}
+.plan-note{font-size:12px;color:var(--muted);line-height:1.35}

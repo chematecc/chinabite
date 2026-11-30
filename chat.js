@@ -825,7 +825,7 @@
   }
 
   // ---- Start ----
-  CB.setProfile(profile.diet || []);
+  if (profile.diet && profile.diet.length) CB.setProfile(profile.diet);
   checkAiStatus();
   if (profile.done) welcomeBack();
   else askCity();

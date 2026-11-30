@@ -39,7 +39,7 @@
 <meta name="apple-mobile-web-app-title" content="Jade Bite">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{document.documentElement.setAttribute('data-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
-<link rel="stylesheet" href="styles.css?v=611">
+<link rel="stylesheet" href="styles.css?v=612">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,7 +139,7 @@
           "name": "Is it free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "3 free checks a day. Watch a 5s ad: +3. Paid unlock $6.99 for 90 days — details in Account."
+            "text": "3 free checks a day. Watch a 5s ad: +3. Paid plans: $3.99/month or $29.99/year (auto-renews unless cancelled) — details in Account."
           }
         },
         {
@@ -1846,8 +1846,36 @@
 <!-- v6.1: Account is one clean page — Register on top, then Share, Invite,
      FAQ. No Kit zone, no separate paid zone: the unlock line lives inside
      this Register card (paid — no ads, written next to it). -->
+<details class="card" id="accountDietCard" open>
+<summary><span class="card-head"><h2>My Diet Profile</h2><span class="card-sub" id="accDietSub">Saved on this device — make a Chinese card for the waiter</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<div class="card-body">
+<p><b>Restrictions &amp; allergies</b></p>
+<div class="chips" id="accProfiles"></div>
+<label for="accSpice">Spice level</label>
+<select id="accSpice">
+<option value="none">No spicy (不吃辣)</option>
+<option value="mild">Mild spicy ok (微辣可以)</option>
+<option value="medium">Medium spicy ok (中辣可以)</option>
+<option value="any" selected>Spicy is fine (能吃辣)</option>
+</select>
+<div class="waiter-preview" id="accWaiterPreview"></div>
+<div class="acc-actions">
+<button type="button" id="saveProfileBtn">Save profile</button>
+<button type="button" class="ghost" id="showProfileCardBtn">Show waiter card</button>
+</div>
+<p class="small hidden" id="accProfileStatus" role="status"></p>
+</div>
+</details>
+
+<details class="card" id="accountFavsCard">
+<summary><span class="card-head"><h2 id="accFavsTitle">Favourite Dishes (0)</h2><span class="card-sub">Tap the heart on any dish in Dishes to save it here</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<div class="card-body">
+<div id="accFavsList" class="favs-list"></div>
+</div>
+</details>
+
 <details class="card" id="subscribe" open>
-<summary><span class="card-head"><h2 id="subTitle">Register.</h2><span class="card-sub">Free — no password, nothing to install</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<summary><span class="card-head"><h2 id="subTitle">Register &amp; Plans</h2><span class="card-sub">Free email account · Monthly or Annual unlock</span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="card-body">
 <img class="sub-mascot" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="56" height="56" loading="lazy">
 <p id="subLine">Your email is your account. We email you when there's something new — nothing else.</p>
@@ -1866,7 +1894,19 @@
 <p><button type="submit" class="big" id="subscribeBtn">Subscribe</button></p>
 </form>
 <p class="small" id="subPrivacy">Only Jade Bite updates. No marketing. Unsubscribe anytime.</p>
-<p><b>Unlock — $6.99, one time, 90 days:</b> 132 dishes with photos, 12 diet cards, 15 cities. Unlimited checks, no ads. Payments aren't open yet — leave your email above and we'll tell you the moment you can pay. No charge until then.</p>
+<div class="plan-grid">
+<div class="plan-box">
+<div class="plan-name">Monthly</div>
+<div class="plan-price">$3.99 <span>/ month</span></div>
+<div class="plan-note">Renews monthly unless cancelled.</div>
+</div>
+<div class="plan-box plan-best">
+<div class="plan-name">Annual <span class="tag">Save 37%</span></div>
+<div class="plan-price">$29.99 <span>/ year</span></div>
+<div class="plan-note">Renews yearly unless cancelled.</div>
+</div>
+</div>
+<p class="small"><b>Includes:</b> 132 dishes with photos, 12 diet cards, 15 cities, unlimited checks, and no ads. Subscriptions auto-renew unless you actively cancel before the next billing date. Payments aren't open yet — leave your email above and we'll notify you when checkout opens.</p>
 <p class="small hidden" id="subscribeMsg" role="status"></p>
 <div id="subscribeDone" class="hidden">
 <img class="sub-mascot" src="assets/china-bite-mascot-dumpling-288.webp" alt="Jade Bite mascot — a cheerful dumpling holding chopsticks" width="56" height="56" loading="lazy">
@@ -1936,8 +1976,8 @@
 <p>3 free checks a day. A friend's link gets you 6. Watch a 5-second ad for +3 more, up to 5 ads a day. Paid unlock — see Register above.</p>
 </details>
 <details class="faq-item" id="faq-kit">
-<summary>What do I get when I pay $6.99?</summary>
-<p>One payment, 90 days — what's included and the payment status are in Register at the top of this page.</p>
+<summary>What do I get with Monthly or Annual?</summary>
+<p>Monthly ($3.99/month) or Annual ($29.99/year) — both unlock unlimited checks, all 132 dishes, 12 diet cards, 15 cities, and no ads. Plans auto-renew unless you cancel anytime.</p>
 </details>
 <details class="faq-item" id="faq-cost">
 <summary>How much does a dish cost?</summary>
