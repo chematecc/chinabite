@@ -46,7 +46,7 @@ window.CHINABITE_DRINKS = {
     { id: "water", en: "Mineral Water", zh: "矿泉水", py: "Kuàng quán shuǐ", cat: "soft",
       temps: ["iced", "room"], defaultTemp: "room", unit: "瓶",
       note: "Nongfu Spring is the one you'll see everywhere. Cheapest thing on the menu." },
-    { id: "coconut", en: "Coconut Water", zh: "椰汁", py: "Yē zhī", cat: "soft",
+    { id: "coconut", en: "Coconut Milk Drink", zh: "椰汁", py: "Yē zhī", cat: "soft",
       temps: ["iced", "room"], defaultTemp: "iced", unit: "瓶",
       note: "Sweet, milky coconut drink — a restaurant classic, not plain coconut water." },
     // ---- Tea 茶 ----
@@ -81,13 +81,13 @@ window.CHINABITE_DRINKS = {
     // ---- Spirits 酒 — brief, no deep dive ----
     { id: "baijiu", en: "Baijiu", zh: "白酒", py: "Bái jiǔ", cat: "spirit",
       temps: ["room"], defaultTemp: "room", unit: "瓶",
-      note: "China's white spirit, 40–53%. Strong." },
+      note: "China's signature clear grain spirit (40–53% ABV) — strong and aromatic, served neat in tiny glasses." },
     { id: "red-wine", en: "Red Wine", zh: "红酒", py: "Hóng jiǔ", cat: "spirit",
       temps: ["room"], defaultTemp: "room", unit: "瓶",
       note: "Served at room temperature, never iced." },
     { id: "huangjiu", en: "Yellow Wine", zh: "黄酒", py: "Huáng jiǔ", cat: "spirit",
       temps: ["warm", "room"], defaultTemp: "warm", unit: "壶",
-      note: "Mellow rice wine, brewed for centuries." }
+      note: "Aged amber rice wine (14–18% ABV) — mellow and nutty, similar to dry sherry; often served warm." }
   ],
   // Alias keys are matched AFTER app.js normStr() runs (same convention
   // as aliases.js): lowercase, tones stripped, spaces + punctuation
