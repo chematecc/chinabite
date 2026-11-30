@@ -18,7 +18,7 @@
 
 export const SUBSCRIBE_LANGS = ["en", "zh", "ja", "ko", "de", "fr"];
 export const SUBSCRIBE_API_PATH = "/api/subscribe";
-export const SITE_URL = "https://otto-lux.com";
+export const SITE_URL = "https://jadebite.otto-lux.com";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
