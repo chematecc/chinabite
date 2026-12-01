@@ -2094,10 +2094,10 @@
 
   // ---- Payment checklist ----
   var checks = [
-    ["c1", "WeChat / Alipay linked"],
-    ["c2", "Tour Pass set up"],
-    ["c3", "Cash as backup"],
-    ["c4", "List saved offline"]
+    ["c1", "Alipay / WeChat Pay linked to foreign card"],
+    ["c2", "Mobile data (eSIM or roaming) ready to scan QR"],
+    ["c3", "Small RMB cash as backup"],
+    ["c4", "Diet & allergy card ready in Jade Bite"]
   ];
   var ckEl = $("payChecks");
   // v6.0: the checklist used to be four silent boxes — now it says how
