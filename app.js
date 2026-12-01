@@ -1340,6 +1340,11 @@
     if (cat === "halal") return HALAL_IDS.indexOf(d.id) >= 0 || /清真/.test(d.note || "") || /清真/.test(d.hidden || "");
     if (cat === "soup") return /soup/i.test(d.en);
     if (cat === "rice") return /rice/i.test(d.en);
+    if (cat === "seafood") return (d.flags || []).some(function (f) { return f === "shrimp" || f === "fish" || f === "shellfish" || f === "eel"; }) || /shrimp|crab|fish|prawn|lobster|clam|squid|oyster|eel/i.test(d.en);
+    if (cat === "bbq") return /roast|grill|bbq|skewer|duck|char siu|chuan|crispy/i.test(d.en) || /[烤烧腊鸭串]/.test(d.zh);
+    if (cat === "hotpot") return /hotpot|hot pot|tofu|stir|kung pao|mapo|sichuan|dry pot|braised/i.test(d.en) || /[锅煲豆腐炒]/.test(d.zh);
+    if (cat === "sweet") return /sweet|cake|tart|pancake|youtiao|dessert|pudding|mango|mochi|tangyuan|pie|bing/i.test(d.en) || /[饼糕甜汤圆]/.test(d.zh);
+    if (cat === "porkfree") return !(d.flags || []).some(function (f) { return f === "pork" || f === "lard"; });
     return true;
   }
   function isFavDish(id) { return favDishes.indexOf(id) >= 0; }
@@ -1690,7 +1695,12 @@
   // filter the Home results list in place — the browse blocks hide while
   // a filter is active, and come back when it is cleared. v6.4: chips are
   // one <select> now; same filter behaviour, "All" stays the default.) ----
-  var CATS = [["all", "All"], ["signature", "Signature"], ["noodles", "Noodles"], ["dumplings", "Dumplings"], ["spicy", "Spicy"], ["veg", "Veg"], ["halal", "Halal"], ["soup", "Soup"], ["rice", "Rice"]];
+  var CATS = [
+    ["all", "All"], ["signature", "Signature"], ["noodles", "Noodles"], ["dumplings", "Dumplings"],
+    ["spicy", "Spicy"], ["veg", "Veg"], ["halal", "Halal"], ["porkfree", "Pork-Free"],
+    ["seafood", "Seafood"], ["bbq", "BBQ & Roast"], ["hotpot", "Hot Pot & Wok"],
+    ["soup", "Soup"], ["rice", "Rice"], ["sweet", "Snacks & Sweet"]
+  ];
   var catSel = $("catSelect");
   var homeResults = $("homeResults");
   var homeDishList = $("homeDishList");
@@ -1764,8 +1774,10 @@
   }
   if (menuCats) {
     CATS.forEach(function (c) {
+      var cnt = D.dishes.filter(function (d) { return dishInCat(d, c[0]); }).length;
+      if (!cnt && c[0] !== "all") return;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = c[1];
+      b.type = "button"; b.className = "chip"; b.textContent = c[1] + " (" + cnt + ")";
       b.setAttribute("aria-pressed", c[0] === "all" ? "true" : "false");
       b.onclick = function () {
         menuCat = c[0];
