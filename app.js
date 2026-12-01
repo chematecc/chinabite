@@ -1570,15 +1570,20 @@
     var strip = $("cityStrip");
     if (strip) {
       strip.innerHTML = "";
-      currentLocation.cityOrder.forEach(function (id) {
-        var c = cityById(id);
-        if (!c) return;
+      function buildCityCard(c, setIdx) {
+        var isClone = setIdx !== 1;
         var card = document.createElement("button");
-        card.className = "city-card" + (id === selectedCity ? " on" : "");
+        card.className = "city-card" + (c.id === selectedCity ? " on" : "");
         card.type = "button";
         card.setAttribute("role", "option");
         card.setAttribute("data-city", c.id);
-        card.setAttribute("aria-selected", id === selectedCity ? "true" : "false");
+        card.setAttribute("data-set", String(setIdx));
+        if (isClone) {
+          card.setAttribute("data-clone", "1");
+          card.setAttribute("aria-hidden", "true");
+          card.tabIndex = -1;
+        }
+        card.setAttribute("aria-selected", c.id === selectedCity ? "true" : "false");
         var cImg = CITY_IMG[c.id];
         var cThumb = cImg ? cImg.replace(/\.webp$/, "-sq.webp") : null;
         // Thumbnail card: 533x533 square crop (4.5x Retina for 118x88), eager-loaded
@@ -1590,7 +1595,25 @@
           try { localStorage.setItem(LOC_CITY_KEY, c.id); } catch (e) {}
           selectCity(c.id);
         };
-        strip.appendChild(card);
+        return card;
+      }
+      // 3x sets (clone + primary + clone) so mobile horizontal swipe loops infinitely left & right.
+      [0, 1, 2].forEach(function (setIdx) {
+        currentLocation.cityOrder.forEach(function (id) {
+          var c = cityById(id);
+          if (c) strip.appendChild(buildCityCard(c, setIdx));
+        });
+      });
+      requestAnimationFrame(function () {
+        var first0 = strip.querySelector('.city-card[data-set="0"]');
+        var first1 = strip.querySelector('.city-card[data-set="1"]');
+        if (!first0 || !first1) return;
+        var unitW = first1.offsetLeft - first0.offsetLeft;
+        if (unitW <= 0) return;
+        var target = selectedCity
+          ? strip.querySelector('.city-card[data-set="1"][data-city="' + selectedCity + '"]')
+          : first1;
+        strip.scrollLeft = target ? target.offsetLeft - 2 : unitW;
       });
     }
     // onchange (not addEventListener): renderHomeCities() runs again on
@@ -1617,7 +1640,31 @@
     if (!strip || strip.dataset.swipeBound) return;
     strip.dataset.swipeBound = "1";
     var timer = null;
+    var jumping = false;
+    function getUnitWidth() {
+      var first0 = strip.querySelector('.city-card[data-set="0"]');
+      var first1 = strip.querySelector('.city-card[data-set="1"]');
+      if (!first0 || !first1) return 0;
+      return Math.max(0, first1.offsetLeft - first0.offsetLeft);
+    }
+    function wrapLoopIfNeeded() {
+      if (jumping) return;
+      var unitW = getUnitWidth();
+      if (unitW <= 0) return;
+      var sl = strip.scrollLeft;
+      if (sl < unitW * 0.45) {
+        jumping = true;
+        strip.scrollLeft = sl + unitW;
+        requestAnimationFrame(function () { jumping = false; });
+      } else if (sl > unitW * 1.55) {
+        jumping = true;
+        strip.scrollLeft = sl - unitW;
+        requestAnimationFrame(function () { jumping = false; });
+      }
+    }
     function syncFromScroll() {
+      if (jumping) return;
+      wrapLoopIfNeeded();
       var mid = strip.scrollLeft + strip.clientWidth / 2;
       var best = null, bestD = Infinity;
       Array.prototype.forEach.call(strip.querySelectorAll(".city-card"), function (el) {
@@ -1631,6 +1678,8 @@
       }
     }
     strip.addEventListener("scroll", function () {
+      if (jumping) return;
+      wrapLoopIfNeeded();
       if (timer) clearTimeout(timer);
       timer = setTimeout(syncFromScroll, 140);
     }, { passive: true });
