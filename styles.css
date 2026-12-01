@@ -211,6 +211,12 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .sponsor-strip p{margin:0 0 8px;font-size:13px;color:var(--muted)}
 .overlay{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:50;padding:24px;overflow:auto}
 .overlay .bigzh{color:var(--ink)}
+#slipOverlay:not(.hidden),#cardOverlay:not(.hidden){display:flex;flex-direction:column;justify-content:space-between;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+#slipOverlayText,#cardOverlayText{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%}
+#slipOverlay h2,#cardOverlay h2{font-size:26px;line-height:1.25;margin:0 0 6px}
+#slipOverlay .bigzh,#cardOverlay .bigzh{font-size:clamp(28px,7.5vw,42px);line-height:1.4;font-weight:700}
+#slipOverlay p,#cardOverlay p{font-size:18px;line-height:1.5}
+#slipOverlay .subcard,#cardOverlay .subcard{padding:20px;border-radius:22px;margin:0}
 #slipOverlay>button,#cardOverlay>button{position:sticky;bottom:12px;width:100%;margin:16px 0 0}
 .sub-mascot{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;margin:4px 0;border:1px solid var(--line)}
 .mascot-mini{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block;margin:4px 0;border:1px solid var(--line)}
