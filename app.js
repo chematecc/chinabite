@@ -2248,11 +2248,9 @@
     var thumb = drImg
       ? '<span class="drink-thumb"><img src="' + drImg + '" alt="" width="56" height="56" loading="lazy"></span>'
       : '<span class="drink-thumb-tile">' + esc(DRINK_CAT_LABEL[dr.cat] || dr.cat) + "</span>";
-    var pairHint = DRINK_PAIR_HINT[dr.cat] || "";
     return '<div class="subcard drink-card" id="' + pfx + 'Card-' + dr.id + '">' +
       '<div class="drink-top">' + thumb + "<h3>" + esc(dr.en) + " · " + esc(dr.zh) + "</h3></div>" +
-      '<p class="small">' + esc(dr.py) + (pairHint ? ' · <b>Pairs with:</b> ' + esc(pairHint) : '') + "</p>" +
-      "<p>" + esc(dr.note) + "</p>" +
+      '<p class="small">' + esc(dr.py) + (dr.note ? " · " + esc(dr.note) : "") + "</p>" +
       '<div class="drink-temp" role="group" aria-label="Temperature">' +
       dr.temps.map(function (t) {
         return '<button type="button" class="chip" data-drink="' + dr.id + '" data-temp="' + t + '" aria-pressed="' + (t === temp) + '">' + esc(tempLabel(dr, t)) + "</button>";
