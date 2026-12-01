@@ -1707,13 +1707,18 @@
 <figure class="hero-photo hero-photo-sm"><img class="qr-hero" src="assets/human/qr-scan.webp?v=613" alt="A diner scanning the table QR code to order" width="1600" height="800"><span class="hero-tag">Scan &amp; order</span></figure>
 <h3>How it works — 3 steps</h3>
 <ol class="steps" id="dineSteps">
-<li data-step="1" class="current"><b>Scan.</b> Scan the QR code on the table — the menu opens in a mini-program.</li>
+<li data-step="1" class="current"><b>Scan with WeChat or Alipay (not your phone camera).</b> Open <b>WeChat → Scan (扫一扫)</b> or <b>Alipay → Scan</b> on the table sticker — the menu opens as a mini-program inside the app.</li>
 <li data-step="2" class="todo"><b>Did it open?</b> Pick one:
 <span class="step-btns"><button type="button" class="ghost" id="qrOpenedBtn">It opened</button><button type="button" class="ghost" id="qrBlockedBtn">It didn't open</button></span></li>
-<li data-step="3" class="todo"><b>Show &amp; pay.</b> Show the slip to the waiter, eat, then pay at the counter.</li>
+<li data-step="3" class="todo"><b>Order &amp; pay.</b> Order and check out inside the mini-program with WeChat Pay / Alipay (or pay at the counter). If it failed to open, show the Route B slip below to staff.</li>
 </ol>
 <div id="routeA">
-<h3>Route A — Mini-program opens</h3>
+<h3>Route A — WeChat / Alipay mini-program opens</h3>
+<div class="subcard">
+<p><b>1 · Need English?</b> Tap <b>···</b> (top-right in WeChat) → <b>Translate</b>, or use Jade Bite's <b>Decode</b> tab.</p>
+<p><b>2 · First screen asks 人数?</b> Pick your number of diners (many places add ¥1–5/person for tableware/tea).</p>
+<p><b>3 · Checkout inside the mini-program.</b> Tap <b>去结算 / 下单</b>, then pay with WeChat Pay or Alipay (some sit-down spots let you eat first and pay at the counter).</p>
+</div>
 <div id="qrTable"></div>
 </div>
 <div id="routeB">
@@ -1950,7 +1955,7 @@
 <div class="card-body">
 <details class="faq-item" id="faq-qr">
 <summary>How do I order with a QR code?</summary>
-<p>Most restaurants work this way — 80%+ of them. The QR Order card in Guide walks you through it, step by step.</p>
+<p>Most restaurants work this way — 80%+ of them. Open <b>WeChat (扫一扫)</b> or <b>Alipay</b> (not your phone camera) to scan the table QR code; the menu and checkout open in a mini-program. The QR Order card in Guide walks you through it, step by step.</p>
 <p><button type="button" class="ghost" data-goto="qrSection">Open QR Order</button></p>
 </details>
 <details class="faq-item" id="faq-qr-fail">
