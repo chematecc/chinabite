@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creator, Tour Guide &amp; Tech Partner Kit — JadeBite</title>
+<meta name="description" content="Ready-to-share links, embed widgets, printable QR cards, open datasets (CC BY 4.0) and video scripts for tour guides, food bloggers, KOC/KOLs, and tech writers.">
+<link rel="icon" type="image/webp" href="assets/china-bite-mascot-dumpling-288.webp">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root{
+    --bg:#F2F2F7;--card:#FFFFFF;--card2:#F8FAFC;--ink:#0F172A;--muted:#64748B;
+    --line:#E2E8F0;--accent:#6D28D9;--accent-soft:#EDE9FE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:60px}
+  .topbar{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:20}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700}
+  .brand img{border-radius:50%;border:1px solid var(--line)}
+  .pill-link{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .wrap{max-width:980px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:18px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 8px;font-size:26px;letter-spacing:-.02em}
+  .sub{margin:0;color:var(--muted);font-size:15px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .tab-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .card.hidden{display:none}
+  .card h2{margin:0;font-size:18px}
+  .card p{margin:0;font-size:14px;color:#334155}
+  textarea,pre,input[type="text"],select{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink)}
+  input[type="text"],select{font-family:inherit;font-size:14px;background:var(--card)}
+  textarea{min-height:92px;resize:vertical}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+  .qr-mini{display:flex;align-items:center;gap:16px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:100;display:none}
+  .toast.show{display:block}
+  @media print{
+    .topbar,.hero,.card:not(.print-target),.btn-row{display:none !important}
+    .card.print-target{border:2px solid #0F172A;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img src="assets/china-bite-mascot-dumpling-288.webp" alt="JadeBite" width="32" height="32">
+    <span>JadeBite · Share &amp; Partner Kit</span>
+  </a>
+  <div style="display:flex;gap:8px">
+    <a class="pill-link" href="qr-generator.html">Restaurant QR</a>
+    <a class="pill-link" href="index.html">← Main App</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Multi-Channel Distribution Kit</div>
+    <h1>Share JadeBite in 10 Seconds</h1>
+    <p class="sub">Ready-to-use templates, printable QR cards, custom dish lists, open datasets (CC BY 4.0), and embeddable widgets for tour guides, food &amp; culture creators, KOC/KOLs, foodies, and tech bloggers.</p>
+    <div class="tabs" id="channelTabs" role="tablist">
+      <button type="button" class="tab-btn on" data-ch="all">All Channels</button>
+      <button type="button" class="tab-btn" data-ch="guide">Tour Guides &amp; Hotels</button>
+      <button type="button" class="tab-btn" data-ch="creator">Food Bloggers / KOC / KOL</button>
+      <button type="button" class="tab-btn" data-ch="explorer">Foodies &amp; Explorers</button>
+      <button type="button" class="tab-btn" data-ch="tech">Tech Bloggers &amp; Devs</button>
+    </div>
+  </section>
+
+  <section class="grid" id="kitGrid">
+    <!-- 1. Tour Guides -->
+    <article class="card print-target" data-ch="guide">
+      <div class="kicker">For Tour Guides &amp; Hotel Concierges</div>
+      <h2>1. Printable Group Welcome QR Card</h2>
+      <p>Print or save this QR card for tour buses, hotel check-in desks, or welcome packets. Guests scan to decode 132 dishes, allergies &amp; QR ordering.</p>
+      <div class="qr-mini">
+        <div id="guideQr"></div>
+        <div style="font-size:13px">
+          <b>Scan Before You Order in China</b><br>
+          <span style="color:var(--muted)">Hidden pork, peanut allergies, spice levels &amp; WeChat QR ordering help.</span><br>
+          <code style="font-size:11px">jadebite.otto-lux.com/?ref=guide</code>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="window.print()">Print Welcome QR Card</button>
+        <button type="button" class="btn ghost copy-btn" data-copy="https://jadebite.otto-lux.com/?ref=guide">Copy Guide Link</button>
+      </div>
+    </article>
+
+    <article class="card" data-ch="guide">
+      <div class="kicker">For Tour Guides · WhatsApp / WeChat</div>
+      <h2>2. Ready-to-Send Group Message</h2>
+      <p>Paste into your tour group's WhatsApp or WeChat before the first dinner:</p>
+      <textarea id="guideMsg" readonly>Welcome to China! 🥢 Before you scan a restaurant QR menu, open JadeBite on your phone: https://jadebite.otto-lux.com/?ref=guide
+• Check any Chinese dish in 3s for hidden pork, peanuts, shellfish &amp; spice
+• Show full-screen Chinese diet cards (Halal, Vegan, Allergies) straight to the waiter
+• Step-by-step WeChat/Alipay QR ordering &amp; hotel delivery tips</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="guideMsg">Copy Group Message</button>
+        <a class="btn ghost" id="waGuideBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+    </article>
+
+    <!-- 2. Food & Culture Bloggers / KOC / KOL -->
+    <article class="card" data-ch="creator">
+      <div class="kicker">For Food &amp; Culture Bloggers / KOC / KOL</div>
+      <h2>3. Viral Video Hooks &amp; Captions</h2>
+      <p>Proven short-video hooks for TikTok, Instagram Reels, YouTube Shorts &amp; Xiaohongshu:</p>
+      <textarea id="kolScript" readonly>Hook 1: "Why 'Fish-Fragrant Pork' (鱼香肉丝) in China has ZERO fish — and 3 other menu traps foreigners fall for 🥢"
+Hook 2: "Don't scan a Chinese restaurant QR with your phone camera! Here's what to use instead + how to translate it in 2 taps."
+Hook 3: "Traveling to China with a peanut allergy or Halal/Vegan diet? Save this free web tool before you fly: jadebite.otto-lux.com/?ref=creator"
+#ChinaTravel #ChineseFood #FoodieInChina #JadeBite</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="kolScript">Copy Hooks &amp; Tags</button>
+        <a class="btn ghost" href="https://jadebite.otto-lux.com/?ref=creator" target="_blank" rel="noopener">Open Creator Link</a>
+      </div>
+    </article>
+
+    <article class="card" data-ch="creator explorer">
+      <div class="kicker">For KOCs, KOLs &amp; Explorers</div>
+      <h2>4. Deep-Link Any Dish for Your Bio / Post</h2>
+      <p>Pick any dish from our 132-dish database to get a direct link for your video description, article, or Link-in-Bio:</p>
+      <select id="dishSelect" aria-label="Choose a dish"></select>
+      <input type="text" id="dishDeepLink" readonly value="https://jadebite.otto-lux.com/dish/mapo-tofu/">
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="dishDeepLink">Copy Dish Link</button>
+        <a class="btn ghost" id="openDishLink" href="https://jadebite.otto-lux.com/dish/mapo-tofu/" target="_blank" rel="noopener">Open Dish Page</a>
+      </div>
+    </article>
+
+    <!-- 3. Explorers & Foodies -->
+    <article class="card" data-ch="explorer">
+      <div class="kicker">For Explorers &amp; Foodies</div>
+      <h2>5. Share a Curated "Must-Eat in China" List</h2>
+      <p>Give your list a title (e.g. "My Top 5 Chengdu Eats") and share a live interactive menu link with friends:</p>
+      <input type="text" id="listTitle" value="My Top China Eats" placeholder="My Top China Eats">
+      <input type="text" id="listShareUrl" readonly value="https://jadebite.otto-lux.com/m.html?r=My%20Top%20China%20Eats&d=mapo-tofu,xiaolongbao,peking-duck,lanzhou,gongbao">
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="listShareUrl">Copy Shareable Menu</button>
+        <a class="btn ghost" id="shareListX" href="#" target="_blank" rel="noopener">Post on X</a>
+      </div>
+    </article>
+
+    <!-- 4. Tech Bloggers & Developers -->
+    <article class="card" data-ch="tech">
+      <div class="kicker">For Tech Bloggers &amp; AI Builders</div>
+      <h2>6. Open Datasets (CC BY 4.0) &amp; llms.txt</h2>
+      <p>Write about food tech, GEO (AI search optimization), or static PWA architecture? Cite or build on our open JSON &amp; AI-crawler files:</p>
+      <textarea id="techCite" readonly>JadeBite Open Chinese Menu &amp; Allergen Dataset (CC BY 4.0)
+• 132 Dishes JSON: https://jadebite.otto-lux.com/data/dishes.json
+• 14 Cooking Techniques JSON: https://jadebite.otto-lux.com/data/techniques.json
+• AI Crawler llms.txt: https://jadebite.otto-lux.com/llms.txt
+• Stack: Zero-build static HTML/JS PWA + Cloudflare Pages + Schema.org JSON-LD</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="techCite">Copy Open-Data Links</button>
+        <a class="btn ghost" href="llms.txt" target="_blank" rel="noopener">View llms.txt</a>
+      </div>
+    </article>
+
+    <article class="card" data-ch="tech creator">
+      <div class="kicker">For Bloggers, Substack &amp; Notion</div>
+      <h2>7. Embed Interactive Menu Widget</h2>
+      <p>Drop this lightweight iframe into any travel blog, Notion page, or newsletter companion site:</p>
+      <textarea id="embedCode" readonly>&lt;iframe src="https://jadebite.otto-lux.com/m.html" title="JadeBite Chinese Menu Decoder" width="100%" height="620" style="border:1px solid #E2E8F0;border-radius:16px" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn copy-btn" data-target="embedCode">Copy Embed Code</button>
+        <a class="btn ghost" href="qr-generator.html">Open Restaurant QR Builder →</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status">Copied to clipboard!</div>
+
+<script>
+(function () {
+  "use strict";
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg || "Copied to clipboard!";
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  function copyVal(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("Copied!"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Copied!"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    var targetId = btn.getAttribute("data-target");
+    var literal = btn.getAttribute("data-copy");
+    if (targetId && document.getElementById(targetId)) {
+      copyVal(document.getElementById(targetId).value);
+    } else if (literal) {
+      copyVal(literal);
+    }
+  });
+
+  // Channel filter tabs
+  document.getElementById("channelTabs").addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    var ch = btn.getAttribute("data-ch");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"), function (b) {
+      b.classList.toggle("on", b === btn);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#kitGrid .card"), function (card) {
+      var tags = (card.getAttribute("data-ch") || "").split(/\s+/);
+      card.classList.toggle("hidden", ch !== "all" && tags.indexOf(ch) < 0);
+    });
+  });
+
+  // Tour guide QR + WhatsApp link
+  if (typeof window.QRCode === "function") {
+    new window.QRCode(document.getElementById("guideQr"), {
+      text: "https://jadebite.otto-lux.com/?ref=guide",
+      width: 108,
+      height: 108,
+      colorDark: "#0F172A",
+      colorLight: "#FFFFFF"
+    });
+  }
+  document.getElementById("waGuideBtn").href =
+    "https://wa.me/?text=" + encodeURIComponent(document.getElementById("guideMsg").value);
+
+  // Explorer shareable list builder
+  var listTitle = document.getElementById("listTitle");
+  var listShareUrl = document.getElementById("listShareUrl");
+  var shareListX = document.getElementById("shareListX");
+  function syncExplorerList() {
+    var title = (listTitle.value || "").trim() || "My Top China Eats";
+    var url = "https://jadebite.otto-lux.com/m.html?r=" + encodeURIComponent(title) +
+      "&d=mapo-tofu,xiaolongbao,peking-duck,lanzhou,kung-pao,hotpot";
+    listShareUrl.value = url;
+    shareListX.href = "https://twitter.com/intent/tweet?text=" +
+      encodeURIComponent(title + " — check ingredients, spice & allergens on JadeBite:") +
+      "&url=" + encodeURIComponent(url);
+  }
+  listTitle.addEventListener("input", syncExplorerList);
+  syncExplorerList();
+
+  // Dish deep-link picker from data/dishes.json
+  var dishSel = document.getElementById("dishSelect");
+  var dishDeep = document.getElementById("dishDeepLink");
+  var openDish = document.getElementById("openDishLink");
+  fetch("data/dishes.json")
+    .then(function (r) { return r.json(); })
+    .then(function (all) {
+      (all || []).forEach(function (d) {
+        var opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name_en_menu + " (" + d.name_zh + ")";
+        dishSel.appendChild(opt);
+      });
+      dishSel.onchange = function () {
+        var u = "https://jadebite.otto-lux.com/dish/" + dishSel.value + "/";
+        dishDeep.value = u;
+        openDish.href = u;
+      };
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
