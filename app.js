@@ -876,7 +876,8 @@
       '<div class="next-steps">' +
       '<button type="button" id="nextDeliveryBtn">' + esc(t(lang, "btn.delivery")) + '</button>' +
       '<button type="button" class="ghost" id="nextQrBtn">' + esc(t(lang, "btn.qr")) + '</button>' +
-      '<button type="button" class="ghost" id="nextCardBtn">' + esc(t(lang, "btn.dietCard")) + '</button></div></details>';
+      '<button type="button" class="ghost" id="nextCardBtn">' + esc(t(lang, "btn.dietCard")) + '</button></div></details>' +
+      (typeof window.renderAffiliateBoxHtml === "function" ? window.renderAffiliateBoxHtml(dish) : "");
     Array.prototype.forEach.call($("result").querySelectorAll("[data-pair-drink]"), function (b) {
       b.onclick = function () {
         var dr = findDrinkById(b.getAttribute("data-pair-drink"));
@@ -3054,7 +3055,12 @@
       fetch(CHECKOUT_API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email, plan: selectedPlan, origin: location.origin })
+        body: JSON.stringify({
+          email: email,
+          plan: selectedPlan,
+          origin: location.origin,
+          ref: (window.JadeBiteRef && window.JadeBiteRef.get()) || ""
+        })
       }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); }).then(function (res) {
         if (res.status === 200 && res.data && res.data.url) {
           saveSubState({

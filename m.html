@@ -87,6 +87,8 @@
   <button type="button" class="ov-close" id="ovClose">Close · 返回菜单</button>
 </div>
 
+<script src="ref-tracker.js"></script>
+<script src="data/monetization.js"></script>
 <script>
 (function () {
   "use strict";
@@ -191,6 +193,11 @@
       card.querySelector(".waiter-btn").onclick = function () { showWaiterCard(d); };
       list.appendChild(card);
     });
+    if (shown.length && typeof window.renderAffiliateBoxHtml === "function") {
+      var affWrap = document.createElement("div");
+      affWrap.innerHTML = window.renderAffiliateBoxHtml(shown[0]);
+      if (affWrap.firstChild) list.appendChild(affWrap.firstChild);
+    }
   }
 
   document.getElementById("filterBar").addEventListener("click", function (e) {

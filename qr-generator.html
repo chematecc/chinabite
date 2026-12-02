@@ -7,6 +7,8 @@
 <meta name="description" content="Create a free printable A5 QR table tent for your Chinese restaurant. Guests scan to decode ingredients, spice levels & Western allergens.">
 <link rel="icon" type="image/webp" href="assets/china-bite-mascot-dumpling-288.webp">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="ref-tracker.js"></script>
+<script src="data/monetization.js"></script>
 <style>
   :root{
     --bg:#F2F2F7;--card:#FFFFFF;--card2:#F8F8FC;--ink:#0F172A;--muted:#64748B;
@@ -153,6 +155,7 @@
       <label class="lbl" for="proEmail">Join Pro Waitlist / Notify Me</label>
       <input type="email" id="proEmail" placeholder="owner@restaurant.com" required>
       <p style="margin:12px 0 0"><button type="submit" class="btn" style="width:100%" id="proWaitlistBtn">Join Waitlist · Notify Me</button></p>
+      <p style="margin:8px 0 0"><a id="proStripeLink" class="btn ghost" style="display:block;width:100%" href="https://buy.stripe.com/placeholder" target="_blank" rel="noopener">Preview Pro Checkout ($15/mo) →</a></p>
       <div class="waitlist-msg" id="proWaitlistMsg" role="status"></div>
     </form>
   </div>
@@ -180,7 +183,16 @@
   var previewGuestLink = document.getElementById("previewGuestLink");
   var proModal = document.getElementById("proModal");
 
-  function openProModal() { proModal.classList.remove("hidden"); }
+  function openProModal() {
+    var stripeEl = document.getElementById("proStripeLink");
+    if (stripeEl && window.JADEBITE_AFFILIATES && window.JADEBITE_AFFILIATES.stripeProLink) {
+      var base = window.JADEBITE_AFFILIATES.stripeProLink;
+      stripeEl.href = (window.JadeBiteRef && window.JadeBiteRef.appendToStripeUrl)
+        ? window.JadeBiteRef.appendToStripeUrl(base)
+        : base;
+    }
+    proModal.classList.remove("hidden");
+  }
   function closeProModal() { proModal.classList.add("hidden"); }
 
   document.getElementById("closeProModal").onclick = closeProModal;

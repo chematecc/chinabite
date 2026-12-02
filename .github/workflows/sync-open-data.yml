@@ -1,0 +1,58 @@
+name: Sync Open Dataset to Public Repo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/dishes.json"
+      - "data/techniques.json"
+      - "DATASET_README.md"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Check open dataset sync secrets
+        id: check
+        env:
+          OPEN_DATASET_REPO: ${{ secrets.OPEN_DATASET_REPO }}
+          OPEN_DATASET_TOKEN: ${{ secrets.OPEN_DATASET_TOKEN }}
+        run: |
+          if [ -z "$OPEN_DATASET_REPO" ] || [ -z "$OPEN_DATASET_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "OPEN_DATASET_REPO or OPEN_DATASET_TOKEN not configured — skipping sync safely."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync dishes.json, techniques.json & README.md
+        if: steps.check.outputs.skip == 'false'
+        env:
+          OPEN_DATASET_REPO: ${{ secrets.OPEN_DATASET_REPO }}
+          OPEN_DATASET_TOKEN: ${{ secrets.OPEN_DATASET_TOKEN }}
+        run: |
+          git config --global user.name "jadebite-bot"
+          git config --global user.email "bot@jadebite.otto-lux.com"
+
+          TARGET_DIR="/tmp/open-dataset-sync"
+          rm -rf "$TARGET_DIR"
+          git clone "https://x-access-token:${OPEN_DATASET_TOKEN}@github.com/${OPEN_DATASET_REPO}.git" "$TARGET_DIR"
+
+          mkdir -p "$TARGET_DIR/data"
+          cp data/dishes.json "$TARGET_DIR/data/dishes.json"
+          cp data/techniques.json "$TARGET_DIR/data/techniques.json"
+          cp DATASET_README.md "$TARGET_DIR/README.md"
+
+          cd "$TARGET_DIR"
+          git add data/dishes.json data/techniques.json README.md
+          if git diff --cached --quiet; then
+            echo "No changes to sync."
+          else
+            git commit -m "Sync JadeBite open dataset (${GITHUB_SHA::7})"
+            git push origin HEAD
+          fi
