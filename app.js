@@ -1772,13 +1772,15 @@
     if (menuCount) menuCount.textContent = n + (n === 1 ? " dish" : " dishes") + (menuCat !== "all" || q.trim() !== "" ? " — tap one to check it" : "");
     return n;
   }
-  if (menuCats) {
+  function renderMenuCatChips() {
+    if (!menuCats) return;
+    menuCats.innerHTML = "";
     CATS.forEach(function (c) {
       var cnt = D.dishes.filter(function (d) { return dishInCat(d, c[0]); }).length;
       if (!cnt && c[0] !== "all") return;
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = c[1] + " (" + cnt + ")";
-      b.setAttribute("aria-pressed", c[0] === "all" ? "true" : "false");
+      b.setAttribute("aria-pressed", c[0] === menuCat ? "true" : "false");
       b.onclick = function () {
         menuCat = c[0];
         Array.prototype.forEach.call(menuCats.querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -1787,11 +1789,61 @@
       menuCats.appendChild(b);
     });
   }
+  renderMenuCatChips();
   if (menuSearch) {
     menuSearch.addEventListener("input", updateMenuFilter);
     menuSearch.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); updateMenuFilter(); } });
   }
   updateMenuFilter();
+
+  // ---- Load standardized open data (data/dishes.json + data/techniques.json) ----
+  function mapJsonDishToRuntime(item, legacyById) {
+    var old = (legacyById && legacyById[item.id]) || {};
+    var flags = Array.isArray(old.flags) ? old.flags.slice() : [];
+    (item.allergens || []).forEach(function (a) {
+      var mapped = a === "tree_nut" ? "treenut" : a;
+      if (flags.indexOf(mapped) < 0) flags.push(mapped);
+    });
+    return {
+      id: item.id,
+      zh: item.name_zh,
+      py: item.pinyin,
+      en: item.name_en_menu,
+      enLiteral: item.name_en_literal,
+      cuisine: item.category,
+      method: item.cooking_method,
+      main: item.decoded_summary,
+      hidden: old.hidden || "",
+      spicy: typeof item.spice_level === "number" ? item.spice_level : (old.spicy || 0),
+      flags: flags,
+      allergens: item.allergens || [],
+      dietary_tags: item.dietary_tags || [],
+      waiter: old.waiter || "",
+      note: item.ordering_tip || old.note || ""
+    };
+  }
+  (function loadStandardOpenData() {
+    if (typeof fetch !== "function") return;
+    fetch("data/dishes.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (jsonDishes) {
+        if (!Array.isArray(jsonDishes) || !jsonDishes.length) return;
+        D.dishesJson = jsonDishes;
+        var legacyById = {};
+        (D.dishes || []).forEach(function (d) { if (d && d.id) legacyById[d.id] = d; });
+        D.dishes = jsonDishes.map(function (item) { return mapJsonDishToRuntime(item, legacyById); });
+        renderHomeSignature();
+        updateHomeFilter();
+        renderMenuCatChips();
+        updateMenuFilter();
+        if (typeof renderAccountFavs === "function") renderAccountFavs();
+      })
+      .catch(function () {});
+    fetch("data/techniques.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (techs) { if (Array.isArray(techs)) D.techniquesJson = techs; })
+      .catch(function () {});
+  })();
 
 
   // ---- Toast (v6.0 — Orders: every tap answers) ----

@@ -1,0 +1,2591 @@
+[
+  {
+    "id": "mapo-tofu",
+    "name_zh": "麻婆豆腐",
+    "pinyin": "Má pó dòufu",
+    "name_en_literal": "Pockmarked Granny's Tofu",
+    "name_en_menu": "Mapo Tofu",
+    "decoded_summary": "Stir-fry dish featuring tofu, minced pork, chili bean paste, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "kung-pao",
+    "name_zh": "宫保鸡丁",
+    "pinyin": "Gōng bǎo jī dīng",
+    "name_en_literal": "Palace Guardian Diced Chicken",
+    "name_en_menu": "Kung Pao Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, peanuts, dried chili, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [
+      "peanut",
+      "soy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "yuxiang",
+    "name_zh": "鱼香肉丝",
+    "pinyin": "Yú xiāng ròu sī",
+    "name_en_literal": "Fish-Fragrant Shredded Pork",
+    "name_en_menu": "Fish-Fragrant Pork (No Fish)",
+    "decoded_summary": "Stir-fry dish featuring shredded pork, black wood fungi (wood ear), bamboo shoots, sweet-spicy garlic sauce, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "sweet-sour-ribs",
+    "name_zh": "糖醋排骨",
+    "pinyin": "Táng cù pái gǔ",
+    "name_en_literal": "Sweet & Sour Pork Ribs",
+    "name_en_menu": "Sweet & Sour Pork Ribs",
+    "decoded_summary": "Stir-fry dish featuring pork ribs, sugar, black vinegar, known for its savory, non-spicy flavor.",
+    "category": "Dessert & Snacks",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xiaolongbao",
+    "name_zh": "小笼包",
+    "pinyin": "Xiǎo lóng bāo",
+    "name_en_literal": "Little Basket Steamed Buns",
+    "name_en_menu": "Soup Dumplings (Xiaolongbao)",
+    "decoded_summary": "Steam dish featuring pork filling, wheat wrapper, hot soup, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "jiaozi",
+    "name_zh": "饺子",
+    "pinyin": "Jiǎo zi",
+    "name_en_literal": "Folded Dough Dumplings",
+    "name_en_menu": "Dumplings (Jiaozi)",
+    "decoded_summary": "Steam dish featuring wheat wrapper; pork, shrimp, or veg, known for its savory, non-spicy flavor.",
+    "category": "Street Food",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "gluten",
+      "egg"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "lanzhou",
+    "name_zh": "兰州拉面",
+    "pinyin": "Lán zhōu lā miàn",
+    "name_en_literal": "Lanzhou Beef Noodles",
+    "name_en_menu": "Lanzhou Beef Noodles",
+    "decoded_summary": "Simmer dish featuring hand-pulled wheat noodles (Chinese pasta), beef, beef broth, known for its gentle warmth.",
+    "category": "Halal / Northwest",
+    "cooking_method": "Simmer",
+    "spice_level": 1,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "zhajiang",
+    "name_zh": "炸酱面",
+    "pinyin": "Zhá jiàng miàn",
+    "name_en_literal": "Fried Bean-Sauce Noodles",
+    "name_en_menu": "Zhajiang Noodles",
+    "decoded_summary": "Deep-fry / Crisp dish featuring wheat noodles (Chinese pasta), minced pork, soybean paste, known for its savory, non-spicy flavor.",
+    "category": "Beijing",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "hot-sour-soup",
+    "name_zh": "酸辣汤",
+    "pinyin": "Suān là tāng",
+    "name_en_literal": "Hot & Sour Soup",
+    "name_en_menu": "Hot & Sour Soup",
+    "decoded_summary": "Simmer dish featuring chicken stock, pork, egg, tofu, known for its medium-spicy kick.",
+    "category": "Soup & Congee",
+    "cooking_method": "Simmer",
+    "spice_level": 2,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "tomato-egg",
+    "name_zh": "西红柿炒蛋",
+    "pinyin": "Xī hóng shì chǎo dàn",
+    "name_en_literal": "Tomato & Egg Stir-Fry",
+    "name_en_menu": "Tomato & Egg Stir-Fry",
+    "decoded_summary": "Stir-fry dish featuring tomato, egg, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "disanxian",
+    "name_zh": "地三鲜",
+    "pinyin": "Dì sān xiān",
+    "name_en_literal": "Three Earthly Delicacies",
+    "name_en_menu": "Di San Xian (Braised Eggplant, Potato & Pepper)",
+    "decoded_summary": "Braise / Stew dish featuring braised eggplant, potato, green bell pepper, garlic soy glaze, known for its savory, non-spicy flavor.",
+    "category": "Northeastern",
+    "cooking_method": "Braise / Stew",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "dry-pot-cauliflower",
+    "name_zh": "干锅花菜",
+    "pinyin": "Gān guō huā cài",
+    "name_en_literal": "Dry-Pot Cauliflower",
+    "name_en_menu": "Dry-Pot Cauliflower",
+    "decoded_summary": "Dry-pot dish featuring cauliflower, dried chili, garlic, known for its medium-spicy kick.",
+    "category": "Homestyle",
+    "cooking_method": "Dry-pot",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "blanched-shrimp",
+    "name_zh": "白灼虾",
+    "pinyin": "Bái zhuó xiā",
+    "name_en_literal": "Blanched Shrimp",
+    "name_en_menu": "Blanched Shrimp",
+    "decoded_summary": "Blanch / Poach dish featuring whole shrimp, ginger, soy dip, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Blanch / Poach",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "steamed-bass",
+    "name_zh": "清蒸鲈鱼",
+    "pinyin": "Qīng zhēng lú yú",
+    "name_en_literal": "Steamed Sea Bass",
+    "name_en_menu": "Steamed Sea Bass",
+    "decoded_summary": "Steam dish featuring whole sea bass, ginger, spring onion, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "peking-duck",
+    "name_zh": "北京烤鸭",
+    "pinyin": "Běi jīng kǎo yā",
+    "name_en_literal": "Peking Duck",
+    "name_en_menu": "Peking Duck",
+    "decoded_summary": "Roast / Grill dish featuring roast duck, pancakes, spring onion, known for its savory, non-spicy flavor.",
+    "category": "Beijing",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "hotpot",
+    "name_zh": "火锅",
+    "pinyin": "Huǒ guō",
+    "name_en_literal": "Hot Pot",
+    "name_en_menu": "Hot Pot",
+    "decoded_summary": "Simmer / Hot Pot dish featuring you choose: meat, veg, tofu, broth, known for its bold, fiery heat.",
+    "category": "Hot Pot",
+    "cooking_method": "Simmer / Hot Pot",
+    "spice_level": 3,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "malatang",
+    "name_zh": "麻辣烫",
+    "pinyin": "Má là tàng",
+    "name_en_literal": "Numbing-Spicy Hot Broth Bowl",
+    "name_en_menu": "Malatang (Build-Your-Own Soup Bowl)",
+    "decoded_summary": "Simmer / Hot Pot dish featuring you pick veg, tofu, noodles & meat skewers, cooked in broth, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Simmer / Hot Pot",
+    "spice_level": 3,
+    "allergens": [
+      "shellfish",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "jianbing",
+    "name_zh": "煎饼果子",
+    "pinyin": "Jiān bǐng guǒ zi",
+    "name_en_literal": "Griddled Savory Crepe",
+    "name_en_menu": "Jianbing (Chinese Crepe)",
+    "decoded_summary": "Pan-sear dish featuring wheat crepe, egg, thin crisp, known for its gentle warmth.",
+    "category": "Street Food",
+    "cooking_method": "Pan-sear",
+    "spice_level": 1,
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "doufunao",
+    "name_zh": "豆腐脑",
+    "pinyin": "Dòu fu nǎo",
+    "name_en_literal": "Tofu Pudding (Doufunao)",
+    "name_en_menu": "Tofu Pudding (Doufunao)",
+    "decoded_summary": "Stir-fry dish featuring soft tofu, savory or sweet sauce, known for its savory, non-spicy flavor.",
+    "category": "Dessert & Snacks",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "yangzhou-rice",
+    "name_zh": "扬州炒饭",
+    "pinyin": "Yáng zhōu chǎo fàn",
+    "name_en_literal": "Yangzhou Fried Rice",
+    "name_en_menu": "Yangzhou Fried Rice",
+    "decoded_summary": "Deep-fry / Crisp dish featuring rice, egg, shrimp, ham, peas, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shuizhu-beef",
+    "name_zh": "水煮牛肉",
+    "pinyin": "Shǔi zhǔ niú ròu",
+    "name_en_literal": "Shuizhu Beef (in Chili Oil)",
+    "name_en_menu": "Shuizhu Beef (in Chili Oil)",
+    "decoded_summary": "Boil dish featuring beef slices, chili oil, bean sprouts, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Boil",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "shuizhu-fish",
+    "name_zh": "水煮鱼",
+    "pinyin": "Shǔi zhǔ yú",
+    "name_en_literal": "Shuizhu Fish (in Chili Oil)",
+    "name_en_menu": "Shuizhu Fish (in Chili Oil)",
+    "decoded_summary": "Boil dish featuring fish fillet, chili oil, bean sprouts, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Boil",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "maoxuewang",
+    "name_zh": "毛血旺",
+    "pinyin": "Máo xuè wàng",
+    "name_en_literal": "Spicy Duck Blood & Tripe Pot",
+    "name_en_menu": "Mao Xue Wang (Blood & Tripe)",
+    "decoded_summary": "Stir-fry dish featuring duck blood, beef tripe, chili, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "huiguo-pork",
+    "name_zh": "回锅肉",
+    "pinyin": "Huí guō ròu",
+    "name_en_literal": "Twice-Cooked Pork",
+    "name_en_menu": "Twice-Cooked Pork",
+    "decoded_summary": "Stir-fry dish featuring pork belly, chili, garlic sprouts, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "lazi-chicken",
+    "name_zh": "辣子鸡",
+    "pinyin": "Là zǐ jī",
+    "name_en_literal": "Chili Chicken (Lazi Chicken)",
+    "name_en_menu": "Chili Chicken (Lazi Chicken)",
+    "decoded_summary": "Stir-fry dish featuring chicken, dried chili, Sichuan pepper, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "fuqi-feipian",
+    "name_zh": "夫妻肺片",
+    "pinyin": "Fū qī fèi piàn",
+    "name_en_literal": "Sliced Beef Offal in Chili Oil",
+    "name_en_menu": "Sliced Beef Offal in Chili Oil",
+    "decoded_summary": "Cold Toss dish featuring beef offal, chili oil, peanuts, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Cold Toss",
+    "spice_level": 2,
+    "allergens": [
+      "peanut"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "koushui-chicken",
+    "name_zh": "口水鸡",
+    "pinyin": "Kǒu shuǐ jī",
+    "name_en_literal": "Sichuan Poached Chicken in Chili Oil",
+    "name_en_menu": "Sichuan Poached Chicken in Chili Oil",
+    "decoded_summary": "Blanch / Poach dish featuring chicken, chili oil, peanuts, sesame, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Blanch / Poach",
+    "spice_level": 2,
+    "allergens": [
+      "peanut",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "suancai-fish",
+    "name_zh": "酸菜鱼",
+    "pinyin": "Suān cài yú",
+    "name_en_literal": "Fish with Pickled Mustard",
+    "name_en_menu": "Fish with Pickled Mustard",
+    "decoded_summary": "Stir-fry dish featuring fish fillet, pickled mustard, chili, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "drypot-frog",
+    "name_zh": "干锅牛蛙",
+    "pinyin": "Gān guō niú wā",
+    "name_en_literal": "Dry-Pot Frog",
+    "name_en_menu": "Dry-Pot Frog",
+    "decoded_summary": "Dry-pot dish featuring frog legs, chili, garlic, known for its bold, fiery heat.",
+    "category": "Homestyle",
+    "cooking_method": "Dry-pot",
+    "spice_level": 3,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "mala-xiangguo",
+    "name_zh": "麻辣香锅",
+    "pinyin": "Má là xiāng guō",
+    "name_en_literal": "Mala Xiangguo (Spicy Stir-Fry Pot)",
+    "name_en_menu": "Mala Xiangguo (Spicy Stir-Fry Pot)",
+    "decoded_summary": "Stir-fry dish featuring mixed meat, veg, chili, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 3,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "bobo-chicken",
+    "name_zh": "钵钵鸡",
+    "pinyin": "Bō bō jī",
+    "name_en_literal": "Bobo Chicken (Cold Skewers)",
+    "name_en_menu": "Bobo Chicken (Cold Skewers)",
+    "decoded_summary": "Cold Toss dish featuring chicken skewers, chili oil, sesame, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Cold Toss",
+    "spice_level": 2,
+    "allergens": [
+      "peanut",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "liangban-cucumber",
+    "name_zh": "凉拌黄瓜",
+    "pinyin": "Liáng bàn huáng guā",
+    "name_en_literal": "Cold Cucumber Salad",
+    "name_en_menu": "Cold Cucumber Salad",
+    "decoded_summary": "Cold Toss dish featuring cucumber, garlic, chili, vinegar, known for its gentle warmth.",
+    "category": "Homestyle",
+    "cooking_method": "Cold Toss",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "baiqie-chicken",
+    "name_zh": "白切鸡",
+    "pinyin": "Bái qiē jī",
+    "name_en_literal": "White Cut Chicken",
+    "name_en_menu": "White Cut Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, ginger, spring onion, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shao-e",
+    "name_zh": "烧鹅",
+    "pinyin": "Shāo é",
+    "name_en_literal": "Roast Goose",
+    "name_en_menu": "Roast Goose",
+    "decoded_summary": "Roast / Grill dish featuring roast goose, five-spice, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "chashao-bao",
+    "name_zh": "叉烧包",
+    "pinyin": "Chā shāo bāo",
+    "name_en_literal": "Char Siu Bun",
+    "name_en_menu": "Char Siu Bun",
+    "decoded_summary": "Steam dish featuring slow-braised spiced pork, crispy baked flatbread, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xiajiao",
+    "name_zh": "虾饺",
+    "pinyin": "Xiā jiǎo",
+    "name_en_literal": "Shrimp Dumplings (Har Gow)",
+    "name_en_menu": "Shrimp Dumplings (Har Gow)",
+    "decoded_summary": "Steam dish featuring shrimp, wheat wrapper, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "changfen",
+    "name_zh": "肠粉",
+    "pinyin": "Cháng fěn",
+    "name_en_literal": "Rice Noodle Roll (Cheung Fun)",
+    "name_en_menu": "Rice Noodle Roll (Cheung Fun)",
+    "decoded_summary": "Boil dish featuring rice roll, shrimp, pork, or beef, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Boil",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "tingzai-zhou",
+    "name_zh": "艇仔粥",
+    "pinyin": "Tǐng zǎi zhōu",
+    "name_en_literal": "Seafood & Pork Rice Porridge (Boat Congee)",
+    "name_en_menu": "Seafood & Pork Rice Porridge (Boat Congee)",
+    "decoded_summary": "Simmer dish featuring rice porridge, shrimp, pork, egg, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "egg"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "jidi-zhou",
+    "name_zh": "及第粥",
+    "pinyin": "Jí dì zhōu",
+    "name_en_literal": "Pork Offal Rice Porridge (Congee)",
+    "name_en_menu": "Pork Offal Rice Porridge (Congee)",
+    "decoded_summary": "Simmer dish featuring rice porridge, pork offal, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "luobo-gao",
+    "name_zh": "萝卜糕",
+    "pinyin": "Luó bo gāo",
+    "name_en_literal": "Turnip Cake",
+    "name_en_menu": "Turnip Cake",
+    "decoded_summary": "Stir-fry dish featuring turnip, rice flour, pork, shrimp, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "mala-gao",
+    "name_zh": "马拉糕",
+    "pinyin": "Mǎ lā gāo",
+    "name_en_literal": "Malay Sponge Cake",
+    "name_en_menu": "Malay Sponge Cake",
+    "decoded_summary": "Steam dish featuring steamed sponge, egg, milk, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "dairy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "liusha-bao",
+    "name_zh": "流沙包",
+    "pinyin": "Liú shā bāo",
+    "name_en_literal": "Salted Egg Yolk Bun",
+    "name_en_menu": "Salted Egg Yolk Bun",
+    "decoded_summary": "Steam dish featuring salted egg yolk, butter, wheat, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "dairy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "furu-tongcai",
+    "name_zh": "腐乳通菜",
+    "pinyin": "Fǔ rǔ tōng cài",
+    "name_en_literal": "Water Spinach with Fermented Tofu",
+    "name_en_menu": "Water Spinach with Fermented Tofu",
+    "decoded_summary": "Stir-fry dish featuring water spinach, fermented tofu, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "dahu-mian",
+    "name_zh": "打卤面",
+    "pinyin": "Dǎ lǔ miàn",
+    "name_en_literal": "Noodles in Gravy (Da Lu Mian)",
+    "name_en_menu": "Noodles in Gravy (Da Lu Mian)",
+    "decoded_summary": "Braise / Stew dish featuring wheat noodles (Chinese pasta), pork, egg, mushroom, known for its savory, non-spicy flavor.",
+    "category": "Beijing",
+    "cooking_method": "Braise / Stew",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "daoxiao-mian",
+    "name_zh": "刀削面",
+    "pinyin": "Dāo xiāo miàn",
+    "name_en_literal": "Knife-Cut Noodles",
+    "name_en_menu": "Knife-Cut Noodles",
+    "decoded_summary": "Boil dish featuring knife-cut wheat noodles (thick pasta), beef, tomato, known for its gentle warmth.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Boil",
+    "spice_level": 1,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "youpo-mian",
+    "name_zh": "油泼面",
+    "pinyin": "Yóu pō miàn",
+    "name_en_literal": "Oil-Splashed Noodles",
+    "name_en_menu": "Oil-Splashed Noodles",
+    "decoded_summary": "Boil dish featuring wide wheat noodles (belt pasta), chili oil, garlic, known for its medium-spicy kick.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Boil",
+    "spice_level": 2,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "dandan-mian",
+    "name_zh": "担担面",
+    "pinyin": "Dàn dàn miàn",
+    "name_en_literal": "Dan Dan Noodles",
+    "name_en_menu": "Dan Dan Noodles",
+    "decoded_summary": "Boil dish featuring wheat noodles (Chinese pasta), minced pork, peanut sauce, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Boil",
+    "spice_level": 2,
+    "allergens": [
+      "peanut",
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "chongqing-noodles",
+    "name_zh": "重庆小面",
+    "pinyin": "Chóng qìng xiǎo miàn",
+    "name_en_literal": "Chongqing Noodles",
+    "name_en_menu": "Chongqing Noodles",
+    "decoded_summary": "Boil dish featuring wheat noodles (Chinese pasta), chili, pork, peanuts, known for its bold, fiery heat.",
+    "category": "Sichuan",
+    "cooking_method": "Boil",
+    "spice_level": 3,
+    "allergens": [
+      "peanut",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "regan-mian",
+    "name_zh": "热干面",
+    "pinyin": "Rè gān miàn",
+    "name_en_literal": "Hot Dry Noodles",
+    "name_en_menu": "Hot Dry Noodles",
+    "decoded_summary": "Boil dish featuring wheat noodles (Chinese pasta), sesame paste, soy, known for its savory, non-spicy flavor.",
+    "category": "Street Food",
+    "cooking_method": "Boil",
+    "spice_level": 0,
+    "allergens": [
+      "sesame",
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "niurou-mian",
+    "name_zh": "牛肉面",
+    "pinyin": "Niú ròu miàn",
+    "name_en_literal": "Beef Noodles",
+    "name_en_menu": "Beef Noodles",
+    "decoded_summary": "Simmer dish featuring wheat noodles (Chinese pasta), beef, broth, known for its gentle warmth.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Simmer",
+    "spice_level": 1,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "yangrou-paomo",
+    "name_zh": "羊肉泡馍",
+    "pinyin": "Yáng ròu pào mó",
+    "name_en_literal": "Lamb Soup with Crumbled Bread",
+    "name_en_menu": "Lamb Soup with Crumbled Bread",
+    "decoded_summary": "Simmer dish featuring lamb, bread, broth, known for its savory, non-spicy flavor.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "roujiamo",
+    "name_zh": "肉夹馍",
+    "pinyin": "Ròu jiā mó",
+    "name_en_literal": "Meat Stuffed in Baked Flatbread",
+    "name_en_menu": "Roujiamo (Chinese Pork Burger)",
+    "decoded_summary": "Stir-fry dish featuring pork, wheat bun, known for its savory, non-spicy flavor.",
+    "category": "Street Food",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "jian-bing",
+    "name_zh": "煎饼",
+    "pinyin": "Jiān bǐng",
+    "name_en_literal": "Shandong Pancake",
+    "name_en_menu": "Shandong Pancake",
+    "decoded_summary": "Pan-sear dish featuring wheat crepe, egg, scallion, known for its savory, non-spicy flavor.",
+    "category": "Street Food",
+    "cooking_method": "Pan-sear",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "congyou-bing",
+    "name_zh": "葱油饼",
+    "pinyin": "Cōng yóu bǐng",
+    "name_en_literal": "Scallion Oil Pancake",
+    "name_en_menu": "Scallion Oil Pancake",
+    "decoded_summary": "Pan-sear dish featuring wheat, scallion, oil, known for its savory, non-spicy flavor.",
+    "category": "Street Food",
+    "cooking_method": "Pan-sear",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "guotie",
+    "name_zh": "锅贴",
+    "pinyin": "Guō tiē",
+    "name_en_literal": "Potstickers (Guotie)",
+    "name_en_menu": "Potstickers (Guotie)",
+    "decoded_summary": "Pan-sear dish featuring pork, wheat wrapper, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Pan-sear",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "mapo-tofu-veg",
+    "name_zh": "麻婆豆腐（无肉版）",
+    "pinyin": "Má pó dòufu (wú ròu bǎn)",
+    "name_en_literal": "Mapo Tofu (No Meat)",
+    "name_en_menu": "Mapo Tofu (No Meat)",
+    "decoded_summary": "Stir-fry dish featuring tofu, chili bean paste, Sichuan pepper, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "ganbian-sijidou",
+    "name_zh": "干煸四季豆",
+    "pinyin": "Gān biān sì jì dòu",
+    "name_en_literal": "Dry-Fried Green Beans",
+    "name_en_menu": "Dry-Fried Green Beans",
+    "decoded_summary": "Deep-fry / Crisp dish featuring green beans, dried chili, garlic, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "suanrong-xilanhua",
+    "name_zh": "蒜蓉西兰花",
+    "pinyin": "Suàn róng xī lán huā",
+    "name_en_literal": "Garlic Broccoli",
+    "name_en_menu": "Garlic Broccoli",
+    "decoded_summary": "Stir-fry dish featuring broccoli, garlic, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "qingchao-shishu",
+    "name_zh": "清炒时蔬",
+    "pinyin": "Qīng chǎo shí shū",
+    "name_en_literal": "Stir-Fried Seasonal Greens",
+    "name_en_menu": "Stir-Fried Seasonal Greens",
+    "decoded_summary": "Deep-fry / Crisp dish featuring seasonal greens, garlic, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "suchao-sansi",
+    "name_zh": "素炒三丝",
+    "pinyin": "Sù chǎo sān sī",
+    "name_en_literal": "Stir-Fried Three Vegetables",
+    "name_en_menu": "Stir-Fried Three Vegetables",
+    "decoded_summary": "Deep-fry / Crisp dish featuring carrot, black wood fungi (wood ear), green pepper, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "liangban-muer",
+    "name_zh": "凉拌木耳",
+    "pinyin": "Liáng bàn mù ěr",
+    "name_en_literal": "Chilled Black Fungus Salad (Wood Fungi)",
+    "name_en_menu": "Chilled Black Fungus Salad (Wood Fungi)",
+    "decoded_summary": "Cold Toss dish featuring black wood fungi (black wood fungi (wood ear)), garlic, black vinegar, known for its gentle warmth.",
+    "category": "Homestyle",
+    "cooking_method": "Cold Toss",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "fanqie-danhua-tang",
+    "name_zh": "番茄蛋花汤",
+    "pinyin": "Fān qié dàn huā tāng",
+    "name_en_literal": "Tomato Egg Drop Soup",
+    "name_en_menu": "Tomato Egg Drop Soup",
+    "decoded_summary": "Simmer dish featuring tomato, egg, water, known for its savory, non-spicy flavor.",
+    "category": "Soup & Congee",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "zicai-danhua-tang",
+    "name_zh": "紫菜蛋花汤",
+    "pinyin": "Zǐ cài dàn huā tāng",
+    "name_en_literal": "Seaweed Egg Drop Soup",
+    "name_en_menu": "Seaweed Egg Drop Soup",
+    "decoded_summary": "Simmer dish featuring seaweed, egg, known for its savory, non-spicy flavor.",
+    "category": "Soup & Congee",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "luohan-zhai",
+    "name_zh": "罗汉斋",
+    "pinyin": "Luó hàn zhāi",
+    "name_en_literal": "Buddha's Delight (Luohan Zhai)",
+    "name_en_menu": "Buddha's Delight (Luohan Zhai)",
+    "decoded_summary": "Stir-fry dish featuring mixed veg, tofu, mushrooms, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xianggu-qingcai",
+    "name_zh": "香菇青菜",
+    "pinyin": "Xiāng gū qīng cài",
+    "name_en_literal": "Mushrooms & Greens",
+    "name_en_menu": "Mushrooms & Greens",
+    "decoded_summary": "Stir-fry dish featuring shiitake mushrooms, greens, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "yangrou-chuan",
+    "name_zh": "羊肉串",
+    "pinyin": "Yáng ròu chuàn",
+    "name_en_literal": "Lamb Skewers (Halal)",
+    "name_en_menu": "Lamb Skewers (Halal)",
+    "decoded_summary": "Roast / Grill dish featuring lamb, cumin, chili, known for its gentle warmth.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "kao-baozi",
+    "name_zh": "烤包子",
+    "pinyin": "Kǎo bāo zi",
+    "name_en_literal": "Baked Lamb Buns (Halal)",
+    "name_en_menu": "Baked Lamb Buns (Halal)",
+    "decoded_summary": "Steam dish featuring lamb, onion, wheat bun, known for its savory, non-spicy flavor.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shouzhuafan",
+    "name_zh": "手抓饭",
+    "pinyin": "Shǒu zhuā fàn",
+    "name_en_literal": "Xinjiang Lamb Pilaf (Shouzhuafan)",
+    "name_en_menu": "Xinjiang Lamb Pilaf (Shouzhuafan)",
+    "decoded_summary": "Stir-fry dish featuring rice, lamb, carrot, raisin, known for its savory, non-spicy flavor.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "dapanji",
+    "name_zh": "大盘鸡",
+    "pinyin": "Dà pán jī",
+    "name_en_literal": "Spicy Braised Chicken & Potatoes (Dapanji)",
+    "name_en_menu": "Spicy Braised Chicken & Potatoes (Dapanji)",
+    "decoded_summary": "Braise / Stew dish featuring chicken, potato, chili, noodles, known for its medium-spicy kick.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Braise / Stew",
+    "spice_level": 2,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "halal-beef-noodles",
+    "name_zh": "清真牛肉面",
+    "pinyin": "Qīng zhēn niú ròu miàn",
+    "name_en_literal": "Halal Beef Noodles",
+    "name_en_menu": "Halal Beef Noodles",
+    "decoded_summary": "Simmer dish featuring noodles, beef, beef broth, known for its gentle warmth.",
+    "category": "Halal / Northwest",
+    "cooking_method": "Simmer",
+    "spice_level": 1,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "yangrou-tang",
+    "name_zh": "羊肉汤",
+    "pinyin": "Yáng ròu tāng",
+    "name_en_literal": "Lamb Soup",
+    "name_en_menu": "Lamb Soup",
+    "decoded_summary": "Simmer dish featuring lamb, lamb broth, known for its savory, non-spicy flavor.",
+    "category": "Soup & Congee",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "ziran-yangrou",
+    "name_zh": "孜然羊肉",
+    "pinyin": "Zī rán yáng ròu",
+    "name_en_literal": "Cumin Lamb",
+    "name_en_menu": "Cumin Lamb",
+    "decoded_summary": "Stir-fry dish featuring lamb, cumin, onion, known for its gentle warmth.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Stir-fry",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "nang",
+    "name_zh": "馕",
+    "pinyin": "Náng",
+    "name_en_literal": "Naan-Style Flatbread (Nang)",
+    "name_en_menu": "Naan-Style Flatbread (Nang)",
+    "decoded_summary": "Roast / Grill dish featuring tandoor-baked wheat flatbread, sesame seeds, known for its savory, non-spicy flavor.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "halal_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "hongshao-rou",
+    "name_zh": "红烧肉",
+    "pinyin": "Hóng shāo ròu",
+    "name_en_literal": "Red-Braised Pork",
+    "name_en_menu": "Red-Braised Pork",
+    "decoded_summary": "Braise / Stew dish featuring pork belly, soy, sugar, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Braise / Stew",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shengjian-bao",
+    "name_zh": "生煎包",
+    "pinyin": "Shēng jiān bāo",
+    "name_en_literal": "Pan-Fried Buns (Shengjian)",
+    "name_en_menu": "Pan-Fried Buns (Shengjian)",
+    "decoded_summary": "Steam dish featuring pork, wheat bun, known for its savory, non-spicy flavor.",
+    "category": "Dim Sum",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "congyou-banmian",
+    "name_zh": "葱油拌面",
+    "pinyin": "Cōng yóu bàn miàn",
+    "name_en_literal": "Scallion Oil Noodles",
+    "name_en_menu": "Scallion Oil Noodles",
+    "decoded_summary": "Boil dish featuring wheat noodles (Chinese pasta), scallion oil, known for its savory, non-spicy flavor.",
+    "category": "Shanghai",
+    "cooking_method": "Boil",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "yandu-xian",
+    "name_zh": "腌笃鲜",
+    "pinyin": "Yān dǔ xiān",
+    "name_en_literal": "Yandu Xian (Salted Pork Soup)",
+    "name_en_menu": "Yandu Xian (Salted Pork Soup)",
+    "decoded_summary": "Simmer dish featuring salted pork, bamboo, tofu, known for its savory, non-spicy flavor.",
+    "category": "Shanghai",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xiangyou-shanhu",
+    "name_zh": "响油鳝糊",
+    "pinyin": "Xiǎng yóu shàn hú",
+    "name_en_literal": "Sizzling Eel",
+    "name_en_menu": "Sizzling Eel",
+    "decoded_summary": "Stir-fry dish featuring eel, oil, garlic, known for its savory, non-spicy flavor.",
+    "category": "Shanghai",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "tangcu-xiaopai",
+    "name_zh": "糖醋小排",
+    "pinyin": "Táng cù xiǎo pái",
+    "name_en_literal": "Sweet & Sour Pork Ribs (Shanghai)",
+    "name_en_menu": "Sweet & Sour Pork Ribs (Shanghai)",
+    "decoded_summary": "Stir-fry dish featuring pork ribs, sugar, vinegar, known for its savory, non-spicy flavor.",
+    "category": "Shanghai",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shizitou",
+    "name_zh": "狮子头",
+    "pinyin": "Shī zi tóu",
+    "name_en_literal": "Lion's Head Meatballs",
+    "name_en_menu": "Lion's Head Meatballs",
+    "decoded_summary": "Stir-fry dish featuring pork meatballs, cabbage, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "guihua-tangou",
+    "name_zh": "桂花糖藕",
+    "pinyin": "Guì huā táng ǒu",
+    "name_en_literal": "Sweet Osmanthus Lotus Root",
+    "name_en_menu": "Sweet Osmanthus Lotus Root",
+    "decoded_summary": "Stir-fry dish featuring lotus root, sticky rice, osmanthus, sugar, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "songshu-guiyu",
+    "name_zh": "松鼠桂鱼",
+    "pinyin": "Sōng shǔ guì yú",
+    "name_en_literal": "Crispy Sweet & Sour Mandarin Fish (Squirrel Fish)",
+    "name_en_menu": "Crispy Sweet & Sour Mandarin Fish (Squirrel Fish)",
+    "decoded_summary": "Deep-fry / Crisp dish featuring mandarin fish, sweet-sour sauce, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten",
+      "tree_nut"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xiefen-xiaolong",
+    "name_zh": "蟹粉小笼",
+    "pinyin": "Xiè fěn xiǎo lóng",
+    "name_en_literal": "Crab Roe Soup Dumplings",
+    "name_en_menu": "Crab Roe Soup Dumplings",
+    "decoded_summary": "Steam dish featuring crab roe, pork, wheat wrapper, known for its savory, non-spicy flavor.",
+    "category": "Shanghai",
+    "cooking_method": "Steam",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "qingtang-huoguo",
+    "name_zh": "清汤火锅",
+    "pinyin": "Qīng tāng huǒ guō",
+    "name_en_literal": "Clear Broth Hot Pot",
+    "name_en_menu": "Clear Broth Hot Pot",
+    "decoded_summary": "Simmer / Hot Pot dish featuring clear broth, meat, veg, tofu, known for its savory, non-spicy flavor.",
+    "category": "Hot Pot",
+    "cooking_method": "Simmer / Hot Pot",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "fanqie-huoguo",
+    "name_zh": "番茄火锅",
+    "pinyin": "Fān qié huǒ guō",
+    "name_en_literal": "Tomato Hot Pot",
+    "name_en_menu": "Tomato Hot Pot",
+    "decoded_summary": "Simmer / Hot Pot dish featuring tomato broth, meat, veg, known for its savory, non-spicy flavor.",
+    "category": "Hot Pot",
+    "cooking_method": "Simmer / Hot Pot",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "juntang-huoguo",
+    "name_zh": "菌汤火锅",
+    "pinyin": "Jùn tāng huǒ guō",
+    "name_en_literal": "Mushroom Broth Hot Pot",
+    "name_en_menu": "Mushroom Broth Hot Pot",
+    "decoded_summary": "Simmer / Hot Pot dish featuring mushroom broth, veg, tofu, known for its savory, non-spicy flavor.",
+    "category": "Hot Pot",
+    "cooking_method": "Simmer / Hot Pot",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_option",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "kao-yangrou-chuan",
+    "name_zh": "烤羊肉串",
+    "pinyin": "Kǎo yáng ròu chuàn",
+    "name_en_literal": "Grilled Lamb Skewers",
+    "name_en_menu": "Grilled Lamb Skewers",
+    "decoded_summary": "Roast / Grill dish featuring lamb, cumin, chili, known for its gentle warmth.",
+    "category": "Xinjiang / Halal",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "halal_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "kao-qiezi",
+    "name_zh": "烤茄子",
+    "pinyin": "Kǎo qié zi",
+    "name_en_literal": "Grilled Eggplant",
+    "name_en_menu": "Grilled Eggplant",
+    "decoded_summary": "Roast / Grill dish featuring eggplant, garlic, chili, known for its gentle warmth.",
+    "category": "BBQ & Skewers",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free."
+  },
+  {
+    "id": "kao-shenghao",
+    "name_zh": "烤生蚝",
+    "pinyin": "Kǎo shēng háo",
+    "name_en_literal": "Grilled Oysters",
+    "name_en_menu": "Grilled Oysters",
+    "decoded_summary": "Roast / Grill dish featuring oysters, garlic, chili, known for its gentle warmth.",
+    "category": "BBQ & Skewers",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 1,
+    "allergens": [
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering."
+  },
+  {
+    "id": "kao-yumi",
+    "name_zh": "烤玉米",
+    "pinyin": "Kǎo yù mǐ",
+    "name_en_literal": "Grilled Corn",
+    "name_en_menu": "Grilled Corn",
+    "decoded_summary": "Roast / Grill dish featuring corn, butter or oil, known for its savory, non-spicy flavor.",
+    "category": "BBQ & Skewers",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "kao-hongshu",
+    "name_zh": "烤红薯",
+    "pinyin": "Kǎo hóng shǔ",
+    "name_en_literal": "Roasted Sweet Potato",
+    "name_en_menu": "Roasted Sweet Potato",
+    "decoded_summary": "Roast / Grill dish featuring sweet potato, known for its savory, non-spicy flavor.",
+    "category": "BBQ & Skewers",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "douhua",
+    "name_zh": "豆花",
+    "pinyin": "Dòu huā",
+    "name_en_literal": "Douhua (Tofu Pudding)",
+    "name_en_menu": "Douhua (Tofu Pudding)",
+    "decoded_summary": "Stir-fry dish featuring soft tofu, sweet syrup, known for its savory, non-spicy flavor.",
+    "category": "Dessert & Snacks",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "peanut",
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "yangzhi-ganlu",
+    "name_zh": "杨枝甘露",
+    "pinyin": "Yáng zhī gān lù",
+    "name_en_literal": "Mango Pomelo Sago",
+    "name_en_menu": "Mango Pomelo Sago",
+    "decoded_summary": "Stir-fry dish featuring mango, pomelo, sago, milk, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "shuangpi-nai",
+    "name_zh": "双皮奶",
+    "pinyin": "Shuāng pí nǎi",
+    "name_en_literal": "Double-Skin Milk",
+    "name_en_menu": "Double-Skin Milk",
+    "decoded_summary": "Stir-fry dish featuring milk, egg white, sugar, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "jiangzhuang-nai",
+    "name_zh": "姜撞奶",
+    "pinyin": "Jiāng zhuàng nǎi",
+    "name_en_literal": "Ginger Milk Curd",
+    "name_en_menu": "Ginger Milk Curd",
+    "decoded_summary": "Stir-fry dish featuring milk, ginger, sugar, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "liangfen",
+    "name_zh": "凉粉",
+    "pinyin": "Liáng fěn",
+    "name_en_literal": "Chilled Savory Noodle Jelly (Liangfen)",
+    "name_en_menu": "Chilled Savory Noodle Jelly (Liangfen)",
+    "decoded_summary": "Boil dish featuring silky mung-bean starch jelly, chili oil, black vinegar, garlic, known for its gentle warmth.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Boil",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "bingfen",
+    "name_zh": "冰粉",
+    "pinyin": "Bīng fěn",
+    "name_en_literal": "Chilled Rose & Brown Sugar Jelly (Bingfen)",
+    "name_en_menu": "Chilled Rose & Brown Sugar Jelly (Bingfen)",
+    "decoded_summary": "Stir-fry dish featuring clear plant-based jelly, brown sugar syrup, crushed nuts, known for its savory, non-spicy flavor.",
+    "category": "Sichuan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "peanut",
+      "tree_nut"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "doujiang",
+    "name_zh": "豆浆",
+    "pinyin": "Dòu jiāng",
+    "name_en_literal": "Freshly Ground Soy Milk",
+    "name_en_menu": "Soy Milk",
+    "decoded_summary": "Stir-fry dish featuring soy milk, sugar, known for its savory, non-spicy flavor.",
+    "category": "Homestyle",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "suanmeitang",
+    "name_zh": "酸梅汤",
+    "pinyin": "Suān méi tāng",
+    "name_en_literal": "Sour Smoked Plum Drink",
+    "name_en_menu": "Sour Plum Drink",
+    "decoded_summary": "Simmer dish featuring plum, hawthorn, sugar, known for its savory, non-spicy flavor.",
+    "category": "Dessert & Snacks",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "guoqiao-mixian",
+    "name_zh": "过桥米线",
+    "pinyin": "Guò qiáo mǐ xiàn",
+    "name_en_literal": "Guoqiao Rice Noodles (Crossing-the-Bridge Noodles)",
+    "name_en_menu": "Guoqiao Rice Noodles (Crossing-the-Bridge Noodles)",
+    "decoded_summary": "Simmer dish featuring rice noodles (gluten-free rice pasta), chicken/pork broth, meat slices, egg, known for its savory, non-spicy flavor.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "egg"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "guilin-mifen",
+    "name_zh": "桂林米粉",
+    "pinyin": "Guì lín mǐ fěn",
+    "name_en_literal": "Guilin Rice Noodles",
+    "name_en_menu": "Guilin Rice Noodles",
+    "decoded_summary": "Boil dish featuring rice noodles (gluten-free rice pasta), pork, pickled beans, peanuts, known for its gentle warmth.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Boil",
+    "spice_level": 1,
+    "allergens": [
+      "peanut",
+      "soy"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy."
+  },
+  {
+    "id": "chaoshan-beef-balls",
+    "name_zh": "潮汕牛肉丸",
+    "pinyin": "Cháo shàn niú ròu wán",
+    "name_en_literal": "Chaoshan Beef Balls",
+    "name_en_menu": "Chaoshan Beef Balls",
+    "decoded_summary": "Simmer dish featuring beef balls, beef broth, celery, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "xian-liangpi",
+    "name_zh": "西安凉皮",
+    "pinyin": "Xī ān liáng pí",
+    "name_en_literal": "Xi'an Liangpi (Cold Skin Noodles)",
+    "name_en_menu": "Xi'an Liangpi (Cold Skin Noodles)",
+    "decoded_summary": "Cold Toss dish featuring chewy wheat-starch noodles (cold pasta), chili oil, cucumber, known for its medium-spicy kick.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Cold Toss",
+    "spice_level": 2,
+    "allergens": [
+      "gluten",
+      "soy",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "shaxian-bianrou",
+    "name_zh": "沙县扁肉",
+    "pinyin": "Shā xiàn biǎn ròu",
+    "name_en_literal": "Shaxian Bianrou (Pork Wonton Soup)",
+    "name_en_menu": "Shaxian Bianrou (Pork Wonton Soup)",
+    "decoded_summary": "Simmer dish featuring pork wonton, clear broth, known for its savory, non-spicy flavor.",
+    "category": "Fujian",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "liuzhou-luoshifen",
+    "name_zh": "柳州螺蛳粉",
+    "pinyin": "Liǔ zhōu luó sī fěn",
+    "name_en_literal": "Liuzhou Luosifen (River Snail Noodles)",
+    "name_en_menu": "Liuzhou Luosifen (River Snail Noodles)",
+    "decoded_summary": "Simmer dish featuring rice noodles (gluten-free rice pasta), snail broth, pickled bamboo, peanuts, known for its medium-spicy kick.",
+    "category": "Noodles & Buns",
+    "cooking_method": "Simmer",
+    "spice_level": 2,
+    "allergens": [
+      "peanut",
+      "soy"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "nanjing-yaxue-fensi",
+    "name_zh": "南京鸭血粉丝汤",
+    "pinyin": "Nán jīng yā xuè fěn sī tāng",
+    "name_en_literal": "Nanjing Duck Blood Vermicelli Soup",
+    "name_en_menu": "Nanjing Duck Blood Vermicelli Soup",
+    "decoded_summary": "Simmer dish featuring duck blood, vermicelli, duck offal, duck broth, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "chengdu-zhongshuijiao",
+    "name_zh": "成都钟水饺",
+    "pinyin": "Chéng dū zhōng shuǐ jiǎo",
+    "name_en_literal": "Chengdu Zhong Dumplings",
+    "name_en_menu": "Chengdu Zhong Dumplings",
+    "decoded_summary": "Steam dish featuring pork dumplings, chili oil, sweet soy, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Steam",
+    "spice_level": 2,
+    "allergens": [
+      "gluten",
+      "soy"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "guangzhou-wonton",
+    "name_zh": "广州云吞面",
+    "pinyin": "Guǎng zhōu yún tūn miàn",
+    "name_en_literal": "Guangzhou Wonton Noodles",
+    "name_en_menu": "Guangzhou Wonton Noodles",
+    "decoded_summary": "Simmer dish featuring shrimp-pork wontons, thin egg noodles (pasta), clear broth, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "egg",
+      "gluten"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "hangzhou-dongporou",
+    "name_zh": "杭州东坡肉",
+    "pinyin": "Háng zhōu dōng pō ròu",
+    "name_en_literal": "Hangzhou Dongpo Pork",
+    "name_en_menu": "Hangzhou Dongpo Pork",
+    "decoded_summary": "Braise / Stew dish featuring braised pork belly, soy, rock sugar, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Braise / Stew",
+    "spice_level": 0,
+    "allergens": [
+      "soy"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "general-tsos-chicken",
+    "name_zh": "左宗棠鸡",
+    "pinyin": "Zuǒ Zōngtáng jī",
+    "name_en_literal": "General Tso's Chicken",
+    "name_en_menu": "General Tso's Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, sweet-spicy soy glaze, dried chili, known for its medium-spicy kick.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 2,
+    "allergens": [
+      "soy",
+      "gluten",
+      "egg",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "orange-chicken",
+    "name_zh": "陈皮鸡",
+    "pinyin": "Chén pí jī",
+    "name_en_literal": "Orange Chicken",
+    "name_en_menu": "Orange Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, orange glaze, orange zest, known for its gentle warmth.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 1,
+    "allergens": [
+      "soy",
+      "gluten",
+      "egg",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "mongolian-beef",
+    "name_zh": "蒙古牛肉",
+    "pinyin": "Ménggǔ niúròu",
+    "name_en_literal": "Mongolian Beef",
+    "name_en_menu": "Mongolian Beef",
+    "decoded_summary": "Stir-fry dish featuring beef, scallions, sweet soy-garlic sauce, known for its gentle warmth.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 1,
+    "allergens": [
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "egg-foo-young",
+    "name_zh": "芙蓉蛋",
+    "pinyin": "Fúróng dàn",
+    "name_en_literal": "Egg Foo Young",
+    "name_en_menu": "Egg Foo Young",
+    "decoded_summary": "Stir-fry dish featuring egg omelette, pork or shrimp, bean sprouts, brown gravy, known for its savory, non-spicy flavor.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "shellfish",
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "crab-rangoon",
+    "name_zh": "蟹角",
+    "pinyin": "Xiè jiǎo",
+    "name_en_literal": "Crab Rangoon",
+    "name_en_menu": "Crab Rangoon",
+    "decoded_summary": "Stir-fry dish featuring wonton wrapper, cream cheese, crab, known for its savory, non-spicy flavor.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "dairy",
+      "gluten",
+      "egg",
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "chop-suey",
+    "name_zh": "杂碎",
+    "pinyin": "Zá suì",
+    "name_en_literal": "Chop Suey",
+    "name_en_menu": "Chop Suey",
+    "decoded_summary": "Stir-fry dish featuring mixed meat, bean sprouts, celery, cabbage, soy sauce, known for its savory, non-spicy flavor.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "lemon-chicken",
+    "name_zh": "柠檬鸡",
+    "pinyin": "Níngméng jī",
+    "name_en_literal": "Lemon Chicken",
+    "name_en_menu": "Lemon Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, lemon sauce, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten",
+      "egg"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "sweet-sour-pork",
+    "name_zh": "甜酸肉",
+    "pinyin": "Tián suān ròu",
+    "name_en_literal": "Sweet & Sour Pork",
+    "name_en_menu": "Sweet & Sour Pork",
+    "decoded_summary": "Stir-fry dish featuring pork, pineapple, bell pepper, sweet-sour sauce, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten",
+      "egg",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "beef-broccoli",
+    "name_zh": "牛肉西兰花",
+    "pinyin": "Niúròu xī lán huā",
+    "name_en_literal": "Beef & Broccoli",
+    "name_en_menu": "Beef & Broccoli",
+    "decoded_summary": "Stir-fry dish featuring beef, broccoli, oyster-soy sauce, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "sesame-chicken",
+    "name_zh": "芝麻鸡",
+    "pinyin": "Zhīma jī",
+    "name_en_literal": "Sesame Chicken",
+    "name_en_menu": "Sesame Chicken",
+    "decoded_summary": "Stir-fry dish featuring chicken, sticky soy-honey glaze, sesame seeds, known for its savory, non-spicy flavor.",
+    "category": "American-Chinese",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "soy",
+      "gluten",
+      "egg",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "wonton-soup",
+    "name_zh": "云吞汤",
+    "pinyin": "Yún tūn tāng",
+    "name_en_literal": "Wonton Soup",
+    "name_en_menu": "Wonton Soup",
+    "decoded_summary": "Simmer dish featuring wontons, pork & shrimp filling, clear broth, greens, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "shellfish",
+      "gluten",
+      "egg",
+      "soy",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "egg-drop-soup",
+    "name_zh": "蛋花汤",
+    "pinyin": "Dàn huā tāng",
+    "name_en_literal": "Egg Drop Soup",
+    "name_en_menu": "Egg Drop Soup",
+    "decoded_summary": "Simmer dish featuring chicken broth, egg ribbons, scallions, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "egg",
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "hot-sour-soup-overseas",
+    "name_zh": "酸辣汤（海外版）",
+    "pinyin": "Suān là tāng (hǎi wài bǎn)",
+    "name_en_literal": "Hot & Sour Soup (Overseas)",
+    "name_en_menu": "Hot & Sour Soup (Overseas)",
+    "decoded_summary": "Simmer dish featuring tofu, mushrooms, bamboo shoots, egg, vinegar, white pepper, known for its medium-spicy kick.",
+    "category": "Sichuan",
+    "cooking_method": "Simmer",
+    "spice_level": 2,
+    "allergens": [
+      "egg",
+      "soy",
+      "gluten",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "dairy_free"
+    ],
+    "ordering_tip": "Moderately to very spicy — ask for mild (微辣) if you prefer less heat."
+  },
+  {
+    "id": "chow-mein",
+    "name_zh": "炒面",
+    "pinyin": "Chǎo miàn",
+    "name_en_literal": "Chow Mein",
+    "name_en_menu": "Chow Mein",
+    "decoded_summary": "Deep-fry / Crisp dish featuring stir-fried wheat egg noodles (pasta), cabbage, onion, celery, soy sauce, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [
+      "gluten",
+      "soy",
+      "sesame",
+      "egg"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "lo-mein",
+    "name_zh": "捞面",
+    "pinyin": "Lāo miàn",
+    "name_en_literal": "Lo Mein",
+    "name_en_menu": "Lo Mein",
+    "decoded_summary": "Boil dish featuring soft wheat egg noodles (pasta), chicken/pork/shrimp, veg, soy-sesame sauce, known for its savory, non-spicy flavor.",
+    "category": "Cantonese",
+    "cooking_method": "Boil",
+    "spice_level": 0,
+    "allergens": [
+      "gluten",
+      "soy",
+      "sesame",
+      "egg",
+      "shellfish"
+    ],
+    "dietary_tags": [
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "nanjing-salted-duck",
+    "name_zh": "盐水鸭",
+    "pinyin": "Yán shuǐ yā",
+    "name_en_literal": "Nanjing Salted Duck",
+    "name_en_menu": "Nanjing Salted Duck",
+    "decoded_summary": "Blanch / Poach dish featuring salt-cured duck, poached, served cool, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Blanch / Poach",
+    "spice_level": 0,
+    "allergens": [
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "meiling-zhou",
+    "name_zh": "美龄粥",
+    "pinyin": "Měi líng zhōu",
+    "name_en_literal": "Sweet Soy-Milk Rice Porridge (Meiling Zhou)",
+    "name_en_menu": "Sweet Soy-Milk Rice Porridge (Meiling Zhou)",
+    "decoded_summary": "Simmer dish featuring soy milk, glutinous rice, yam, lily bulbs, known for its savory, non-spicy flavor.",
+    "category": "Jiangnan",
+    "cooking_method": "Simmer",
+    "spice_level": 0,
+    "allergens": [
+      "soy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "suyou-cha",
+    "name_zh": "酥油茶",
+    "pinyin": "Sū yóu chá",
+    "name_en_literal": "Butter Tea",
+    "name_en_menu": "Butter Tea",
+    "decoded_summary": "Deep-fry / Crisp dish featuring brick tea, yak butter, salt, known for its savory, non-spicy flavor.",
+    "category": "Tibetan",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 0,
+    "allergens": [
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian",
+      "gluten_free_possible"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "zangba",
+    "name_zh": "糌粑",
+    "pinyin": "Zān bā",
+    "name_en_literal": "Tsampa (Roasted Barley Flour)",
+    "name_en_menu": "Tsampa (Roasted Barley Flour)",
+    "decoded_summary": "Roast / Grill dish featuring roasted barley flour, mixed with butter tea, known for its savory, non-spicy flavor.",
+    "category": "Tibetan",
+    "cooking_method": "Roast / Grill",
+    "spice_level": 0,
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegetarian"
+    ],
+    "ordering_tip": "Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "yak-meat",
+    "name_zh": "牦牛肉",
+    "pinyin": "Máo niú ròu",
+    "name_en_literal": "Yak Meat",
+    "name_en_menu": "Yak Meat",
+    "decoded_summary": "Deep-fry / Crisp dish featuring yak meat, stir-fried, stewed, or air-dried as jerky, known for its gentle warmth.",
+    "category": "Tibetan",
+    "cooking_method": "Deep-fry / Crisp",
+    "spice_level": 1,
+    "allergens": [],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions."
+  },
+  {
+    "id": "wenchang-ji",
+    "name_zh": "文昌鸡",
+    "pinyin": "Wén chāng jī",
+    "name_en_literal": "Wenchang Chicken",
+    "name_en_menu": "Wenchang Chicken",
+    "decoded_summary": "Blanch / Poach dish featuring poached free-range chicken, ginger-scallion dip, known for its savory, non-spicy flavor.",
+    "category": "Hainan",
+    "cooking_method": "Blanch / Poach",
+    "spice_level": 0,
+    "allergens": [
+      "peanut",
+      "sesame"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly."
+  },
+  {
+    "id": "baoluo-fen",
+    "name_zh": "抱罗粉",
+    "pinyin": "Bào luó fěn",
+    "name_en_literal": "Hainan Rice Noodles (Baoluo Fen)",
+    "name_en_menu": "Hainan Rice Noodles (Baoluo Fen)",
+    "decoded_summary": "Simmer dish featuring thick rice noodles (gluten-free rice pasta), bone broth, beef jerky, peanuts, known for its gentle warmth.",
+    "category": "Hainan",
+    "cooking_method": "Simmer",
+    "spice_level": 1,
+    "allergens": [
+      "peanut",
+      "sesame",
+      "soy"
+    ],
+    "dietary_tags": [
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy."
+  },
+  {
+    "id": "qingbuliang",
+    "name_zh": "清补凉",
+    "pinyin": "Qīng bǔ liáng",
+    "name_en_literal": "Chilled Coconut Milk Dessert Bowl (Qingbuliang)",
+    "name_en_menu": "Chilled Coconut Milk Dessert Bowl (Qingbuliang)",
+    "decoded_summary": "Stir-fry dish featuring coconut milk, red beans, mung beans, taro, grass jelly, peanuts, known for its savory, non-spicy flavor.",
+    "category": "Hainan",
+    "cooking_method": "Stir-fry",
+    "spice_level": 0,
+    "allergens": [
+      "peanut",
+      "tree_nut"
+    ],
+    "dietary_tags": [
+      "pork_free",
+      "vegan_friendly",
+      "gluten_free_possible",
+      "dairy_free"
+    ],
+    "ordering_tip": "Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly."
+  }
+]
