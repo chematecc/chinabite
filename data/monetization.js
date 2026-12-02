@@ -6,7 +6,8 @@
   var AFFILIATES = {
     amazonTag: "jadebite-20",
     viatorPid: "P00000000",
-    klookAid: "00000",
+    klookAid: "579590",
+    klookUrl: "https://klook.tpx.gr/4ScCUtcB",
     stripeProLink: "https://buy.stripe.com/placeholder"
   };
   window.JADEBITE_AFFILIATES = AFFILIATES;
@@ -31,6 +32,9 @@
   }
 
   function klookSearchUrl(query) {
+    if (AFFILIATES.klookUrl) {
+      return withRef(AFFILIATES.klookUrl, "klook");
+    }
     var base = "https://www.klook.com/en-US/search/result/?query=" + encodeURIComponent(query) +
       "&aid=" + encodeURIComponent(AFFILIATES.klookAid);
     return withRef(base, "klook");
