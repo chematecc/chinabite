@@ -17,7 +17,7 @@
   //   Kit 预览每区恰好 1 个样本、其余锁定。
   // 价格 $6.99 不改，订阅代码结构不改。
   // ================================================================
-  var DEV_MODE = true;
+  var DEV_MODE = false;
   // PAYWALL：正式版免费/收费规则（DEV_MODE=false 时生效；
   // DEV_MODE=true 时仅作记录，不执行）。
   var PAYWALL = {
@@ -3526,6 +3526,11 @@
     var paidN = $("paidNote");
     if (paidN) paidN.textContent = "Dev mode: all unlocked, no ads.";
     document.querySelectorAll(".paywall-lock").forEach(function (el) { el.classList.add("hidden"); });
+  } else {
+    var paidTglProd = $("paidToggle");
+    if (paidTglProd && paidTglProd.closest("p")) paidTglProd.closest("p").classList.add("hidden");
+    var paidNProd = $("paidNote");
+    if (paidNProd) paidNProd.classList.add("hidden");
   }
     // ---- v5.0: minimal public API for the chat layer (chat.js) ----
   // The chat is a feature now (Bun button / Ask Bun open it); it answers
