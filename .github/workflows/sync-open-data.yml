@@ -39,9 +39,12 @@ jobs:
           git config --global user.name "jadebite-bot"
           git config --global user.email "bot@jadebite.otto-lux.com"
 
+          REPO_CLEAN="$(printf '%s' "$OPEN_DATASET_REPO" | tr -d '[:space:]' | sed 's|https://github.com/||;s|\.git$||')"
+          TOKEN_CLEAN="$(printf '%s' "$OPEN_DATASET_TOKEN" | tr -d '[:space:]')"
+
           TARGET_DIR="/tmp/open-dataset-sync"
           rm -rf "$TARGET_DIR"
-          git clone "https://x-access-token:${OPEN_DATASET_TOKEN}@github.com/${OPEN_DATASET_REPO}.git" "$TARGET_DIR"
+          git clone "https://x-access-token:${TOKEN_CLEAN}@github.com/${REPO_CLEAN}.git" "$TARGET_DIR"
 
           mkdir -p "$TARGET_DIR/data"
           cp data/dishes.json "$TARGET_DIR/data/dishes.json"
