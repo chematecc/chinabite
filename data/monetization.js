@@ -8,7 +8,7 @@
     viatorPid: "P00000000",
     klookAid: "579590",
     klookUrl: "https://klook.tpx.gr/4ScCUtcB",
-    stripeProLink: "https://buy.stripe.com/placeholder"
+    stripeProLink: "https://buy.stripe.com/14A6oI96j0CDh2LdRT6Zy03"
   };
   window.JADEBITE_AFFILIATES = AFFILIATES;
 
