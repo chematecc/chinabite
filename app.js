@@ -18,6 +18,9 @@
   // 价格 $6.99 不改，订阅代码结构不改。
   // ================================================================
   var DEV_MODE = false;
+  // 60-day Free Launch Promo: 1 Dec 2026 – 29 Jan 2027 (official paywall starts 30 Jan 2027 UTC).
+  var FREE_LAUNCH_END_UTC = Date.UTC(2027, 0, 30, 0, 0, 0);
+  var IS_LAUNCH_PROMO = Date.now() < FREE_LAUNCH_END_UTC;
   // PAYWALL：正式版免费/收费规则（DEV_MODE=false 时生效；
   // DEV_MODE=true 时仅作记录，不执行）。
   var PAYWALL = {
@@ -119,7 +122,7 @@
     try { localStorage.setItem(SUB_KEY, JSON.stringify(subState)); } catch (e) {}
   }
   function isPro() {
-    return !!(DEV_MODE || paidPreview || (subState && subState.tier === "pro"));
+    return !!(DEV_MODE || IS_LAUNCH_PROMO || paidPreview || (subState && subState.tier === "pro"));
   }
   // v4.3: diet profile is MULTI-SELECT — an array of diet ids.
   // [] = no restriction. "none" is not stored; it is the empty array.
@@ -2759,6 +2762,16 @@
       $("countBar").style.width = "100%";
       return;
     }
+    if (subState && subState.tier === "pro") {
+      $("countText").textContent = "Pro Active · unlimited checks ∞ · no ads";
+      $("countBar").style.width = "100%";
+      return;
+    }
+    if (IS_LAUNCH_PROMO) {
+      $("countText").textContent = "Launch Free Pass · unlimited checks ∞ · free for 60 days (until Jan 30, 2027)";
+      $("countBar").style.width = "100%";
+      return;
+    }
     if (isPro()) {
       $("countText").textContent = "Pro Active · unlimited checks ∞ · no ads";
       $("countBar").style.width = "100%";
@@ -2947,7 +2960,9 @@
   function applySubCopy() {
     var c = subCopy();
     $("subTitle").textContent = c.title;
-    $("subLine").textContent = c.line;
+    $("subLine").textContent = IS_LAUNCH_PROMO
+      ? "Launch Offer: Free unlimited access for 60 days (Dec 1, 2026 – Jan 29, 2027). Official plans ($3.99/mo or $29.99/yr) take effect on Jan 30, 2027."
+      : c.line;
     $("subPrivacy").textContent = c.privacy;
     refreshPlanUI();
   }
