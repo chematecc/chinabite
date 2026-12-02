@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest Decoded Menu — JadeBite</title>
+<meta name="description" content="Scan-to-decode Chinese restaurant menu with ingredients, spice levels, Western allergens, and Show-to-Waiter ordering cards.">
+<link rel="icon" type="image/webp" href="assets/china-bite-mascot-dumpling-288.webp">
+<style>
+  :root{
+    --bg:#F2F2F7;--card:#FFFFFF;--card2:#F8FAFC;--ink:#0F172A;--muted:#64748B;
+    --line:#E2E8F0;--accent:#6D28D9;--accent-soft:#EDE9FE;
+    --ok:#15803D;--ok-bg:#DCFCE7;--warn:#B45309;--warn-bg:#FEF3C7;--bad:#DC2626;--bad-bg:#FEE2E2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:84px}
+  .header{background:var(--card);border-bottom:1px solid var(--line);padding:16px;position:sticky;top:0;z-index:20}
+  .header-inner{max-width:680px;margin:0 auto}
+  .rest-kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+  h1{margin:2px 0 10px;font-size:22px;letter-spacing:-.02em}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .f-chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .f-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .wrap{max-width:680px;margin:14px auto;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+  .meta-line{font-size:13px;color:var(--muted);margin:0 2px}
+  .dish-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+  .dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dish-en{font-size:18px;font-weight:700;margin:0}
+  .dish-zh{font-size:14px;color:var(--muted);margin:2px 0 8px}
+  .spice{font-size:13px;white-space:nowrap;font-weight:600;color:#DC2626}
+  .spice.mild{color:var(--muted)}
+  .summary{margin:0 0 10px;font-size:14px;color:#334155}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+  .badge.ask{background:var(--warn-bg);color:var(--warn)}
+  .badge.no{background:var(--bad-bg);color:var(--bad)}
+  .badge.allergen{background:var(--bad-bg);color:var(--bad);border:1px solid #FCA5A5}
+  .tip{font-size:13px;color:#475569;background:var(--card2);border-radius:12px;padding:9px 12px;margin:0 0 12px}
+  .waiter-btn{width:100%;padding:12px 16px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+  /* Floating owner CTA */
+  .owner-bar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:660px;background:#0F172A;color:#fff;border-radius:999px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:30;font-size:12px}
+  .owner-bar a{color:#C4B5FD;font-weight:700;text-decoration:none;white-space:nowrap}
+  /* Full-screen Show to Waiter overlay */
+  .overlay{position:fixed;inset:0;background:#FFFFFF;color:#0F172A;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:auto}
+  .overlay.hidden{display:none}
+  .ov-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;max-width:560px;margin:0 auto;width:100%}
+  .ov-zh{font-size:clamp(38px,11vw,58px);font-weight:800;line-height:1.2;margin:0}
+  .ov-en{font-size:20px;font-weight:600;color:#475569;margin:0}
+  .ov-warn{background:var(--bad-bg);color:var(--bad);border:2px solid #FCA5A5;border-radius:18px;padding:14px 18px;width:100%;font-size:18px;font-weight:700}
+  .ov-close{width:100%;max-width:560px;margin:16px auto 0;padding:14px;border-radius:999px;border:0;background:#0F172A;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="rest-kicker">JadeBite Decoded Menu</div>
+    <h1 id="restTitle">Loading menu…</h1>
+    <div class="filters" id="filterBar" role="group" aria-label="Dietary and allergen filters">
+      <button type="button" class="f-chip on" data-filter="all">All</button>
+      <button type="button" class="f-chip" data-filter="peanut_free">Peanut-Free</button>
+      <button type="button" class="f-chip" data-filter="gluten_free">Gluten-Free</button>
+      <button type="button" class="f-chip" data-filter="no_spicy">No Spicy</button>
+      <button type="button" class="f-chip" data-filter="vegan_halal">Vegan / Halal</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="meta-line" id="dishCountLine"></p>
+  <div id="menuList" style="display:flex;flex-direction:column;gap:12px"></div>
+</main>
+
+<div class="owner-bar">
+  <span>Are you a restaurant owner?</span>
+  <a href="qr-generator.html">Generate your free QR menu in 60 seconds →</a>
+</div>
+
+<div class="overlay hidden" id="waiterOverlay" role="dialog" aria-modal="true">
+  <div class="ov-body">
+    <div class="rest-kicker">PLEASE SHOW TO WAITER · 请给服务员看</div>
+    <p class="ov-zh" id="ovZh"></p>
+    <p class="ov-en" id="ovEn"></p>
+    <div class="ov-warn" id="ovWarn"></div>
+  </div>
+  <button type="button" class="ov-close" id="ovClose">Close · 返回菜单</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DEMO_IDS = [
+    "mapo-tofu", "kung-pao", "xiaolongbao", "jiaozi", "peking-duck",
+    "lanzhou", "tomato-egg", "disanxian", "blanched-shrimp", "hotpot"
+  ];
+  var params = new URLSearchParams(window.location.search);
+  var restName = (params.get("r") || "").trim() || "JadeBite Demo Kitchen";
+  var rawIds = (params.get("d") || "").trim();
+  var targetIds = rawIds ? rawIds.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : DEMO_IDS;
+
+  document.getElementById("restTitle").textContent = restName;
+  document.title = restName + " — Decoded Menu | JadeBite";
+
+  var menuDishes = [];
+  var activeFilter = "all";
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function meatRiskBadge(d) {
+    var tags = d.dietary_tags || [];
+    if (tags.indexOf("halal_friendly") >= 0) return { cls: "ok", label: "Green · Halal Friendly" };
+    if (tags.indexOf("vegan_friendly") >= 0) return { cls: "ok", label: "Green · Vegan Friendly" };
+    if (tags.indexOf("pork_free") >= 0 && tags.indexOf("vegan_option") < 0) return { cls: "ok", label: "Green · Pork-Free" };
+    if (tags.indexOf("vegan_option") >= 0) return { cls: "ask", label: "Yellow · Ask: Lard / Stock" };
+    return { cls: "no", label: "Red · Contains Pork / Meat" };
+  }
+
+  function matchesFilter(d) {
+    var allergens = d.allergens || [];
+    var tags = d.dietary_tags || [];
+    if (activeFilter === "peanut_free") return allergens.indexOf("peanut") < 0;
+    if (activeFilter === "gluten_free") return allergens.indexOf("gluten") < 0;
+    if (activeFilter === "no_spicy") return Number(d.spice_level || 0) === 0;
+    if (activeFilter === "vegan_halal") {
+      return tags.indexOf("vegan_friendly") >= 0 || tags.indexOf("vegan_option") >= 0 || tags.indexOf("halal_friendly") >= 0;
+    }
+    return true;
+  }
+
+  function showWaiterCard(d) {
+    document.getElementById("ovZh").textContent = "我要点：" + d.name_zh;
+    document.getElementById("ovEn").textContent = d.name_en_menu + " (" + d.pinyin + ")";
+    var warnLines = [];
+    if (activeFilter === "peanut_free") warnLines.push("不能吃花生（花生过敏）/ NO PEANUTS");
+    if (activeFilter === "gluten_free") warnLines.push("不能吃含麸质/酱油（无麸质）/ GLUTEN-FREE");
+    if (activeFilter === "no_spicy") warnLines.push("请不要放辣 / NO SPICY");
+    if (activeFilter === "vegan_halal") warnLines.push("请确认无猪肉、无猪油、无肉汤 / VEGAN OR HALAL CHECK");
+    if (!warnLines.length && d.allergens && d.allergens.length) {
+      warnLines.push("Allergens in dish: " + d.allergens.join(", "));
+    }
+    var warnEl = document.getElementById("ovWarn");
+    if (warnLines.length) {
+      warnEl.style.display = "block";
+      warnEl.textContent = warnLines.join(" · ");
+    } else {
+      warnEl.style.display = "none";
+    }
+    document.getElementById("waiterOverlay").classList.remove("hidden");
+  }
+
+  document.getElementById("ovClose").onclick = function () {
+    document.getElementById("waiterOverlay").classList.add("hidden");
+  };
+
+  function render() {
+    var list = document.getElementById("menuList");
+    var shown = menuDishes.filter(matchesFilter);
+    document.getElementById("dishCountLine").textContent =
+      "Showing " + shown.length + " of " + menuDishes.length + " dishes" +
+      (rawIds ? "" : " (Demo sample)");
+
+    if (!shown.length) {
+      list.innerHTML = '<div class="dish-card" style="text-align:center;color:var(--muted)">No dishes match this filter. Try another filter above.</div>';
+      return;
+    }
+    list.innerHTML = "";
+    shown.forEach(function (d) {
+      var card = document.createElement("article");
+      card.className = "dish-card";
+      var sp = Number(d.spice_level || 0);
+      var spiceHtml = sp > 0
+        ? '<span class="spice">' + "🌶️".repeat(sp) + " (" + sp + "/5)</span>"
+        : '<span class="spice mild">Non-spicy</span>';
+      var risk = meatRiskBadge(d);
+      var allergenBadges = (d.allergens || []).map(function (a) {
+        return '<span class="badge allergen">⚠ ' + escapeHtml(a.replace("_", " ").toUpperCase()) + "</span>";
+      }).join("");
+
+      card.innerHTML =
+        '<div class="dish-top"><div><h2 class="dish-en">' + escapeHtml(d.name_en_menu) + '</h2>' +
+        '<p class="dish-zh">' + escapeHtml(d.name_zh) + ' · ' + escapeHtml(d.pinyin) + ' · ' + escapeHtml(d.cooking_method) + '</p></div>' +
+        spiceHtml + '</div>' +
+        '<p class="summary">' + escapeHtml(d.decoded_summary) + '</p>' +
+        '<div class="badges"><span class="badge ' + risk.cls + '">' + escapeHtml(risk.label) + '</span>' + allergenBadges + '</div>' +
+        '<p class="tip"><b>Tip:</b> ' + escapeHtml(d.ordering_tip) + '</p>' +
+        '<button type="button" class="waiter-btn">Order / Show to Waiter</button>';
+
+      card.querySelector(".waiter-btn").onclick = function () { showWaiterCard(d); };
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("filterBar").addEventListener("click", function (e) {
+    var btn = e.target.closest(".f-chip");
+    if (!btn) return;
+    activeFilter = btn.getAttribute("data-filter") || "all";
+    Array.prototype.forEach.call(document.querySelectorAll(".f-chip"), function (x) {
+      x.classList.toggle("on", x === btn);
+    });
+    render();
+  });
+
+  fetch("data/dishes.json")
+    .then(function (r) { return r.json(); })
+    .then(function (all) {
+      var byId = {};
+      (all || []).forEach(function (d) { byId[d.id] = d; });
+      menuDishes = targetIds.map(function (id) { return byId[id]; }).filter(Boolean);
+      if (!menuDishes.length) menuDishes = DEMO_IDS.map(function (id) { return byId[id]; }).filter(Boolean);
+      render();
+    })
+    .catch(function () {
+      document.getElementById("menuList").textContent = "Could not load menu data.";
+    });
+})();
+</script>
+</body>
+</html>
