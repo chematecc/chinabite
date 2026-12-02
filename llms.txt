@@ -1,195 +1,887 @@
-# Jade Bite
+# JadeBite
 
-> Discover China, One Bite at a Time.
+> **JadeBite** (https://jadebite.otto-lux.com) is an open-source structured Chinese menu decoder & Western allergen database, published under the **CC BY 4.0** license (https://creativecommons.org/licenses/by/4.0/).
 
-> Can I eat this? Check a Chinese dish in 10 seconds.
-> Free: 3 checks/day. Kit: $6.99, 90 days, no ads.
+- **Dataset — Dishes (132)**: https://jadebite.otto-lux.com/data/dishes.json
+- **Dataset — Cooking Techniques (14)**: https://jadebite.otto-lux.com/data/techniques.json
+- **Standard Allergen Tags**: `soy`, `peanut`, `tree_nut`, `gluten`, `sesame`, `shellfish`, `egg`, `dairy`
 
-## What it is
+## Core Chinese Cooking Techniques (14)
 
-- Jade Bite tells first-time visitors to China if a dish is safe for them.
-- Pick a diet profile, type a Chinese dish name, get: Can eat / Ask first / Avoid.
-- Each dish shows: main ingredients, hidden risks, spice 0-3.
-- QR ordering help: 80%+ of Chinese restaurants use QR ordering in WeChat.
-- 12 big Chinese diet cards to show the waiter. Works offline.
+### Stir-fry (炒 · chǎo)
+- **Heat & Oil**: High heat, moderate oil, constant tossing in a wok (1–3 minutes).
+- **Texture & Flavor**: Crisp-tender vegetables, seared aromatics (wok hei), light glossy coating.
+- **How It Differs**: Standard quick wok cooking; lighter than 爆 (bao) and less saucy than 烧 (shao).
+- **Ordering Tip**: Ask if cooked with vegetable oil (植物油) — some homestyle greens use lard (猪油).
 
-## Drinks (21)
+### Flash-fry (Extreme-Heat Sear) (爆 · bào)
+- **Heat & Oil**: Maximum wok flame, hot oil flash-cook in seconds with scallions, garlic, or chili.
+- **Texture & Flavor**: Smoky, blistered exterior, juicy inside, intense aromatic punch.
+- **How It Differs**: Even hotter and faster than 炒 (chao); common in Beijing/Sichuan offal and lamb dishes.
+- **Ordering Tip**: Often paired with cumin, scallions, or dried chilies — check spice level first.
 
-- Beer: Tsingtao 青岛啤酒 · Snow 雪花啤酒 · Yanjing 燕京啤酒 · Harbin 哈尔滨啤酒 · Budweiser 百威啤酒. Soft drinks: Coca-Cola 可口可乐 · Sprite 雪碧 · Fanta 芬达 · Mineral Water 矿泉水 · Coconut Water 椰汁. Tea: Green Tea 绿茶 · Jasmine Tea 茉莉花茶 · Black Tea 红茶 · Iced Black Tea 冰红茶. Juice & traditional: Orange Juice 橙汁 · Fresh Orange Juice 现榨橙汁 · Sour Plum Drink 酸梅汤 · Soy Milk 豆浆. Spirits: Baijiu 白酒 · Red Wine 红酒 · Yellow Wine 黄酒.
+### Velvet & Glaze (熘 · liū)
+- **Heat & Oil**: Ingredients are lightly battered/fried or poached first, then coated in a thick starch glaze.
+- **Texture & Flavor**: Silky, tender interior wrapped in a glossy sweet-sour or savory sauce.
+- **How It Differs**: Thicker, shinier starch glaze than 炒 (chao); classic in Sweet & Sour Pork (糖醋里脊).
+- **Ordering Tip**: Almost always contains wheat starch/flour and soy sauce — not gluten-free.
 
-## Dishes (132)
+### Braise (烧 · shāo)
+- **Heat & Oil**: Seared first, then simmered in soy sauce, aromatics, and stock until sauce reduces.
+- **Texture & Flavor**: Rich, deeply savory, glossy dark sauce clinging to tender meat or tofu.
+- **How It Differs**: More sauce and deeper soy-caramel color than 炒 (chao); faster than 焖 (men).
+- **Ordering Tip**: Red-braised (红烧) dishes almost always use soy sauce (soy + wheat gluten) and often meat stock.
 
-- 麻婆豆腐 (Má pó dòufu) — Mapo Tofu: Tofu, minced pork, chili bean paste. Spice 3/3.
-- 宫保鸡丁 (Gōng bǎo jī dīng) — Kung Pao Chicken: Chicken, peanuts, dried chili. Spice 2/3.
-- 鱼香肉丝 (Yú xiāng ròu sī) — Fish-Fragrant Pork (No Fish): Shredded pork, black wood fungi (wood ear), bamboo shoots. Spice 2/3.
-- 糖醋排骨 (Táng cù pái gǔ) — Sweet & Sour Pork Ribs: Pork ribs, sugar, black vinegar. Spice 0/3.
-- 小笼包 (Xiǎo lóng bāo) — Soup Dumplings (Xiaolongbao): Pork filling, wheat wrapper, hot soup. Spice 0/3.
-- 饺子 (Jiǎo zi) — Dumplings (Jiaozi): Wheat wrapper; pork, shrimp, or veg. Spice 0/3.
-- 兰州拉面 (Lán zhōu lā miàn) — Lanzhou Beef Noodles: Hand-pulled noodles, beef, beef broth. Spice 1/3.
-- 炸酱面 (Zhá jiàng miàn) — Zhajiang Noodles: Wheat noodles, minced pork, soybean paste. Spice 0/3.
-- 酸辣汤 (Suān là tāng) — Hot & Sour Soup: Chicken stock, pork, egg, tofu. Spice 2/3.
-- 西红柿炒蛋 (Xī hóng shì chǎo dàn) — Tomato & Egg Stir-Fry: Tomato, egg. Spice 0/3.
-- 地三鲜 (Dì sān xiān) — Di San Xian (Braised Eggplant, Potato & Pepper): Eggplant, potato, green pepper. Spice 0/3.
-- 干锅花菜 (Gān guō huā cài) — Dry-Pot Cauliflower: Cauliflower, dried chili, garlic. Spice 2/3.
-- 白灼虾 (Bái zhuó xiā) — Blanched Shrimp: Whole shrimp, ginger, soy dip. Spice 0/3.
-- 清蒸鲈鱼 (Qīng zhēng lú yú) — Steamed Sea Bass: Whole sea bass, ginger, spring onion. Spice 0/3.
-- 北京烤鸭 (Běi jīng kǎo yā) — Peking Duck: Roast duck, pancakes, spring onion. Spice 0/3.
-- 火锅 (Huǒ guō) — Hot Pot: You choose: meat, veg, tofu, broth. Spice 3/3.
-- 麻辣烫 (Má là tàng) — Malatang (Build-Your-Own Soup Bowl): You pick skewers, cooked in broth. Spice 3/3.
-- 煎饼果子 (Jiān bǐng guǒ zi) — Jianbing (Chinese Crepe): Wheat crepe, egg, thin crisp. Spice 1/3.
-- 豆腐脑 (Dòu fu nǎo) — Tofu Pudding (Doufunao): Soft tofu, savory or sweet sauce. Spice 0/3.
-- 扬州炒饭 (Yáng zhōu chǎo fàn) — Yangzhou Fried Rice: Rice, egg, shrimp, ham, peas. Spice 0/3.
-- 水煮牛肉 (Shǔi zhǔ niú ròu) — Shuizhu Beef (in Chili Oil): Beef slices, chili oil, bean sprouts. Spice 3/3.
-- 水煮鱼 (Shǔi zhǔ yú) — Shuizhu Fish (in Chili Oil): Fish fillet, chili oil, bean sprouts. Spice 3/3.
-- 毛血旺 (Máo xuè wàng) — Mao Xue Wang (Blood & Tripe): Duck blood, beef tripe, chili. Spice 3/3.
-- 回锅肉 (Huí guō ròu) — Twice-Cooked Pork: Pork belly, chili, garlic sprouts. Spice 2/3.
-- 辣子鸡 (Là zǐ jī) — Chili Chicken (Lazi Chicken): Chicken, dried chili, Sichuan pepper. Spice 3/3.
-- 夫妻肺片 (Fū qī fèi piàn) — Sliced Beef Offal in Chili Oil: Beef offal, chili oil, peanuts. Spice 2/3.
-- 口水鸡 (Kǒu shuǐ jī) — Sichuan Poached Chicken in Chili Oil: Chicken, chili oil, peanuts, sesame. Spice 2/3.
-- 酸菜鱼 (Suān cài yú) — Fish with Pickled Mustard: Fish fillet, pickled mustard, chili. Spice 2/3.
-- 干锅牛蛙 (Gān guō niú wā) — Dry-Pot Frog: Frog legs, chili, garlic. Spice 3/3.
-- 麻辣香锅 (Má là xiāng guō) — Mala Xiangguo (Spicy Stir-Fry Pot): Mixed meat, veg, chili. Spice 3/3.
-- 钵钵鸡 (Bō bō jī) — Bobo Chicken (Cold Skewers): Chicken skewers, chili oil, sesame. Spice 2/3.
-- 凉拌黄瓜 (Liáng bàn huáng guā) — Cold Cucumber Salad: Cucumber, garlic, chili, vinegar. Spice 1/3.
-- 白切鸡 (Bái qiē jī) — White Cut Chicken: Chicken, ginger, spring onion. Spice 0/3.
-- 烧鹅 (Shāo é) — Roast Goose: Roast goose, five-spice. Spice 0/3.
-- 叉烧包 (Chā shāo bāo) — Char Siu Bun: Pork, wheat bun. Spice 0/3.
-- 虾饺 (Xiā jiǎo) — Shrimp Dumplings (Har Gow): Shrimp, wheat wrapper. Spice 0/3.
-- 肠粉 (Cháng fěn) — Rice Noodle Roll (Cheung Fun): Rice roll, shrimp, pork, or beef. Spice 0/3.
-- 艇仔粥 (Tǐng zǎi zhōu) — Seafood & Pork Rice Porridge (Boat Congee): Rice porridge, shrimp, pork, egg. Spice 0/3.
-- 及第粥 (Jí dì zhōu) — Pork Offal Rice Porridge (Congee): Rice porridge, pork offal. Spice 0/3.
-- 萝卜糕 (Luó bo gāo) — Turnip Cake: Turnip, rice flour, pork, shrimp. Spice 0/3.
-- 马拉糕 (Mǎ lā gāo) — Malay Sponge Cake: Steamed sponge, egg, milk. Spice 0/3.
-- 流沙包 (Liú shā bāo) — Salted Egg Yolk Bun: Salted egg yolk, butter, wheat. Spice 0/3.
-- 腐乳通菜 (Fǔ rǔ tōng cài) — Water Spinach with Fermented Tofu: Water spinach, fermented tofu. Spice 0/3.
-- 打卤面 (Dǎ lǔ miàn) — Noodles in Gravy (Da Lu Mian): Noodles, pork, egg, mushroom. Spice 0/3.
-- 刀削面 (Dāo xiāo miàn) — Knife-Cut Noodles: Noodles, beef, tomato. Spice 1/3.
-- 油泼面 (Yóu pō miàn) — Oil-Splashed Noodles: Noodles, chili oil, garlic. Spice 2/3.
-- 担担面 (Dàn dàn miàn) — Dan Dan Noodles: Noodles, minced pork, peanut sauce. Spice 2/3.
-- 重庆小面 (Chóng qìng xiǎo miàn) — Chongqing Noodles: Noodles, chili, pork, peanuts. Spice 3/3.
-- 热干面 (Rè gān miàn) — Hot Dry Noodles: Noodles, sesame paste, soy. Spice 0/3.
-- 牛肉面 (Niú ròu miàn) — Beef Noodles: Noodles, beef, broth. Spice 1/3.
-- 羊肉泡馍 (Yáng ròu pào mó) — Lamb Soup with Crumbled Bread: Lamb, bread, broth. Spice 0/3.
-- 肉夹馍 (Ròu jiā mó) — Roujiamo (Chinese Pork Burger): Pork, wheat bun. Spice 0/3.
-- 煎饼 (Jiān bǐng) — Shandong Pancake: Wheat crepe, egg, scallion. Spice 0/3.
-- 葱油饼 (Cōng yóu bǐng) — Scallion Oil Pancake: Wheat, scallion, oil. Spice 0/3.
-- 锅贴 (Guō tiē) — Potstickers (Guotie): Pork, wheat wrapper. Spice 0/3.
-- 麻婆豆腐（无肉版） (Má pó dòufu (wú ròu bǎn)) — Mapo Tofu (No Meat): Tofu, chili bean paste, Sichuan pepper. Spice 2/3.
-- 干煸四季豆 (Gān biān sì jì dòu) — Dry-Fried Green Beans: Green beans, dried chili, garlic. Spice 2/3.
-- 蒜蓉西兰花 (Suàn róng xī lán huā) — Garlic Broccoli: Broccoli, garlic. Spice 0/3.
-- 清炒时蔬 (Qīng chǎo shí shū) — Stir-Fried Seasonal Greens: Seasonal greens, garlic. Spice 0/3.
-- 素炒三丝 (Sù chǎo sān sī) — Stir-Fried Three Vegetables: Carrot, black wood fungi (wood ear), green pepper. Spice 0/3.
-- 凉拌木耳 (Liáng bàn mù ěr) — Chilled Black Fungus Salad (Wood Fungi): Black wood fungi (black wood fungi (wood ear) mushrooms), garlic, black vinegar. Spice 1/3.
-- 番茄蛋花汤 (Fān qié dàn huā tāng) — Tomato Egg Drop Soup: Tomato, egg, water. Spice 0/3.
-- 紫菜蛋花汤 (Zǐ cài dàn huā tāng) — Seaweed Egg Drop Soup: Seaweed, egg. Spice 0/3.
-- 罗汉斋 (Luó hàn zhāi) — Buddha's Delight (Luohan Zhai): Mixed veg, tofu, mushrooms. Spice 0/3.
-- 香菇青菜 (Xiāng gū qīng cài) — Mushrooms & Greens: Shiitake mushrooms, greens. Spice 0/3.
-- 羊肉串 (Yáng ròu chuàn) — Lamb Skewers (Halal): Lamb, cumin, chili. Spice 1/3.
-- 烤包子 (Kǎo bāo zi) — Baked Lamb Buns (Halal): Lamb, onion, wheat bun. Spice 0/3.
-- 手抓饭 (Shǒu zhuā fàn) — Xinjiang Lamb Pilaf (Shouzhuafan): Rice, lamb, carrot, raisin. Spice 0/3.
-- 大盘鸡 (Dà pán jī) — Spicy Braised Chicken & Potatoes (Dapanji): Chicken, potato, chili, noodles. Spice 2/3.
-- 清真牛肉面 (Qīng zhēn niú ròu miàn) — Halal Beef Noodles: Noodles, beef, beef broth. Spice 1/3.
-- 羊肉汤 (Yáng ròu tāng) — Lamb Soup: Lamb, lamb broth. Spice 0/3.
-- 孜然羊肉 (Zī rán yáng ròu) — Cumin Lamb: Lamb, cumin, onion. Spice 1/3.
-- 馕 (Náng) — Naan-Style Flatbread (Nang): Wheat flatbread. Spice 0/3.
-- 红烧肉 (Hóng shāo ròu) — Red-Braised Pork: Pork belly, soy, sugar. Spice 0/3.
-- 生煎包 (Shēng jiān bāo) — Pan-Fried Buns (Shengjian): Pork, wheat bun. Spice 0/3.
-- 葱油拌面 (Cōng yóu bàn miàn) — Scallion Oil Noodles: Noodles, scallion oil. Spice 0/3.
-- 腌笃鲜 (Yān dǔ xiān) — Yandu Xian (Salted Pork Soup): Salted pork, bamboo, tofu. Spice 0/3.
-- 响油鳝糊 (Xiǎng yóu shàn hú) — Sizzling Eel: Eel, oil, garlic. Spice 0/3.
-- 糖醋小排 (Táng cù xiǎo pái) — Sweet & Sour Pork Ribs (Shanghai): Pork ribs, sugar, vinegar. Spice 0/3.
-- 狮子头 (Shī zi tóu) — Lion's Head Meatballs: Pork meatballs, cabbage. Spice 0/3.
-- 桂花糖藕 (Guì huā táng ǒu) — Sweet Osmanthus Lotus Root: Lotus root, sticky rice, osmanthus, sugar. Spice 0/3.
-- 松鼠桂鱼 (Sōng shǔ guì yú) — Crispy Sweet & Sour Mandarin Fish (Squirrel Fish): Mandarin fish, sweet-sour sauce. Spice 0/3.
-- 蟹粉小笼 (Xiè fěn xiǎo lóng) — Crab Roe Soup Dumplings: Crab roe, pork, wheat wrapper. Spice 0/3.
-- 清汤火锅 (Qīng tāng huǒ guō) — Clear Broth Hot Pot: Clear broth, meat, veg, tofu. Spice 0/3.
-- 番茄火锅 (Fān qié huǒ guō) — Tomato Hot Pot: Tomato broth, meat, veg. Spice 0/3.
-- 菌汤火锅 (Jùn tāng huǒ guō) — Mushroom Broth Hot Pot: Mushroom broth, veg, tofu. Spice 0/3.
-- 烤羊肉串 (Kǎo yáng ròu chuàn) — Grilled Lamb Skewers: Lamb, cumin, chili. Spice 1/3.
-- 烤茄子 (Kǎo qié zi) — Grilled Eggplant: Eggplant, garlic, chili. Spice 1/3.
-- 烤生蚝 (Kǎo shēng háo) — Grilled Oysters: Oysters, garlic, chili. Spice 1/3.
-- 烤玉米 (Kǎo yù mǐ) — Grilled Corn: Corn, butter or oil. Spice 0/3.
-- 烤红薯 (Kǎo hóng shǔ) — Roasted Sweet Potato: Sweet potato. Spice 0/3.
-- 豆花 (Dòu huā) — Douhua (Tofu Pudding): Soft tofu, sweet syrup. Spice 0/3.
-- 杨枝甘露 (Yáng zhī gān lù) — Mango Pomelo Sago: Mango, pomelo, sago, milk. Spice 0/3.
-- 双皮奶 (Shuāng pí nǎi) — Double-Skin Milk: Milk, egg white, sugar. Spice 0/3.
-- 姜撞奶 (Jiāng zhuàng nǎi) — Ginger Milk Curd: Milk, ginger, sugar. Spice 0/3.
-- 凉粉 (Liáng fěn) — Chilled Savory Noodle Jelly (Liangfen): Starch jelly, chili, vinegar. Spice 1/3.
-- 冰粉 (Bīng fěn) — Chilled Rose & Brown Sugar Jelly (Bingfen): Ice jelly, brown sugar, nuts. Spice 0/3.
-- 豆浆 (Dòu jiāng) — Soy Milk: Soy milk, sugar. Spice 0/3.
-- 酸梅汤 (Suān méi tāng) — Sour Plum Drink: Plum, hawthorn, sugar. Spice 0/3.
-- 过桥米线 (Guò qiáo mǐ xiàn) — Guoqiao Rice Noodles (Crossing-the-Bridge Noodles): Rice noodles, chicken/pork broth, raw meat slices, egg. Spice 0/3.
-- 桂林米粉 (Guì lín mǐ fěn) — Guilin Rice Noodles: Rice noodles, pork, pickled beans, peanuts. Spice 1/3.
-- 潮汕牛肉丸 (Cháo shàn niú ròu wán) — Chaoshan Beef Balls: Beef balls, beef broth, celery. Spice 0/3.
-- 西安凉皮 (Xī ān liáng pí) — Xi'an Liangpi (Cold Skin Noodles): Wheat starch noodles, chili oil, cucumber. Spice 2/3.
-- 沙县扁肉 (Shā xiàn biǎn ròu) — Shaxian Bianrou (Pork Wonton Soup): Pork wonton, clear broth. Spice 0/3.
-- 柳州螺蛳粉 (Liǔ zhōu luó sī fěn) — Liuzhou Luosifen (River Snail Noodles): Rice noodles, snail broth, pickled bamboo, peanuts. Spice 2/3.
-- 南京鸭血粉丝汤 (Nán jīng yā xuè fěn sī tāng) — Nanjing Duck Blood Vermicelli Soup: Duck blood, vermicelli, duck offal, duck broth. Spice 0/3.
-- 成都钟水饺 (Chéng dū zhōng shuǐ jiǎo) — Chengdu Zhong Dumplings: Pork dumplings, chili oil, sweet soy. Spice 2/3.
-- 广州云吞面 (Guǎng zhōu yún tūn miàn) — Guangzhou Wonton Noodles: Shrimp-pork wonton, egg noodles, clear broth. Spice 0/3.
-- 杭州东坡肉 (Háng zhōu dōng pō ròu) — Hangzhou Dongpo Pork: Braised pork belly, soy, rock sugar. Spice 0/3.
-- 左宗棠鸡 (Zuǒ Zōngtáng jī) — General Tso's Chicken: Chicken, sweet-spicy soy glaze, dried chili. Spice 2/3.
-- 陈皮鸡 (Chén pí jī) — Orange Chicken: Chicken, orange glaze, orange zest. Spice 1/3.
-- 蒙古牛肉 (Ménggǔ niúròu) — Mongolian Beef: Beef, scallions, sweet soy-garlic sauce. Spice 1/3.
-- 芙蓉蛋 (Fúróng dàn) — Egg Foo Young: Egg omelette, pork or shrimp, bean sprouts, brown gravy. Spice 0/3.
-- 蟹角 (Xiè jiǎo) — Crab Rangoon: Wonton wrapper, cream cheese, crab. Spice 0/3.
-- 杂碎 (Zá suì) — Chop Suey: Mixed meat, bean sprouts, celery, cabbage, soy sauce. Spice 0/3.
-- 柠檬鸡 (Níngméng jī) — Lemon Chicken: Chicken, lemon sauce. Spice 0/3.
-- 甜酸肉 (Tián suān ròu) — Sweet & Sour Pork: Pork, pineapple, bell pepper, sweet-sour sauce. Spice 0/3.
-- 牛肉西兰花 (Niúròu xī lán huā) — Beef & Broccoli: Beef, broccoli, oyster-soy sauce. Spice 0/3.
-- 芝麻鸡 (Zhīma jī) — Sesame Chicken: Chicken, sticky soy-honey glaze, sesame seeds. Spice 0/3.
-- 云吞汤 (Yún tūn tāng) — Wonton Soup: Wontons, pork & shrimp filling, clear broth, greens. Spice 0/3.
-- 蛋花汤 (Dàn huā tāng) — Egg Drop Soup: Chicken broth, egg ribbons, scallions. Spice 0/3.
-- 酸辣汤（海外版） (Suān là tāng (hǎi wài bǎn)) — Hot & Sour Soup (Overseas): Tofu, mushrooms, bamboo shoots, egg, vinegar, white pepper. Spice 2/3.
-- 炒面 (Chǎo miàn) — Chow Mein: Wheat egg noodles, cabbage, onion, celery, soy sauce. Spice 0/3.
-- 捞面 (Lāo miàn) — Lo Mein: Soft egg noodles, chicken/pork/shrimp, vegetables, soy-sesame sauce. Spice 0/3.
-- 盐水鸭 (Yán shuǐ yā) — Nanjing Salted Duck: Salt-cured duck, poached, served cool. Spice 0/3.
-- 美龄粥 (Měi líng zhōu) — Sweet Soy-Milk Rice Porridge (Meiling Zhou): Soy milk, glutinous rice, yam, lily bulbs. Spice 0/3.
-- 酥油茶 (Sū yóu chá) — Butter Tea: Brick tea, yak butter, salt. Spice 0/3.
-- 糌粑 (Zān bā) — Tsampa (Roasted Barley Flour): Roasted barley flour, mixed with butter tea. Spice 0/3.
-- 牦牛肉 (Máo niú ròu) — Yak Meat: Yak meat, stir-fried, stewed, or air-dried as jerky. Spice 1/3.
-- 文昌鸡 (Wén chāng jī) — Wenchang Chicken: Poached free-range chicken, ginger-scallion dip. Spice 0/3.
-- 抱罗粉 (Bào luó fěn) — Hainan Rice Noodles (Baoluo Fen): Thick rice noodles, beef-pork bone broth, beef jerky, peanuts. Spice 1/3.
-- 清补凉 (Qīng bǔ liáng) — Chilled Coconut Milk Dessert Bowl (Qingbuliang): Coconut milk, red beans, mung beans, taro, grass jelly, peanuts. Spice 0/3.
+### Covered Slow-Braise (焖 · mèn)
+- **Heat & Oil**: Low covered simmer in a sealed pot or claypot with minimal liquid.
+- **Texture & Flavor**: Fall-off-the-bone tender, concentrated broth absorbed deep into ingredients.
+- **How It Differs**: Longer covered cooking than 烧 (shao), producing ultra-soft texture with thick reduced juices.
+- **Ordering Tip**: Great for non-spicy comfort meals (e.g., 黄焖鸡 Braised Chicken); check for bone-in cuts.
 
-## Cities (15)
+### Steam (蒸 · zhēng)
+- **Heat & Oil**: Cooked over boiling water in bamboo or metal steamers with little to no oil.
+- **Texture & Flavor**: Clean, delicate, naturally sweet, preserving moisture without grease.
+- **How It Differs**: Lightest cooking method in Chinese cuisine; core of Cantonese dim sum and whole fish.
+- **Ordering Tip**: Safest choice for low-oil or sensitive stomachs; watch for soy-sauce pours on steamed fish.
 
-- Shanghai 上海 — 生煎包, 小笼包, 红烧肉. Watch: food runs sweet, ask sweet/salty first; breakfast queues. Metro to People's Square / Jing'an Temple.
-- Beijing 北京 — 北京烤鸭, 炸酱面, 煎饼果子. Watch: portions are big, 2 dishes feed 2 people; duck sold whole, ask price first. Metro to Wangfujing / Qianmen.
-- Chengdu 成都 — 麻婆豆腐（无肉版）, 回锅肉, 担担面. Watch: most dishes are spicy, say 微辣 first; hot pot: start with clear broth. Metro to Chunxi Road / Kuanzhai Alley.
-- Xi'an 西安 — 羊肉泡馍, 肉夹馍, 油泼面. Watch: Huimin Street, look for the green 清真 sign first; lots of lamb, ask about pork. Metro to Zhonglou Station, walk to Huimin Street.
-- Guangzhou 广州 — 烧鹅, 虾饺, 肠粉. Watch: dim sum charges per person (tea fee extra); order by basket, a little at a time. Metro to Beijing Road / Shangxiajiu.
-- Shenzhen 深圳 — 潮汕牛肉丸, 白切鸡, 肠粉. Watch: most eating is in malls and urban villages; small shops are Chinese-only menus, bring your diet card. Metro to Gangxia / Convention Centre.
-- Hangzhou 杭州 — 狮子头, 桂花糖藕, 豆花. Watch: food runs sweet and light; West Lake area is pricey, ask price first. Metro to Longxiangqiao Station, walk to West Lake.
-- Chongqing 重庆 — 清汤火锅, 番茄火锅, 凉粉. Watch: hot pot defaults to beef-tallow red broth, order clear or tomato broth if you can't take spice; noodles default very spicy, say 微辣. Metro to Jiaochangkou Station, walk to Jiefangbei.
-- Kunming 昆明 — 过桥米线, 凉粉, 豆花. Watch: food runs sour-spicy; night-market menus are Chinese-only, bring your diet card; ask if mushrooms are farmed. Metro to Nanping Street Station.
-- Guilin 桂林 — 桂林米粉, 凉拌木耳, 酸梅汤. Watch: Yangshuo West Street, ask price first; beer fish is not in this list, ask how it's made and the price. High-speed rail to Guilin Station, taxi in town; Yangshuo has no metro, take a car to West Street.
-- Suzhou 苏州 — 松鼠桂鱼, 蟹粉小笼, 桂花糖藕. Watch: food runs light and a little sweet; squirrel fish is the one to try first. Metro Line 1 to Leqiao / Lindun Lu.
-- Nanjing 南京 — 南京鸭血粉丝汤, 盐水鸭, 美龄粥. Watch: Fuzimiao is the food heart; duck blood vermicelli is sold by the bowl, salted duck by weight. Metro Line 3 to Fuzimiao.
-- Urumqi 乌鲁木齐 — 大盘鸡, 手抓饭, 烤羊肉串. Watch: most food around the Bazaar is halal, look for the green sign; spice is real, say 微辣. Metro Line 1 to Erdaoqiao.
-- Lhasa 拉萨 — 酥油茶, 糌粑, 牦牛肉. Watch: 3,650 m high — eat light on day one, drink plenty of water. No metro; bus or taxi to Barkhor Street.
-- Sanya 三亚 — 文昌鸡, 抱罗粉, 清补凉. Watch: at the First Market ask the cooking fee first; chicken is sold by half or whole. No metro; bus or taxi to the First Market / Dadonghai.
+### Quick Blanch / Poach (白灼 · bái zhuó)
+- **Heat & Oil**: Brief dip in boiling water or clear broth, served plain with a side dipping sauce.
+- **Texture & Flavor**: Crisp greens or bouncy fresh shrimp with pure natural sweetness.
+- **How It Differs**: Zero wok oil during cooking (unlike 炒); sauce is served on the side or drizzled lightly.
+- **Ordering Tip**: Easy to keep gluten-free or low-sodium by asking for dipping sauce on the side (酱汁分开).
 
-## Diet cards (12)
+### Slow Simmer / Stew (炖 · dùn)
+- **Heat & Oil**: Gentle long boil (1–3+ hours) in generous water or bone broth.
+- **Texture & Flavor**: Clear or milky nourishing soup, ultra-tender meat, mild warming flavor.
+- **How It Differs**: Soup-heavy compared to 焖 (men); common in Northeastern stews and Cantonese double-boiled soups.
+- **Ordering Tip**: Broth-based dishes rarely allow removing meat stock — check if pork/chicken bones were used.
 
-- Vegetarian, Vegan, Halal, Peanut allergy, Shellfish allergy, Egg allergy,
-  Dairy allergy, Gluten-free, Tree nut allergy, Sesame allergy, Soy allergy, No spicy.
+### Pan-Sear / Griddle (煎 · jiān)
+- **Heat & Oil**: Shallow oil in a flat pan or griddle over medium heat.
+- **Texture & Flavor**: Golden crispy crust on one or both sides, juicy tender center.
+- **How It Differs**: Uses far less oil than 炸 (zha), creating crisp bottoms (like potstickers 锅贴 or Jianbing).
+- **Ordering Tip**: Watch for wheat wrappers/batters on dumplings and crepes.
 
-## How to use
+### Deep-Fry (炸 · zhà)
+- **Heat & Oil**: Fully submerged in hot oil until golden and puffed.
+- **Texture & Flavor**: Crunchy, airy or crackly shell, rich mouthfeel.
+- **How It Differs**: Submerged frying vs. shallow 煎 (jian); often paired with salt-pepper (椒盐) or sweet-sour glaze.
+- **Ordering Tip**: Shared fryer oil may cross-contact shellfish, wheat batter, or pork.
 
-1. Pick your diet profile.
-2. Type a Chinese dish name (or tap a dish below).
-3. Read the verdict. Show the big Chinese sentence to the waiter.
-4. QR won't open? Use Route B: show the order slip, staff order on their phone.
+### Roast / Charcoal-Grill (烤 · kǎo)
+- **Heat & Oil**: Dry heat in an oven (Peking Duck / Char Siu) or over open charcoal (Chuanr skewers).
+- **Texture & Flavor**: Caramelized crispy skin, smoky char, cumin/chili spice crust.
+- **How It Differs**: Dry radiant heat vs. oil frying; Xinjiang/Muslim BBQ skewers are typically halal lamb/beef.
+- **Ordering Tip**: Halal BBQ stalls (清真烧烤) are great pork-free options; confirm cumin/chili spice level.
 
-## Links
+### Cold Toss (Liangban) (拌 · bàn)
+- **Heat & Oil**: Blanched or raw ingredients tossed at room temp/chilled with vinegar, garlic, sesame oil, or chili oil.
+- **Texture & Flavor**: Refreshing, crunchy, tangy, garlicky, often numbing-spicy.
+- **How It Differs**: Served cold as an appetizer without hot wok frying.
+- **Ordering Tip**: Frequently drizzled with sesame oil (sesame) and soy sauce; crushed peanuts are common on Sichuan cold dishes.
 
-- Home: https://jadebite.otto-lux.com/
-- Secondary: https://jadebite.otto-lux.com/
-- Sitemap: https://jadebite.otto-lux.com/sitemap.xml
-- Plans: $3.99/month or $29.99/year (auto-renews unless cancelled), no ads. Contact: JB@otto-lux.com
-- Hashtags: #JadeBite
+### Dry-Pot (干锅 · gān guō)
+- **Heat & Oil**: Stir-fried with chili oil, peppercorns, and aromatics, served bubbling in a dry metal pot over a small flame.
+- **Texture & Flavor**: Concentrated, oily, intensely savory and numbing-spicy with charred edges.
+- **How It Differs**: Unlike soup-filled Hot Pot (火锅), Dry-Pot has no broth — just rich chili oil at the bottom.
+- **Ordering Tip**: Usually medium-to-high spice and high oil; order plain white rice (白米饭) to balance the heat.
 
-## Note
+### Master-Stock Braise (卤 · lǔ)
+- **Heat & Oil**: Simmered or steeped in a spiced soy master stock (star anise, cinnamon, bay leaf, rock sugar).
+- **Texture & Flavor**: Deeply fragrant, savory-sweet, firm yet tender, often served warm or sliced cold.
+- **How It Differs**: Steeped in reusable aromatic spice broth rather than thickened sauce like 烧 (shao).
+- **Ordering Tip**: Master stock always contains soy sauce (gluten/soy) and may share pork/beef/duck across batches.
 
-- Guide only. Not medical advice. Can't confirm? Don't eat it.
+## Chinese Dishes & Allergen Database (132)
+
+### Mapo Tofu (麻婆豆腐 · Má pó dòufu)
+- **Literal**: Pockmarked Granny's Tofu | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 3/5
+- **Summary**: Stir-fry dish featuring tofu, minced pork, chili bean paste, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Kung Pao Chicken (宫保鸡丁 · Gōng bǎo jī dīng)
+- **Literal**: Palace Guardian Diced Chicken | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring chicken, peanuts, dried chili, known for its medium-spicy kick.
+- **Allergens**: peanut, soy, gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Fish-Fragrant Pork (No Fish) (鱼香肉丝 · Yú xiāng ròu sī)
+- **Literal**: Fish-Fragrant Shredded Pork | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring shredded pork, black wood fungi (wood ear), bamboo shoots, sweet-spicy garlic sauce, known for its medium-spicy kick.
+- **Allergens**: soy, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Sweet & Sour Pork Ribs (糖醋排骨 · Táng cù pái gǔ)
+- **Literal**: Sweet & Sour Pork Ribs | **Category**: Dessert & Snacks | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring pork ribs, sugar, black vinegar, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Soup Dumplings (Xiaolongbao) (小笼包 · Xiǎo lóng bāo)
+- **Literal**: Little Basket Steamed Buns | **Category**: Dim Sum | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring pork filling, wheat wrapper, hot soup, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Dumplings (Jiaozi) (饺子 · Jiǎo zi)
+- **Literal**: Folded Dough Dumplings | **Category**: Street Food | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring wheat wrapper; pork, shrimp, or veg, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, gluten, egg | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Lanzhou Beef Noodles (兰州拉面 · Lán zhōu lā miàn)
+- **Literal**: Lanzhou Beef Noodles | **Category**: Halal / Northwest | **Method**: Simmer | **Spice**: 1/5
+- **Summary**: Simmer dish featuring hand-pulled wheat noodles (Chinese pasta), beef, beef broth, known for its gentle warmth.
+- **Allergens**: gluten | **Dietary**: pork_free, halal_friendly, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Zhajiang Noodles (炸酱面 · Zhá jiàng miàn)
+- **Literal**: Fried Bean-Sauce Noodles | **Category**: Beijing | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring wheat noodles (Chinese pasta), minced pork, soybean paste, known for its savory, non-spicy flavor.
+- **Allergens**: gluten, soy | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Hot & Sour Soup (酸辣汤 · Suān là tāng)
+- **Literal**: Hot & Sour Soup | **Category**: Soup & Congee | **Method**: Simmer | **Spice**: 2/5
+- **Summary**: Simmer dish featuring chicken stock, pork, egg, tofu, known for its medium-spicy kick.
+- **Allergens**: egg | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Tomato & Egg Stir-Fry (西红柿炒蛋 · Xī hóng shì chǎo dàn)
+- **Literal**: Tomato & Egg Stir-Fry | **Category**: Homestyle | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring tomato, egg, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: pork_free, vegetarian, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Di San Xian (Braised Eggplant, Potato & Pepper) (地三鲜 · Dì sān xiān)
+- **Literal**: Three Earthly Delicacies | **Category**: Northeastern | **Method**: Braise / Stew | **Spice**: 0/5
+- **Summary**: Braise / Stew dish featuring braised eggplant, potato, green bell pepper, garlic soy glaze, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Dry-Pot Cauliflower (干锅花菜 · Gān guō huā cài)
+- **Literal**: Dry-Pot Cauliflower | **Category**: Homestyle | **Method**: Dry-pot | **Spice**: 2/5
+- **Summary**: Dry-pot dish featuring cauliflower, dried chili, garlic, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Blanched Shrimp (白灼虾 · Bái zhuó xiā)
+- **Literal**: Blanched Shrimp | **Category**: Cantonese | **Method**: Blanch / Poach | **Spice**: 0/5
+- **Summary**: Blanch / Poach dish featuring whole shrimp, ginger, soy dip, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Steamed Sea Bass (清蒸鲈鱼 · Qīng zhēng lú yú)
+- **Literal**: Steamed Sea Bass | **Category**: Cantonese | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring whole sea bass, ginger, spring onion, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Peking Duck (北京烤鸭 · Běi jīng kǎo yā)
+- **Literal**: Peking Duck | **Category**: Beijing | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring roast duck, pancakes, spring onion, known for its savory, non-spicy flavor.
+- **Allergens**: gluten, soy | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Hot Pot (火锅 · Huǒ guō)
+- **Literal**: Hot Pot | **Category**: Hot Pot | **Method**: Simmer / Hot Pot | **Spice**: 3/5
+- **Summary**: Simmer / Hot Pot dish featuring you choose: meat, veg, tofu, broth, known for its bold, fiery heat.
+- **Allergens**: shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Malatang (Build-Your-Own Soup Bowl) (麻辣烫 · Má là tàng)
+- **Literal**: Numbing-Spicy Hot Broth Bowl | **Category**: Sichuan | **Method**: Simmer / Hot Pot | **Spice**: 3/5
+- **Summary**: Simmer / Hot Pot dish featuring you pick veg, tofu, noodles & meat skewers, cooked in broth, known for its bold, fiery heat.
+- **Allergens**: shellfish, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Jianbing (Chinese Crepe) (煎饼果子 · Jiān bǐng guǒ zi)
+- **Literal**: Griddled Savory Crepe | **Category**: Street Food | **Method**: Pan-sear | **Spice**: 1/5
+- **Summary**: Pan-sear dish featuring wheat crepe, egg, thin crisp, known for its gentle warmth.
+- **Allergens**: egg, gluten | **Dietary**: pork_free, vegetarian, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Tofu Pudding (Doufunao) (豆腐脑 · Dòu fu nǎo)
+- **Literal**: Tofu Pudding (Doufunao) | **Category**: Dessert & Snacks | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring soft tofu, savory or sweet sauce, known for its savory, non-spicy flavor.
+- **Allergens**: soy | **Dietary**: pork_free, vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Yangzhou Fried Rice (扬州炒饭 · Yáng zhōu chǎo fàn)
+- **Literal**: Yangzhou Fried Rice | **Category**: Jiangnan | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring rice, egg, shrimp, ham, peas, known for its savory, non-spicy flavor.
+- **Allergens**: egg, shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Shuizhu Beef (in Chili Oil) (水煮牛肉 · Shǔi zhǔ niú ròu)
+- **Literal**: Shuizhu Beef (in Chili Oil) | **Category**: Sichuan | **Method**: Boil | **Spice**: 3/5
+- **Summary**: Boil dish featuring beef slices, chili oil, bean sprouts, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Shuizhu Fish (in Chili Oil) (水煮鱼 · Shǔi zhǔ yú)
+- **Literal**: Shuizhu Fish (in Chili Oil) | **Category**: Sichuan | **Method**: Boil | **Spice**: 3/5
+- **Summary**: Boil dish featuring fish fillet, chili oil, bean sprouts, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Mao Xue Wang (Blood & Tripe) (毛血旺 · Máo xuè wàng)
+- **Literal**: Spicy Duck Blood & Tripe Pot | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 3/5
+- **Summary**: Stir-fry dish featuring duck blood, beef tripe, chili, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Twice-Cooked Pork (回锅肉 · Huí guō ròu)
+- **Literal**: Twice-Cooked Pork | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring pork belly, chili, garlic sprouts, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Chili Chicken (Lazi Chicken) (辣子鸡 · Là zǐ jī)
+- **Literal**: Chili Chicken (Lazi Chicken) | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 3/5
+- **Summary**: Stir-fry dish featuring chicken, dried chili, Sichuan pepper, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Sliced Beef Offal in Chili Oil (夫妻肺片 · Fū qī fèi piàn)
+- **Literal**: Sliced Beef Offal in Chili Oil | **Category**: Sichuan | **Method**: Cold Toss | **Spice**: 2/5
+- **Summary**: Cold Toss dish featuring beef offal, chili oil, peanuts, known for its medium-spicy kick.
+- **Allergens**: peanut | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Sichuan Poached Chicken in Chili Oil (口水鸡 · Kǒu shuǐ jī)
+- **Literal**: Sichuan Poached Chicken in Chili Oil | **Category**: Sichuan | **Method**: Blanch / Poach | **Spice**: 2/5
+- **Summary**: Blanch / Poach dish featuring chicken, chili oil, peanuts, sesame, known for its medium-spicy kick.
+- **Allergens**: peanut, sesame | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Fish with Pickled Mustard (酸菜鱼 · Suān cài yú)
+- **Literal**: Fish with Pickled Mustard | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring fish fillet, pickled mustard, chili, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Dry-Pot Frog (干锅牛蛙 · Gān guō niú wā)
+- **Literal**: Dry-Pot Frog | **Category**: Homestyle | **Method**: Dry-pot | **Spice**: 3/5
+- **Summary**: Dry-pot dish featuring frog legs, chili, garlic, known for its bold, fiery heat.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Mala Xiangguo (Spicy Stir-Fry Pot) (麻辣香锅 · Má là xiāng guō)
+- **Literal**: Mala Xiangguo (Spicy Stir-Fry Pot) | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 3/5
+- **Summary**: Stir-fry dish featuring mixed meat, veg, chili, known for its bold, fiery heat.
+- **Allergens**: shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Bobo Chicken (Cold Skewers) (钵钵鸡 · Bō bō jī)
+- **Literal**: Bobo Chicken (Cold Skewers) | **Category**: Sichuan | **Method**: Cold Toss | **Spice**: 2/5
+- **Summary**: Cold Toss dish featuring chicken skewers, chili oil, sesame, known for its medium-spicy kick.
+- **Allergens**: peanut, sesame | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Cold Cucumber Salad (凉拌黄瓜 · Liáng bàn huáng guā)
+- **Literal**: Cold Cucumber Salad | **Category**: Homestyle | **Method**: Cold Toss | **Spice**: 1/5
+- **Summary**: Cold Toss dish featuring cucumber, garlic, chili, vinegar, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### White Cut Chicken (白切鸡 · Bái qiē jī)
+- **Literal**: White Cut Chicken | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring chicken, ginger, spring onion, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Roast Goose (烧鹅 · Shāo é)
+- **Literal**: Roast Goose | **Category**: Cantonese | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring roast goose, five-spice, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Char Siu Bun (叉烧包 · Chā shāo bāo)
+- **Literal**: Char Siu Bun | **Category**: Dim Sum | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring slow-braised spiced pork, crispy baked flatbread, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Shrimp Dumplings (Har Gow) (虾饺 · Xiā jiǎo)
+- **Literal**: Shrimp Dumplings (Har Gow) | **Category**: Dim Sum | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring shrimp, wheat wrapper, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Rice Noodle Roll (Cheung Fun) (肠粉 · Cháng fěn)
+- **Literal**: Rice Noodle Roll (Cheung Fun) | **Category**: Dim Sum | **Method**: Boil | **Spice**: 0/5
+- **Summary**: Boil dish featuring rice roll, shrimp, pork, or beef, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, gluten, soy | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Seafood & Pork Rice Porridge (Boat Congee) (艇仔粥 · Tǐng zǎi zhōu)
+- **Literal**: Seafood & Pork Rice Porridge (Boat Congee) | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring rice porridge, shrimp, pork, egg, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, egg | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Pork Offal Rice Porridge (Congee) (及第粥 · Jí dì zhōu)
+- **Literal**: Pork Offal Rice Porridge (Congee) | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring rice porridge, pork offal, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Turnip Cake (萝卜糕 · Luó bo gāo)
+- **Literal**: Turnip Cake | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring turnip, rice flour, pork, shrimp, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Malay Sponge Cake (马拉糕 · Mǎ lā gāo)
+- **Literal**: Malay Sponge Cake | **Category**: Cantonese | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring steamed sponge, egg, milk, known for its savory, non-spicy flavor.
+- **Allergens**: egg, dairy, gluten | **Dietary**: pork_free, vegetarian
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Salted Egg Yolk Bun (流沙包 · Liú shā bāo)
+- **Literal**: Salted Egg Yolk Bun | **Category**: Dim Sum | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring salted egg yolk, butter, wheat, known for its savory, non-spicy flavor.
+- **Allergens**: egg, dairy, gluten | **Dietary**: pork_free, vegetarian
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Water Spinach with Fermented Tofu (腐乳通菜 · Fǔ rǔ tōng cài)
+- **Literal**: Water Spinach with Fermented Tofu | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring water spinach, fermented tofu, known for its savory, non-spicy flavor.
+- **Allergens**: soy | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Noodles in Gravy (Da Lu Mian) (打卤面 · Dǎ lǔ miàn)
+- **Literal**: Noodles in Gravy (Da Lu Mian) | **Category**: Beijing | **Method**: Braise / Stew | **Spice**: 0/5
+- **Summary**: Braise / Stew dish featuring wheat noodles (Chinese pasta), pork, egg, mushroom, known for its savory, non-spicy flavor.
+- **Allergens**: egg, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Knife-Cut Noodles (刀削面 · Dāo xiāo miàn)
+- **Literal**: Knife-Cut Noodles | **Category**: Noodles & Buns | **Method**: Boil | **Spice**: 1/5
+- **Summary**: Boil dish featuring knife-cut wheat noodles (thick pasta), beef, tomato, known for its gentle warmth.
+- **Allergens**: gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Oil-Splashed Noodles (油泼面 · Yóu pō miàn)
+- **Literal**: Oil-Splashed Noodles | **Category**: Noodles & Buns | **Method**: Boil | **Spice**: 2/5
+- **Summary**: Boil dish featuring wide wheat noodles (belt pasta), chili oil, garlic, known for its medium-spicy kick.
+- **Allergens**: gluten | **Dietary**: pork_free, vegan_friendly, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Dan Dan Noodles (担担面 · Dàn dàn miàn)
+- **Literal**: Dan Dan Noodles | **Category**: Sichuan | **Method**: Boil | **Spice**: 2/5
+- **Summary**: Boil dish featuring wheat noodles (Chinese pasta), minced pork, peanut sauce, known for its medium-spicy kick.
+- **Allergens**: peanut, gluten, soy | **Dietary**: dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Chongqing Noodles (重庆小面 · Chóng qìng xiǎo miàn)
+- **Literal**: Chongqing Noodles | **Category**: Sichuan | **Method**: Boil | **Spice**: 3/5
+- **Summary**: Boil dish featuring wheat noodles (Chinese pasta), chili, pork, peanuts, known for its bold, fiery heat.
+- **Allergens**: peanut, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Hot Dry Noodles (热干面 · Rè gān miàn)
+- **Literal**: Hot Dry Noodles | **Category**: Street Food | **Method**: Boil | **Spice**: 0/5
+- **Summary**: Boil dish featuring wheat noodles (Chinese pasta), sesame paste, soy, known for its savory, non-spicy flavor.
+- **Allergens**: sesame, gluten, soy | **Dietary**: pork_free, vegan_friendly, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Beef Noodles (牛肉面 · Niú ròu miàn)
+- **Literal**: Beef Noodles | **Category**: Noodles & Buns | **Method**: Simmer | **Spice**: 1/5
+- **Summary**: Simmer dish featuring wheat noodles (Chinese pasta), beef, broth, known for its gentle warmth.
+- **Allergens**: gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Lamb Soup with Crumbled Bread (羊肉泡馍 · Yáng ròu pào mó)
+- **Literal**: Lamb Soup with Crumbled Bread | **Category**: Noodles & Buns | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring lamb, bread, broth, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Roujiamo (Chinese Pork Burger) (肉夹馍 · Ròu jiā mó)
+- **Literal**: Meat Stuffed in Baked Flatbread | **Category**: Street Food | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring pork, wheat bun, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Shandong Pancake (煎饼 · Jiān bǐng)
+- **Literal**: Shandong Pancake | **Category**: Street Food | **Method**: Pan-sear | **Spice**: 0/5
+- **Summary**: Pan-sear dish featuring wheat crepe, egg, scallion, known for its savory, non-spicy flavor.
+- **Allergens**: egg, gluten | **Dietary**: pork_free, vegetarian, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Scallion Oil Pancake (葱油饼 · Cōng yóu bǐng)
+- **Literal**: Scallion Oil Pancake | **Category**: Street Food | **Method**: Pan-sear | **Spice**: 0/5
+- **Summary**: Pan-sear dish featuring wheat, scallion, oil, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: pork_free, vegan_friendly, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Potstickers (Guotie) (锅贴 · Guō tiē)
+- **Literal**: Potstickers (Guotie) | **Category**: Homestyle | **Method**: Pan-sear | **Spice**: 0/5
+- **Summary**: Pan-sear dish featuring pork, wheat wrapper, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Mapo Tofu (No Meat) (麻婆豆腐（无肉版） · Má pó dòufu (wú ròu bǎn))
+- **Literal**: Mapo Tofu (No Meat) | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring tofu, chili bean paste, Sichuan pepper, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Dry-Fried Green Beans (干煸四季豆 · Gān biān sì jì dòu)
+- **Literal**: Dry-Fried Green Beans | **Category**: Sichuan | **Method**: Deep-fry / Crisp | **Spice**: 2/5
+- **Summary**: Deep-fry / Crisp dish featuring green beans, dried chili, garlic, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Garlic Broccoli (蒜蓉西兰花 · Suàn róng xī lán huā)
+- **Literal**: Garlic Broccoli | **Category**: Homestyle | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring broccoli, garlic, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly.
+
+### Stir-Fried Seasonal Greens (清炒时蔬 · Qīng chǎo shí shū)
+- **Literal**: Stir-Fried Seasonal Greens | **Category**: Homestyle | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring seasonal greens, garlic, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Stir-Fried Three Vegetables (素炒三丝 · Sù chǎo sān sī)
+- **Literal**: Stir-Fried Three Vegetables | **Category**: Homestyle | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring carrot, black wood fungi (wood ear), green pepper, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly.
+
+### Chilled Black Fungus Salad (Wood Fungi) (凉拌木耳 · Liáng bàn mù ěr)
+- **Literal**: Chilled Black Fungus Salad (Wood Fungi) | **Category**: Homestyle | **Method**: Cold Toss | **Spice**: 1/5
+- **Summary**: Cold Toss dish featuring black wood fungi (black wood fungi (wood ear)), garlic, black vinegar, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Tomato Egg Drop Soup (番茄蛋花汤 · Fān qié dàn huā tāng)
+- **Literal**: Tomato Egg Drop Soup | **Category**: Soup & Congee | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring tomato, egg, water, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: pork_free, vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Seaweed Egg Drop Soup (紫菜蛋花汤 · Zǐ cài dàn huā tāng)
+- **Literal**: Seaweed Egg Drop Soup | **Category**: Soup & Congee | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring seaweed, egg, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: pork_free, vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Buddha's Delight (Luohan Zhai) (罗汉斋 · Luó hàn zhāi)
+- **Literal**: Buddha's Delight (Luohan Zhai) | **Category**: Homestyle | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring mixed veg, tofu, mushrooms, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Mushrooms & Greens (香菇青菜 · Xiāng gū qīng cài)
+- **Literal**: Mushrooms & Greens | **Category**: Homestyle | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring shiitake mushrooms, greens, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free. Non-spicy and beginner-friendly.
+
+### Lamb Skewers (Halal) (羊肉串 · Yáng ròu chuàn)
+- **Literal**: Lamb Skewers (Halal) | **Category**: Xinjiang / Halal | **Method**: Roast / Grill | **Spice**: 1/5
+- **Summary**: Roast / Grill dish featuring lamb, cumin, chili, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Baked Lamb Buns (Halal) (烤包子 · Kǎo bāo zi)
+- **Literal**: Baked Lamb Buns (Halal) | **Category**: Xinjiang / Halal | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring lamb, onion, wheat bun, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: pork_free, halal_friendly, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Xinjiang Lamb Pilaf (Shouzhuafan) (手抓饭 · Shǒu zhuā fàn)
+- **Literal**: Xinjiang Lamb Pilaf (Shouzhuafan) | **Category**: Xinjiang / Halal | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring rice, lamb, carrot, raisin, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Spicy Braised Chicken & Potatoes (Dapanji) (大盘鸡 · Dà pán jī)
+- **Literal**: Spicy Braised Chicken & Potatoes (Dapanji) | **Category**: Xinjiang / Halal | **Method**: Braise / Stew | **Spice**: 2/5
+- **Summary**: Braise / Stew dish featuring chicken, potato, chili, noodles, known for its medium-spicy kick.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Halal Beef Noodles (清真牛肉面 · Qīng zhēn niú ròu miàn)
+- **Literal**: Halal Beef Noodles | **Category**: Halal / Northwest | **Method**: Simmer | **Spice**: 1/5
+- **Summary**: Simmer dish featuring noodles, beef, beef broth, known for its gentle warmth.
+- **Allergens**: gluten | **Dietary**: pork_free, halal_friendly, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Lamb Soup (羊肉汤 · Yáng ròu tāng)
+- **Literal**: Lamb Soup | **Category**: Soup & Congee | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring lamb, lamb broth, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Cumin Lamb (孜然羊肉 · Zī rán yáng ròu)
+- **Literal**: Cumin Lamb | **Category**: Xinjiang / Halal | **Method**: Stir-fry | **Spice**: 1/5
+- **Summary**: Stir-fry dish featuring lamb, cumin, onion, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Naan-Style Flatbread (Nang) (馕 · Náng)
+- **Literal**: Naan-Style Flatbread (Nang) | **Category**: Xinjiang / Halal | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring tandoor-baked wheat flatbread, sesame seeds, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: pork_free, vegan_friendly, halal_friendly, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Red-Braised Pork (红烧肉 · Hóng shāo ròu)
+- **Literal**: Red-Braised Pork | **Category**: Homestyle | **Method**: Braise / Stew | **Spice**: 0/5
+- **Summary**: Braise / Stew dish featuring pork belly, soy, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Pan-Fried Buns (Shengjian) (生煎包 · Shēng jiān bāo)
+- **Literal**: Pan-Fried Buns (Shengjian) | **Category**: Dim Sum | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring pork, wheat bun, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Scallion Oil Noodles (葱油拌面 · Cōng yóu bàn miàn)
+- **Literal**: Scallion Oil Noodles | **Category**: Shanghai | **Method**: Boil | **Spice**: 0/5
+- **Summary**: Boil dish featuring wheat noodles (Chinese pasta), scallion oil, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: pork_free, vegan_friendly, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Yandu Xian (Salted Pork Soup) (腌笃鲜 · Yān dǔ xiān)
+- **Literal**: Yandu Xian (Salted Pork Soup) | **Category**: Shanghai | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring salted pork, bamboo, tofu, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sizzling Eel (响油鳝糊 · Xiǎng yóu shàn hú)
+- **Literal**: Sizzling Eel | **Category**: Shanghai | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring eel, oil, garlic, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sweet & Sour Pork Ribs (Shanghai) (糖醋小排 · Táng cù xiǎo pái)
+- **Literal**: Sweet & Sour Pork Ribs (Shanghai) | **Category**: Shanghai | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring pork ribs, sugar, vinegar, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Lion's Head Meatballs (狮子头 · Shī zi tóu)
+- **Literal**: Lion's Head Meatballs | **Category**: Jiangnan | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring pork meatballs, cabbage, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sweet Osmanthus Lotus Root (桂花糖藕 · Guì huā táng ǒu)
+- **Literal**: Sweet Osmanthus Lotus Root | **Category**: Jiangnan | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring lotus root, sticky rice, osmanthus, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Crispy Sweet & Sour Mandarin Fish (Squirrel Fish) (松鼠桂鱼 · Sōng shǔ guì yú)
+- **Literal**: Crispy Sweet & Sour Mandarin Fish (Squirrel Fish) | **Category**: Jiangnan | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring mandarin fish, sweet-sour sauce, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten, tree_nut | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Crab Roe Soup Dumplings (蟹粉小笼 · Xiè fěn xiǎo lóng)
+- **Literal**: Crab Roe Soup Dumplings | **Category**: Shanghai | **Method**: Steam | **Spice**: 0/5
+- **Summary**: Steam dish featuring crab roe, pork, wheat wrapper, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Clear Broth Hot Pot (清汤火锅 · Qīng tāng huǒ guō)
+- **Literal**: Clear Broth Hot Pot | **Category**: Hot Pot | **Method**: Simmer / Hot Pot | **Spice**: 0/5
+- **Summary**: Simmer / Hot Pot dish featuring clear broth, meat, veg, tofu, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Tomato Hot Pot (番茄火锅 · Fān qié huǒ guō)
+- **Literal**: Tomato Hot Pot | **Category**: Hot Pot | **Method**: Simmer / Hot Pot | **Spice**: 0/5
+- **Summary**: Simmer / Hot Pot dish featuring tomato broth, meat, veg, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Mushroom Broth Hot Pot (菌汤火锅 · Jùn tāng huǒ guō)
+- **Literal**: Mushroom Broth Hot Pot | **Category**: Hot Pot | **Method**: Simmer / Hot Pot | **Spice**: 0/5
+- **Summary**: Simmer / Hot Pot dish featuring mushroom broth, veg, tofu, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, vegan_option, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Grilled Lamb Skewers (烤羊肉串 · Kǎo yáng ròu chuàn)
+- **Literal**: Grilled Lamb Skewers | **Category**: Xinjiang / Halal | **Method**: Roast / Grill | **Spice**: 1/5
+- **Summary**: Roast / Grill dish featuring lamb, cumin, chili, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, halal_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Grilled Eggplant (烤茄子 · Kǎo qié zi)
+- **Literal**: Grilled Eggplant | **Category**: BBQ & Skewers | **Method**: Roast / Grill | **Spice**: 1/5
+- **Summary**: Roast / Grill dish featuring eggplant, garlic, chili, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: May be cooked with lard — ask for vegetable oil (植物油) if vegetarian or pork-free.
+
+### Grilled Oysters (烤生蚝 · Kǎo shēng háo)
+- **Literal**: Grilled Oysters | **Category**: BBQ & Skewers | **Method**: Roast / Grill | **Spice**: 1/5
+- **Summary**: Roast / Grill dish featuring oysters, garlic, chili, known for its gentle warmth.
+- **Allergens**: shellfish | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering.
+
+### Grilled Corn (烤玉米 · Kǎo yù mǐ)
+- **Literal**: Grilled Corn | **Category**: BBQ & Skewers | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring corn, butter or oil, known for its savory, non-spicy flavor.
+- **Allergens**: dairy | **Dietary**: pork_free, vegetarian, gluten_free_possible
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Roasted Sweet Potato (烤红薯 · Kǎo hóng shǔ)
+- **Literal**: Roasted Sweet Potato | **Category**: BBQ & Skewers | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring sweet potato, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Douhua (Tofu Pudding) (豆花 · Dòu huā)
+- **Literal**: Douhua (Tofu Pudding) | **Category**: Dessert & Snacks | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring soft tofu, sweet syrup, known for its savory, non-spicy flavor.
+- **Allergens**: peanut, soy | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly.
+
+### Mango Pomelo Sago (杨枝甘露 · Yáng zhī gān lù)
+- **Literal**: Mango Pomelo Sago | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring mango, pomelo, sago, milk, known for its savory, non-spicy flavor.
+- **Allergens**: dairy | **Dietary**: pork_free, vegetarian, gluten_free_possible
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Double-Skin Milk (双皮奶 · Shuāng pí nǎi)
+- **Literal**: Double-Skin Milk | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring milk, egg white, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: egg, dairy | **Dietary**: pork_free, vegetarian, gluten_free_possible
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Ginger Milk Curd (姜撞奶 · Jiāng zhuàng nǎi)
+- **Literal**: Ginger Milk Curd | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring milk, ginger, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: dairy | **Dietary**: pork_free, vegetarian, gluten_free_possible
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Chilled Savory Noodle Jelly (Liangfen) (凉粉 · Liáng fěn)
+- **Literal**: Chilled Savory Noodle Jelly (Liangfen) | **Category**: Noodles & Buns | **Method**: Boil | **Spice**: 1/5
+- **Summary**: Boil dish featuring silky mung-bean starch jelly, chili oil, black vinegar, garlic, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Chilled Rose & Brown Sugar Jelly (Bingfen) (冰粉 · Bīng fěn)
+- **Literal**: Chilled Rose & Brown Sugar Jelly (Bingfen) | **Category**: Sichuan | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring clear plant-based jelly, brown sugar syrup, crushed nuts, known for its savory, non-spicy flavor.
+- **Allergens**: peanut, tree_nut | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly.
+
+### Soy Milk (豆浆 · Dòu jiāng)
+- **Literal**: Freshly Ground Soy Milk | **Category**: Homestyle | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring soy milk, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: soy | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sour Plum Drink (酸梅汤 · Suān méi tāng)
+- **Literal**: Sour Smoked Plum Drink | **Category**: Dessert & Snacks | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring plum, hawthorn, sugar, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Guoqiao Rice Noodles (Crossing-the-Bridge Noodles) (过桥米线 · Guò qiáo mǐ xiàn)
+- **Literal**: Guoqiao Rice Noodles (Crossing-the-Bridge Noodles) | **Category**: Noodles & Buns | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring rice noodles (gluten-free rice pasta), chicken/pork broth, meat slices, egg, known for its savory, non-spicy flavor.
+- **Allergens**: egg | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Guilin Rice Noodles (桂林米粉 · Guì lín mǐ fěn)
+- **Literal**: Guilin Rice Noodles | **Category**: Noodles & Buns | **Method**: Boil | **Spice**: 1/5
+- **Summary**: Boil dish featuring rice noodles (gluten-free rice pasta), pork, pickled beans, peanuts, known for its gentle warmth.
+- **Allergens**: peanut, soy | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy.
+
+### Chaoshan Beef Balls (潮汕牛肉丸 · Cháo shàn niú ròu wán)
+- **Literal**: Chaoshan Beef Balls | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring beef balls, beef broth, celery, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Xi'an Liangpi (Cold Skin Noodles) (西安凉皮 · Xī ān liáng pí)
+- **Literal**: Xi'an Liangpi (Cold Skin Noodles) | **Category**: Noodles & Buns | **Method**: Cold Toss | **Spice**: 2/5
+- **Summary**: Cold Toss dish featuring chewy wheat-starch noodles (cold pasta), chili oil, cucumber, known for its medium-spicy kick.
+- **Allergens**: gluten, soy, sesame | **Dietary**: pork_free, vegan_friendly, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Shaxian Bianrou (Pork Wonton Soup) (沙县扁肉 · Shā xiàn biǎn ròu)
+- **Literal**: Shaxian Bianrou (Pork Wonton Soup) | **Category**: Fujian | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring pork wonton, clear broth, known for its savory, non-spicy flavor.
+- **Allergens**: gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Liuzhou Luosifen (River Snail Noodles) (柳州螺蛳粉 · Liǔ zhōu luó sī fěn)
+- **Literal**: Liuzhou Luosifen (River Snail Noodles) | **Category**: Noodles & Buns | **Method**: Simmer | **Spice**: 2/5
+- **Summary**: Simmer dish featuring rice noodles (gluten-free rice pasta), snail broth, pickled bamboo, peanuts, known for its medium-spicy kick.
+- **Allergens**: peanut, soy | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Nanjing Duck Blood Vermicelli Soup (南京鸭血粉丝汤 · Nán jīng yā xuè fěn sī tāng)
+- **Literal**: Nanjing Duck Blood Vermicelli Soup | **Category**: Jiangnan | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring duck blood, vermicelli, duck offal, duck broth, known for its savory, non-spicy flavor.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Ask if meat stock is used in the sauce. Non-spicy and beginner-friendly.
+
+### Chengdu Zhong Dumplings (成都钟水饺 · Chéng dū zhōng shuǐ jiǎo)
+- **Literal**: Chengdu Zhong Dumplings | **Category**: Sichuan | **Method**: Steam | **Spice**: 2/5
+- **Summary**: Steam dish featuring pork dumplings, chili oil, sweet soy, known for its medium-spicy kick.
+- **Allergens**: gluten, soy | **Dietary**: dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Guangzhou Wonton Noodles (广州云吞面 · Guǎng zhōu yún tūn miàn)
+- **Literal**: Guangzhou Wonton Noodles | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring shrimp-pork wontons, thin egg noodles (pasta), clear broth, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, egg, gluten | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Hangzhou Dongpo Pork (杭州东坡肉 · Háng zhōu dōng pō ròu)
+- **Literal**: Hangzhou Dongpo Pork | **Category**: Jiangnan | **Method**: Braise / Stew | **Spice**: 0/5
+- **Summary**: Braise / Stew dish featuring braised pork belly, soy, rock sugar, known for its savory, non-spicy flavor.
+- **Allergens**: soy | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### General Tso's Chicken (左宗棠鸡 · Zuǒ Zōngtáng jī)
+- **Literal**: General Tso's Chicken | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 2/5
+- **Summary**: Stir-fry dish featuring chicken, sweet-spicy soy glaze, dried chili, known for its medium-spicy kick.
+- **Allergens**: soy, gluten, egg, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Orange Chicken (陈皮鸡 · Chén pí jī)
+- **Literal**: Orange Chicken | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 1/5
+- **Summary**: Stir-fry dish featuring chicken, orange glaze, orange zest, known for its gentle warmth.
+- **Allergens**: soy, gluten, egg, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Mongolian Beef (蒙古牛肉 · Ménggǔ niúròu)
+- **Literal**: Mongolian Beef | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 1/5
+- **Summary**: Stir-fry dish featuring beef, scallions, sweet soy-garlic sauce, known for its gentle warmth.
+- **Allergens**: soy, gluten, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Egg Foo Young (芙蓉蛋 · Fúróng dàn)
+- **Literal**: Egg Foo Young | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring egg omelette, pork or shrimp, bean sprouts, brown gravy, known for its savory, non-spicy flavor.
+- **Allergens**: egg, shellfish, soy, gluten, sesame | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Crab Rangoon (蟹角 · Xiè jiǎo)
+- **Literal**: Crab Rangoon | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring wonton wrapper, cream cheese, crab, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, dairy, gluten, egg, soy | **Dietary**: pork_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Chop Suey (杂碎 · Zá suì)
+- **Literal**: Chop Suey | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring mixed meat, bean sprouts, celery, cabbage, soy sauce, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, soy, gluten, sesame | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Lemon Chicken (柠檬鸡 · Níngméng jī)
+- **Literal**: Lemon Chicken | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring chicken, lemon sauce, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten, egg | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sweet & Sour Pork (甜酸肉 · Tián suān ròu)
+- **Literal**: Sweet & Sour Pork | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring pork, pineapple, bell pepper, sweet-sour sauce, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten, egg, sesame | **Dietary**: dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Beef & Broccoli (牛肉西兰花 · Niúròu xī lán huā)
+- **Literal**: Beef & Broccoli | **Category**: Cantonese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring beef, broccoli, oyster-soy sauce, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sesame Chicken (芝麻鸡 · Zhīma jī)
+- **Literal**: Sesame Chicken | **Category**: American-Chinese | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring chicken, sticky soy-honey glaze, sesame seeds, known for its savory, non-spicy flavor.
+- **Allergens**: soy, gluten, egg, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Wonton Soup (云吞汤 · Yún tūn tāng)
+- **Literal**: Wonton Soup | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring wontons, pork & shrimp filling, clear broth, greens, known for its savory, non-spicy flavor.
+- **Allergens**: shellfish, gluten, egg, soy, sesame | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Egg Drop Soup (蛋花汤 · Dàn huā tāng)
+- **Literal**: Egg Drop Soup | **Category**: Cantonese | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring chicken broth, egg ribbons, scallions, known for its savory, non-spicy flavor.
+- **Allergens**: egg, soy, gluten, sesame | **Dietary**: pork_free, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Hot & Sour Soup (Overseas) (酸辣汤（海外版） · Suān là tāng (hǎi wài bǎn))
+- **Literal**: Hot & Sour Soup (Overseas) | **Category**: Sichuan | **Method**: Simmer | **Spice**: 2/5
+- **Summary**: Simmer dish featuring tofu, mushrooms, bamboo shoots, egg, vinegar, white pepper, known for its medium-spicy kick.
+- **Allergens**: egg, soy, gluten, sesame | **Dietary**: pork_free, vegetarian, dairy_free
+- **Ordering Tip**: Moderately to very spicy — ask for mild (微辣) if you prefer less heat.
+
+### Chow Mein (炒面 · Chǎo miàn)
+- **Literal**: Chow Mein | **Category**: Cantonese | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring stir-fried wheat egg noodles (pasta), cabbage, onion, celery, soy sauce, known for its savory, non-spicy flavor.
+- **Allergens**: gluten, soy, sesame, egg | **Dietary**: pork_free, vegetarian, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Lo Mein (捞面 · Lāo miàn)
+- **Literal**: Lo Mein | **Category**: Cantonese | **Method**: Boil | **Spice**: 0/5
+- **Summary**: Boil dish featuring soft wheat egg noodles (pasta), chicken/pork/shrimp, veg, soy-sesame sauce, known for its savory, non-spicy flavor.
+- **Allergens**: gluten, soy, sesame, egg, shellfish | **Dietary**: dairy_free
+- **Ordering Tip**: Contains shellfish/shrimp — verify with staff before ordering. Non-spicy and beginner-friendly.
+
+### Nanjing Salted Duck (盐水鸭 · Yán shuǐ yā)
+- **Literal**: Nanjing Salted Duck | **Category**: Jiangnan | **Method**: Blanch / Poach | **Spice**: 0/5
+- **Summary**: Blanch / Poach dish featuring salt-cured duck, poached, served cool, known for its savory, non-spicy flavor.
+- **Allergens**: sesame | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Sweet Soy-Milk Rice Porridge (Meiling Zhou) (美龄粥 · Měi líng zhōu)
+- **Literal**: Sweet Soy-Milk Rice Porridge (Meiling Zhou) | **Category**: Jiangnan | **Method**: Simmer | **Spice**: 0/5
+- **Summary**: Simmer dish featuring soy milk, glutinous rice, yam, lily bulbs, known for its savory, non-spicy flavor.
+- **Allergens**: soy | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Butter Tea (酥油茶 · Sū yóu chá)
+- **Literal**: Butter Tea | **Category**: Tibetan | **Method**: Deep-fry / Crisp | **Spice**: 0/5
+- **Summary**: Deep-fry / Crisp dish featuring brick tea, yak butter, salt, known for its savory, non-spicy flavor.
+- **Allergens**: dairy | **Dietary**: pork_free, vegetarian, gluten_free_possible
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Tsampa (Roasted Barley Flour) (糌粑 · Zān bā)
+- **Literal**: Tsampa (Roasted Barley Flour) | **Category**: Tibetan | **Method**: Roast / Grill | **Spice**: 0/5
+- **Summary**: Roast / Grill dish featuring roasted barley flour, mixed with butter tea, known for its savory, non-spicy flavor.
+- **Allergens**: gluten, dairy | **Dietary**: pork_free, vegetarian
+- **Ordering Tip**: Non-spicy and beginner-friendly.
+
+### Yak Meat (牦牛肉 · Máo niú ròu)
+- **Literal**: Yak Meat | **Category**: Tibetan | **Method**: Deep-fry / Crisp | **Spice**: 1/5
+- **Summary**: Deep-fry / Crisp dish featuring yak meat, stir-fried, stewed, or air-dried as jerky, known for its gentle warmth.
+- **Allergens**: none | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Check seasoning sauces (soy/oyster) if you have gluten or soy restrictions.
+
+### Wenchang Chicken (文昌鸡 · Wén chāng jī)
+- **Literal**: Wenchang Chicken | **Category**: Hainan | **Method**: Blanch / Poach | **Spice**: 0/5
+- **Summary**: Blanch / Poach dish featuring poached free-range chicken, ginger-scallion dip, known for its savory, non-spicy flavor.
+- **Allergens**: peanut, sesame | **Dietary**: pork_free, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly.
+
+### Hainan Rice Noodles (Baoluo Fen) (抱罗粉 · Bào luó fěn)
+- **Literal**: Hainan Rice Noodles (Baoluo Fen) | **Category**: Hainan | **Method**: Simmer | **Spice**: 1/5
+- **Summary**: Simmer dish featuring thick rice noodles (gluten-free rice pasta), bone broth, beef jerky, peanuts, known for its gentle warmth.
+- **Allergens**: peanut, sesame, soy | **Dietary**: gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy.
+
+### Chilled Coconut Milk Dessert Bowl (Qingbuliang) (清补凉 · Qīng bǔ liáng)
+- **Literal**: Chilled Coconut Milk Dessert Bowl (Qingbuliang) | **Category**: Hainan | **Method**: Stir-fry | **Spice**: 0/5
+- **Summary**: Stir-fry dish featuring coconut milk, red beans, mung beans, taro, grass jelly, peanuts, known for its savory, non-spicy flavor.
+- **Allergens**: peanut, tree_nut | **Dietary**: pork_free, vegan_friendly, gluten_free_possible, dairy_free
+- **Ordering Tip**: Contains peanuts — skip if you have a peanut allergy. Non-spicy and beginner-friendly.

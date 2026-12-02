@@ -1,0 +1,9 @@
+{
+  "name": "jadebite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JadeBite — Open-source Chinese menu decoder, allergen guide & GEO/SEO scripts",
+  "scripts": {
+    "geo": "node scripts/generate-geo.js"
+  }
+}
